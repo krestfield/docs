@@ -9,4 +9,4 @@ permalink: /certdog/section/configuration/
 
 # Configuration
 
-Configure Certdog's settings, notifications, credentials and approval workflows.
+Configure Certdog's settings, notifications, credentials and approval workflows, and use certdog as a Registration Authority for another certdog ([RA Mode](../../certdog_ra_mode.html)).

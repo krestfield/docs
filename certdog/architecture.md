@@ -77,4 +77,8 @@ Each agent has its own key and must be approved by an administrator before it ca
 
 In versions before 1.18 this component was the [ADCS Driver](adcsdriver.html), which communicates directly with the database. The driver is still supported and is shown in the diagram above  
 
+### Certdog as a Registration Authority
+
+From version 1.18 a certdog can request certificates from another certdog, through a [Certdog Issuer](create_certdog_issuer.html). The certdog users work with (the RA certdog) then calls the other certdog's REST API over HTTPS. Only the other certdog (the upstream certdog) connects to the CAs, so it, and the CA components above, can be placed where users can not reach them. See [Using Certdog in RA Mode](certdog_ra_mode.html)  
+
 By default all communication between the components is protected via TLS

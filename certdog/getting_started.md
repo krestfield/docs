@@ -22,6 +22,8 @@ If you wish to interface to an existing EJBCA instance. Follow the [steps here](
 
 To create an internal PKI, first [create a Key Store](keystores.html), then follow the [steps here](create_local_certificate_issuer.html) to create a CA.
 
+If you wish to request certificates from another certdog, with this certdog acting as a Registration Authority. Follow the [steps here](create_certdog_issuer.html). See [Using Certdog in RA Mode](certdog_ra_mode.html) for why you might do this.
+
 <u>STEP 3</u>
 
 Issue a certificate as [described here](issuing-a-certificate.html)

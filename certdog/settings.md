@@ -16,6 +16,8 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
 
   * The server name will be the DNS name and by default, the location will be **/certdog** (but this can be changed depending on how you host the system)
 
+  * When this certdog acts as a Registration Authority for another certdog, the System URL is also sent with each request, so that the upstream certdog records which RA the request came from. See [Using Certdog in RA Mode](certdog_ra_mode.html#on-behalf-of)
+
   * As an example, on initial setup you may access the login page here:
 
     https://127.0.0.1/certdog/ui/#/login
@@ -37,6 +39,8 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
   * If a user generates a certificate using the *Request DN* option, then certdog also generates the keys and CSR. This period defines for how long this data will be retained by the system
 
   * Whilst the key data is retained the owner of the certificate can return to the system and download the certificate as a PKCS#12, JKS or PEM file. Once this period has expired, this data will be purged from the system and will no longer be available
+
+  * From version 1.18, this must be more than 0 for DN requests that have to wait before they are issued: requests held at a Microsoft CA for CA manager approval (see [here](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests waiting for approval at an upstream certdog (see [here](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). If it is 0, the key is not kept and the certificate issued will have no usable private key
 
 * Users can see
 

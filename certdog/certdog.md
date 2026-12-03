@@ -12,7 +12,7 @@ certdog is a CA (Certificate Authority) and Certificate Management system that c
 
 It is able to host its own CAs - allowing for multiple hierarchies, providing both CRL and OCSP services
 
-It can also interface to your existing Microsoft AD CS or PrimeKey EJBCA instances
+It can also interface to your existing Microsoft AD CS or PrimeKey EJBCA instances, or to another certdog, acting as a Registration Authority for it (see [Using Certdog in RA Mode](certdog_ra_mode.html))
 
 Certificates can be issued via the Console, REST API or PowerShell scripts. The REST API offers full certificate management and system management capabilities, allowing for full automation
 

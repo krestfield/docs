@@ -294,6 +294,10 @@ When this request is approved the Approval Status will change to *Approved* and 
 
 If the request is denied, the status will show *Denied* and the request will show relevant details.
 
+**Requests waiting at a CA or an upstream certdog**
+
+From version 1.18, *My Requests* also lists requests that were sent to a CA but are waiting there before being issued, with a status of *Pending CA Approval*. These are requests held at a Microsoft CA for CA manager approval (see [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests sent to a [Certdog Issuer](create_certdog_issuer.html) that are waiting for approval at the upstream certdog (see [Requests Waiting for Approval Upstream](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). They are approved at the CA or the upstream certdog, not here
+
 ### Approvers
 
 From the **Approvals** menu item, under the **Requests I Can Approve** section will show the requests awaiting your approval.
@@ -311,6 +315,10 @@ If *Reject* is chosen there is the option to enter a reason:
 The requesting user will receive an email indicating whether the request was accepted or not. In the *My Requests* list of the *Approvals* section, the request will be updated with the new status.  Clicking on the item will show more details:
 
 <img src="./images/image-20240524162555810.png" alt="image-20240524162555810" style="zoom:80%;" />
+
+**Requests from a certdog RA**
+
+Where another certdog acts as a Registration Authority for this certdog, its requests are caught by workflows in the same way. The *Requestor* is the RA's account and, from version 1.18, the details also show **On Behalf Of**: the user on the RA certdog who made the request. When the request is approved or rejected here, the RA certdog picks up the decision and notifies its user. See [Using Certdog in RA Mode](certdog_ra_mode.html#approvals-happen-upstream)
 
 ## Matching DNs with Regular Expressions
 

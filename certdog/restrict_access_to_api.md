@@ -11,6 +11,8 @@ You can restrict access to the certdog API from specific IP addresses. Note: You
 
 You may wish to do this to limit access for configuration and the issuance of certificates from the local host for all users. Note that CRL and OCSP services will still be accessible from other IP addresses. 
 
+If another certdog acts as a Registration Authority for this certdog (see [Using Certdog in RA Mode](certdog_ra_mode.html)), include the RA certdog server's IP address in the allowed addresses. This can be used to make this certdog reachable only from its RA certdogs  
+
 To implement this, create a text file called ``context.xml``  
 
 Populate this file as follows:

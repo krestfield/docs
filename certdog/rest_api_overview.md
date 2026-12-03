@@ -14,6 +14,8 @@ These functions are described in the Swagger UI
 
 See [here for examples of calling the API](rest_api_example.html)
 
+Another certdog can also call the API, acting as a Registration Authority. Its requests (``POST /certs/requestp10`` and ``POST /certs/revoke``) include an ``onBehalfOf`` field naming the user on that certdog who made the request, which is recorded for the audit trail. Only accounts whose role allows *Act On Behalf Of Others* may send it. See [Using Certdog in RA Mode](certdog_ra_mode.html#on-behalf-of)  
+
 ### Swagger
 
 The available REST API functions can be viewed using the Swagger UI as follows:  

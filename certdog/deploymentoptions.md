@@ -67,6 +67,14 @@ You could run other services in AWS  including the API or UI or, as shown above,
 
 This could connect back to your on-premises CAs, via the ADCS agent and you could use other hosted services such as those offered by PrimeKey for EJBCA
 
+### Central certdog with RA certdogs
+
+From version 1.18 one certdog can act as a Registration Authority (RA) for another. A central certdog in a protected network holds the connections to the CAs. Other certdogs, e.g. in a DMZ, a cloud subscription or a business unit, have their own users and settings and request certificates from the central certdog through its REST API, with no access to the CAs themselves  
+
+<img src="./images/ra-mode-overview.png" alt="Central certdog with RA certdogs" style="zoom: 50%;" />
+
+See [Using Certdog in RA Mode](certdog_ra_mode.html)  
+
 ## Summary
 
 Deployment of certdog is flexible in order to fit in with any environment, options are not limited to those mentioned above  

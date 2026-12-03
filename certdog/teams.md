@@ -56,6 +56,8 @@ Click **Manage roles** to view or create roles. See [Roles](roles.html)
 
 Select the **Certificate Issuers** that you want to be available to members of this team. The certificate permissions in the team's roles (e.g. requesting or revoking certificates) only apply to these issuers  
 
+For a team used by another certdog acting as a Registration Authority (a team with the *Certdog RA Service* role), these are the only issuers that certdog can see and use. See [Create an Upstream Certdog Issuer](create_certdog_issuer.html#1-create-a-team-for-the-ra)  
+
 **Active Directory Groups**
 
 If Active Directory has been configured you will also see the following option:

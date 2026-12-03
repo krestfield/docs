@@ -33,6 +33,7 @@ There are three types of role:
   * These are maintained by certdog and cannot be edited or deleted. They are updated automatically when certdog is upgraded
   * **Global Admin** permits access to all end points, including any added in future versions. This is the equivalent of the *Administrator* team option in previous versions
   * The **ACME Service**, **SCEP Service**, **EST Service** and **OCSP Service** roles are for the accounts that these services use to call certdog. See [Service Roles](#service-roles) below
+  * The **Certdog RA Service** role is for the account another certdog uses when acting as a Registration Authority for this certdog. See [Using Certdog in RA Mode](certdog_ra_mode.html)
 
 * **Default**
   * These are created by certdog when it is first installed (or upgraded to 1.18) and are provided as starting points
@@ -128,6 +129,7 @@ These permissions are not tied to a single end point:
 * **Users Can See**. Which certificates members can see: *Own Certificates Only*, *Teams Certificates* or *All Certificates*. Choose **Use global setting** to use the *Users can see* value from [Settings](settings.html)
 * **Can Revoke Others**. Whether members can revoke certificates that they can see but do not own. Choose **Use global setting** to use the *Can Revoke Others* value from [Settings](settings.html)
 * **Bypass Interruptible Workflows**. Members can bypass interruptible [workflows](workflows.html) when calling the API (e.g. a service that has already authorised a request). Users that had *Can Bypass Interruptible Workflows* set on their account before roles were introduced keep this permission
+* **Act On Behalf Of Others**. Members may name another user that a request is for (the ``onBehalfOf`` field of a request). This is for the account used by another certdog acting as a Registration Authority, which names the user on that certdog who made the request. The user named is recorded in the certificate's history, its details and the logs for the audit trail only: it gives no access. Requests that name a user from accounts without this permission are refused. The built-in *Certdog RA Service* role has this switched on. See [Using Certdog in RA Mode](certdog_ra_mode.html#on-behalf-of)
 
 Note that members can only download keys associated with certificates that they own, regardless of what they can see  
 
@@ -197,7 +199,7 @@ When editing a team, the *Effective permissions* panel shows what the team's rol
 
 ### Service Roles
 
-The ACME, SCEP, EST and OCSP services each use a certdog user account to request certificates. The built-in service roles permit only the end points each service calls:
+The ACME, SCEP, EST and OCSP services, and other certdogs acting as a Registration Authority, each use a certdog user account to request certificates. The built-in service roles permit only the end points each service calls:
 
 | Role | End points |
 | --- | --- |
@@ -205,10 +207,13 @@ The ACME, SCEP, EST and OCSP services each use a certdog user account to request
 | SCEP Service | ``POST /certs/requestp10``, ``POST /certs/{id}/renew``, ``GET /certs/{id}``, ``GET /approval/{id}``, ``GET /admin/ca/crl/{id}``, ``POST /scep/{id}/secrets/validate``, ``POST /scep/{id}/secrets/mark``, ``POST /scep/{id}/trustedCerts/isTrusted`` |
 | EST Service | ``POST /certs/requestp10``, ``POST /certs/request``, ``GET /certs/{id}``, ``POST /certs/{id}/renew``, ``GET /approval/{id}`` |
 | OCSP Service | ``POST /certs/requestp10``, ``POST /certs/{id}/renew`` |
+| Certdog RA Service | ``GET /admin/ca``, ``POST /certs/requestp10``, ``POST /certs/revoke``, ``GET /certs/revocationreasons``, ``GET /certs/{id}``, ``GET /approval/{id}``, ``GET /certs/pendingca/{id}``, ``POST /certs/sync/page``. Also has **Act On Behalf Of Others** switched on |
 
 When a service creates its own team and user (e.g. the *Auto Generate Credentials* option for [ACME](acme.html) and [SCEP](scep.html), *Create Team and User* for [EST](est.html), or the team created for an [OCSP](ocsp.html) server), the new team is given the matching service role  
 
 As these roles are built in, they cannot be deleted and are kept up to date by certdog. If you choose an existing team and user for a service instead, make sure the team has the service role (or another role that includes the same end points)  
+
+The *Certdog RA Service* role is added by you, to the team created for an RA certdog's account. See [Create an Upstream Certdog Issuer](create_certdog_issuer.html#1-create-a-team-for-the-ra)  
 
 The service roles do not allow workflows to be bypassed. If a service must bypass interruptible workflows, either allow this on the service user's account or add a role with **Bypass Interruptible Workflows** set to the team  
 

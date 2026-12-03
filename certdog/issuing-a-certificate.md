@@ -65,7 +65,9 @@ Enter a **password**. This password will protect the PKCS#12 (JKS or PEM) file. 
 
 ---
 
-The certificate will be issued:
+The certificate will be issued.
+
+If the request needs approval first (by a [workflow](workflows.html#approvals), a Microsoft CA manager, or the upstream certdog of a [Certdog Issuer](create_certdog_issuer.html#requests-waiting-for-approval-upstream)), you are told that it is waiting and it is listed under **Approvals** > **My Requests** until it is issued. Otherwise:
 
 <img src=".\images\cert_issued.png" alt="image-20210121193025891" style="zoom:67%;" />
 

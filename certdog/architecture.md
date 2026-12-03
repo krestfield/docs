@@ -9,7 +9,7 @@ grand_parent: Certdog
 
 The certdog application is made up of the following main components:
 
-<img src="./images/image-20260508161937085.png" alt="image-20260508161937085" style="zoom:80%;" />
+<img src="./images/image-20261203092002666.png" alt="image-20261203092002666" style="zoom:80%;" />
 
 The components are broadly independent and can therefore be run on separate servers/containers, which is the case when deployed as a Kubernetes cluster
 
@@ -43,7 +43,15 @@ This provides the ACME interface. It is configured via the Console (or REST API)
 
 This provides the SCEP interface. As for ACME it is also configured via the Console but operates as a separate service
 
-### ![image-20260508162148316](./images/image-20260508162148316.png) OCSP and CRL Services
+### <img src="./images/image-20261203092049105.png" alt="image-20261203092049105" style="zoom:67%;" /> The EST Service
+
+Provides the Enrolment over Secure Transport service. Configuration is via the UI Console (or REST API) but also runs as a separate service.
+
+### <img src="./images/image-20261203092153675.png" alt="image-20261203092153675" style="zoom:67%;" /> The SCEP Service
+
+Provides the Simple Certificate Enrolment Protocol service.
+
+### <img src="./images/image-20260508162148316.png" alt="image-20260508162148316"  /> OCSP and CRL Services
 
 The OCSP and CRL services provide the revocation checking capabilities for the internal local CAs.
 
@@ -61,8 +69,12 @@ Sensitive data stored in the database is encrypted by the API service before bei
 
 ### ![image-20260508162316400](./images/image-20260508162316400.png) The ADCS Agent
 
-This is the component that interfaces with the Microsoft CA (Active Directory Certificate Services)  
+This is the component that interfaces with the Microsoft CA (Active Directory Certificate Services). It is only required if Microsoft CAs are being used  
 
-It communicates directly with the database to increase performance. This means that as soon as a request is placed, the database can push the request to the agent for immediate processing. 
+From version 1.18 the [ADCS Agent](adcsagent.html) connects out to the REST API over HTTPS and holds that connection open. This means that as soon as a request is placed, the API can push the request to the agent for immediate processing. The agent does not connect to the database and nothing needs to connect in to the agent, which allows it to be installed on the CA server or in another domain with only the HTTPS port to certdog being required  
+
+Each agent has its own key and must be approved by an administrator before it can connect. The agent will only connect to a certdog server whose TLS certificate it trusts  
+
+In versions before 1.18 this component was the [ADCS Driver](adcsdriver.html), which communicates directly with the database. The driver is still supported and is shown in the diagram above  
 
 By default all communication between the components is protected via TLS

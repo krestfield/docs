@@ -119,4 +119,6 @@ Then [reset the passwords of any credentials](credentials.html)
 
 You may also need to re-create any OCSP, ACME and SCEP services
 
-If using the AD CS driver. Go to **Agents** in the UI and delete any agents. From a PowerShell window, navigate to``.\install`` and run ``.\configure-adcs-services.ps1`` then wait for the agent to re-register in the UI. When it appears, select and click **Approve**.
+If using the [ADCS Agent](adcsagent.html) (from version 1.18) nothing needs to be done. The agent does not hold the master password and remains registered.
+
+If using the legacy AD CS driver. Go to **Agents** in the UI and delete any agents. From a PowerShell window, navigate to``.\install`` and run ``.\configure-adcs-services.ps1`` then wait for the agent to re-register in the UI. When it appears, select and click **Approve**.

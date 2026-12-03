@@ -108,7 +108,9 @@ Whichever is chosen, the following information will be required:
   * The listening IP address and port number that the service will listen on
   * These can be provided to the script using the ``listeningIpAddress`` and ``listeningPort`` parameters
 * Whether to install the ADCS Agent or not
+  * The [ADCS Agent](adcsagent.html) is only required if you intend to interface to Microsoft CAs (Active Directory Certificate Services). It is not required for local CAs or EJBCA, and it can be installed later
   * This can be provided as the following switch ``-installAdcsAgent``
+  * The agent will only connect to certdog if the machine trusts certdog's TLS certificate. A new installation uses a temporary certificate that Windows does not trust, so you will be asked whether to add its root certificate to the machine's *Trusted Root Certification Authorities* store. It is not added unless you agree. When installing with parameters, provide the ``-trustTlsRootCertificate`` switch to add it. See [TLS Certificates](adcsagent.html#tls-certificates)
 * Acceptance of the End User License Agreement
   * This can be accepted by providing the following switch ``-acceptEula`` to the script
 
@@ -285,9 +287,11 @@ In the services snapin, this service is called **Krestfield Certdog Service**
 
 **AD Certificate Services Agent**  
 
-This service interfaces with your Microsoft ADCS instance.  More details on this service can be found [here](adcsdriver.html)  
+This service interfaces with your Microsoft ADCS instance. It is only installed if requested.  More details on this service can be found [here](adcsagent.html)  
 
-In the services snapin, this service is called **Krestfield Adcs Driver**
+In the services snapin, this service is called **Krestfield Certdog ADCS Agent**
+
+(Versions before 1.18 installed the [ADCS Driver](adcsdriver.html), whose service is called **Krestfield Adcs Driver**)
 
 [^1]: If installing on Windows 10 and you require access to a Microsoft ADCS Certificate Authority the RSAT (Remote Server Administration Tools) for Windows 10 are also required  
 
@@ -424,17 +428,36 @@ Service started OK
 AD Certificate Services Agent
 -----------------------------
 
-Do you wish to install the ADCS agent on this machine (y/n)?: y
+The Certdog ADCS Agent connects certdog to Microsoft CAs (Active Directory Certificate Services).
+It is only required if you intend to issue certificates from, or sync with, a Microsoft CA.
+It is not needed for local CAs or EJBCA.
 
-Installing Adcs agent from C:\certdog\install\bin\AdcsDriverInstaller.msi
-Services installed OK
+It can also be added later: on this machine by running .\install-adcs-service.ps1, or on another
+server (such as the CA server) by copying the certdog\agents\adcs-agent folder to it.
+Install the Certdog ADCS Agent on this machine (y/n)?: y
 
-Configure Adcs Service
+Installing the ADCS agent from C:\certdog\agents\adcs-agent\CertdogAdcsAgent.msi
+Service installed OK
 
-Starting the service...
+WARNING: this machine does not trust certdog's TLS certificate
 
-Service started OK
-If the database URL changes, re-run this script
+The agent only connects to a certdog whose TLS certificate this machine trusts. certdog is using the
+temporary certificate created by this installation. Its root certificate is:
+  C:\certdog\config\sslcerts\tls_root.cer
+
+You can either:
+  - add that root to this machine's Trusted Root Certification Authorities now, so the agent connects
+    straight away, or
+  - leave it, and give certdog a TLS certificate your organisation already trusts. The agent is
+    installed and keeps trying, and connects once certdog has that certificate
+
+Add the temporary root to this machine's Trusted Root Certification Authorities (y/n)?: y
+Adding C:\certdog\config\sslcerts\tls_root.cer to this server's Trusted Root Certification Authorities...
+Checking the connection to certdog at https://127.0.0.1/certdog/api...
+Waiting for the agent...
+
+The agent is approved and connected to certdog.
+It can now be selected on a Microsoft certificate issuer.
 
 Checking Installation...
 Database is running

@@ -107,6 +107,8 @@ Then starting in this order:
 
 **STEP 3: Configure the SSL Certificate on the Database**
 
+Note: the steps in this guide that refer to the ADCS Driver only apply to the legacy [ADCS Driver](adcsdriver.html). The [ADCS Agent](adcsagent.html) (from version 1.18) does not connect to the database and is not affected by changes to the database certificate.
+
 If using the ADCS Driver (i.e. interfacing to Microsoft CAs), ensure that the root and intermediate CA certificates that issued the new database certificate have been imported into the Windows store.
 
 You can obtain these by navigating to the issued certificate in STEP 1 and choosing the **Actions** - **Go To Issuer** option. Then downloading the certificates (ensuring you download all CA certificates, including the root) and importing into the Intermediate or Trusted Roots store (depending whether the certificate is a root CA or not). 

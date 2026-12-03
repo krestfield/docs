@@ -8,6 +8,9 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 
 # Import the ADCS Database into Certdog
 
+> From version 1.18 the certificates in an ADCS database can be imported, and then kept up to date, by the [ADCS Agent](adcsagent.html) without the need to export files or run scripts. See [Synchronising Certificates from AD CS](adcs_certificate_sync.html).  
+> The process described below remains available. Use it where the ADCS Agent is not installed or can not reach the CA (for example, a CA that is being decommissioned or is offline) or as part of [migrating a CA to Certdog](migrate_adcs_to_certdog.html)
+
 The certificates stored within an ADCS instances (Microsoft CA) database can be imported into Certdog  
 
 You may wish to do this for reasons such as:

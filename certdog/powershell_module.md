@@ -132,3 +132,29 @@ $nowStr = $now.ToString("yyyy-MM-ddTHH:mm")
 $30daysAgoStr = $now.AddDays(-30).ToString("yyyy-MM-ddTHH:mm")
 $certs = search -validFromFrom $30daysAgoStr -validFromTo $nowStr -status "active"
 ```
+
+List the [ADCS Agents](adcsagent.html) and whether they are connected (from version 1.18):
+
+```powershell
+Get-RemoteAgents | Format-Table -Property id, name, fqdn, status, connected, agentVersion
+```
+
+Create a registration code for a new ADCS Agent. The code returned is entered when installing the agent:
+
+```powershell
+(New-AgentRegistrationCode -name "ADCS agent on CA2").code
+```
+
+Approve an ADCS Agent. The key fingerprint must be provided, and must be the fingerprint displayed on the agent's own server:
+
+```powershell
+Approve-RemoteAgent -id 6751a2f0b7c84e1d9a3f5c22 -keyFingerprint "7D31 E09B 4A1C 88F2 0B6D 93E4 5C7A 12FF 6E08 B4D1 C3A9 7F25 E610 9D4B A852 52AA"
+```
+
+Display the status of [certificate synchronisation](adcs_certificate_sync.html) for a Microsoft CA Certificate Issuer, and start a synchronisation:
+
+```powershell
+Get-AdcsSyncStatus -issuerId 617a6c684eaeb271fa97d556
+Start-AdcsSync -issuerId 617a6c684eaeb271fa97d556
+```
+

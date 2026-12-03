@@ -30,12 +30,15 @@ Once the product has been uninstalled, you may remove all files by closing the P
 
    3. **Krestfield Adcs Driver** (if present)
 
+   4. **Krestfield Certdog ADCS Agent** (if present)
+
 2. Click **Start** and type **Apps and Features** and select Apps and Features system settings
 
 3. Search for **certdog** and uninstall the following
 
    1. **Certdog Service**
    2. **Certdog ADCS Driver** (if present)
+   3. **Certdog ADCS Agent** (if present)
 
 4. Open a **PowerShell** window as Administrator and navigate to the **.\install** folder within the certdog installation. Run: 
 

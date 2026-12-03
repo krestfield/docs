@@ -343,17 +343,21 @@ configure-adcs-service.ps1
 
 This configures the ADCS service to use the same URL as just configured.
 
+This is not required for the [ADCS Agent](adcsagent.html) (from version 1.18), which does not connect to the database.
+
 ## Final Steps
 
 On node3 stop and disable the following services:
 
 * Krestfield Certdog Service
 
-* Krestfield Adcs Driver
+* Krestfield Adcs Driver (or Krestfield Certdog ADCS Agent)
 
 This will leave node1 and node2 as the Certdog instances providing the API and UI services with node3 acting as the database node only.
 
 If using the AD CS driver with a Microsoft CA you will now have two drivers available. Register them both and allow both to be used by the Certificate Issuer
+
+If using the [ADCS Agent](adcsagent.html), an agent can be installed on each node (run ``.\install-adcs-service.ps1`` on each) and both selected for the Certificate Issuer. Any agent that is connected and free will process each request. Agents installed on other servers should connect to the address of the load balancer, so that they can reach whichever node is available
 
 If any other custom setup steps have been performed on node1 (e.g. OAUTH), then ensure those same settings are replicated across to node2
 

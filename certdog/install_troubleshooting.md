@@ -56,6 +56,8 @@ Then locate and start the following services in the services snapin (if not runn
 
 * Krestfield Adcs Driver (if installed)
 
+From version 1.18 the ADCS Driver is replaced by the [ADCS Agent](adcsagent.html), which does not require .NET 4.8 to be installed. For issues with the agent see [Troubleshooting](adcsagent.html#troubleshooting)
+
 ### Other Failures
 
 If any of the scripts failed to execute fully, the configuration may not be complete. In these cases it is often easier to delete the ``certdog`` directory (where the files were unzipped) and attempt the installation again, checking that the account being used has Administrator level permissions on the system  

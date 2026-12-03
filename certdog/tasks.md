@@ -16,7 +16,7 @@ These tasks can be used to carry out operations which do not have a specific eve
 Some examples of Task operations include:
 
 * Running a daily/weekly TLS scan
-* Synchronising with an Microsoft AD CS database, by regularly querying AD CS for newly issued certificates
+* Synchronising with an Microsoft AD CS database, by regularly querying AD CS for newly issued certificates (from version 1.18 this can also be done without a task, see [Synchronising Certificates from AD CS](adcs_certificate_sync.html))
 
 * Checking another system for queued requests and processing
 

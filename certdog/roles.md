@@ -37,7 +37,8 @@ There are three types of role:
 * **Default**
   * These are created by certdog when it is first installed (or upgraded to 1.18) and are provided as starting points
   * They may be used as they are, edited, copied or deleted
-  * They are not changed when certdog is upgraded and, if deleted, they are not re-created
+  * When certdog is upgraded to a version that adds new functionality, the new end points are added to the Default roles they belong in (e.g. a new option for managing Certificate Issuers is added to *CA Manager*). Nothing else about a Default role is changed by an upgrade: an end point that you have removed from a Default role is not put back, and if a Default role is deleted it is not re-created
+  * Custom roles are never changed by an upgrade. This includes a copy of a Default role, so review your Custom roles after upgrading if you want them to include new functionality
 
 * **Custom**
   * Roles that you create
@@ -50,8 +51,8 @@ There are three types of role:
 | Certificate Requestor | Request, renew and download certificates from the team's permitted issuers |
 | Certificate Manager | Revoke, retire, import, delete and reassign certificates |
 | Request Approver | View, approve and reject certificate requests that need approval |
-| CA Manager | Configure Certificate Issuers, Local CAs, profiles, key stores, OCSP, revocation monitors, DN restrictions, CSR generators and CA credentials |
-| Automation Manager | Manage workflows, tasks, scripts and agents |
+| CA Manager | Configure Certificate Issuers (including certificate synchronisation from Microsoft CAs), Local CAs, profiles, key stores, OCSP, revocation monitors, DN restrictions, CSR generators and CA credentials. Can view the list of ADCS agents in order to select them for a Certificate Issuer |
+| Automation Manager | Manage workflows, tasks, scripts and agents (including adding, approving and deleting ADCS agents) |
 | Interfaces Manager | Configure the ACME, EST and SCEP interfaces |
 | Infrastructure Administrator | Email server, system settings, notifications and logs. No access to certificates or CAs |
 | User Manager | Manage users, teams, roles and Active Directory settings. See [Identity & Access](#identity--access) below |

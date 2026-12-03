@@ -68,6 +68,8 @@ To interface to an external Microsoft CA, follow this guide:
 
 [Create an ADCS Issuer](https://krestfield.github.io/docs/certdog/create_adcs_certificate_issuer.html)
 
+This requires the [ADCS Agent](adcsagent.html) to be installed
+
 And to interface to an external EJBCA CA, follow this one:
 
 [Create an EJBCA Issuer](https://krestfield.github.io/docs/certdog/create_ejbca_issuer.html)

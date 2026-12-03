@@ -93,6 +93,8 @@ This value must then be included in the Authorization header when making REST AP
 
 Note, it is linked with the user account so has the same permissions (the roles and Certificate Issuers of the user's teams) and restrictions (IP Addresses)  
 
+API tokens are also how another certdog, acting as a Registration Authority, logs in to this certdog. The token is entered as the **API Key** of a Certdog Issuer on that certdog. See [Create an Upstream Certdog Issuer](create_certdog_issuer.html#3-generate-an-api-token)  
+
 Because a token allows the holder to act as the user, users that are not *Global Admins* cannot create tokens for *Global Admin* users
 
 If a token is no longer required or has been compromised, it may be revoked  

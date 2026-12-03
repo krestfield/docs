@@ -71,4 +71,6 @@ Then make all users that require this restriction members of this team -  alongs
 
 It is advised to create a single Administrator team (a team with the *Global Admin* role) and then add in all users requiring administration privileges to that team. You can therefore restrict administrators to specific IPs. For example, you may only want to allow administrators to be able to access the system from localhost. In this case simply set the Permitted IPs for the Administrator team - this can be an IP address such as ``127.0.0.1`` as when any rules are set access from localhost is always permitted anyway
 
+For the team used by another certdog acting as a Registration Authority (see [Using Certdog in RA Mode](certdog_ra_mode.html)), set the Permitted IPs to the RA certdog server's address. The RA's API key can then only be used from that server  
+
 Set Permitted IPs carefully, it is quite easy to inadvertently lock users out. Remember that access from localhost is always permitted. Therefore, if all users are accidentally locked out, access certdog from the local machine to correct

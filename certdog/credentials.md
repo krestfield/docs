@@ -13,6 +13,8 @@ When you configure a Microsoft Certificate Issuer you must either specify a cred
 
 When you configure other issuers, you may only need to configure a password credential
 
+The API key of a [Certdog Issuer](create_certdog_issuer.html) is also stored as a credential. This is created automatically when the issuer is saved (named *API key for Certdog issuer ...*) and is updated when a new key is entered in the issuer
+
 When a certificate is requested from the Certificate Issuer (or the Microsoft CA's templates are queried) this account is used by the [ADCS Agent](adcsagent.html). If *No Credential* is selected the account that the ADCS Agent service is running under will be used instead. See [Service Account](adcsagent.html#service-account) for the options  
 
 ---

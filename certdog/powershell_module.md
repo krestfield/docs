@@ -148,7 +148,7 @@ Create a registration code for a new ADCS Agent. The code returned is entered wh
 Approve an ADCS Agent. The key fingerprint must be provided, and must be the fingerprint displayed on the agent's own server:
 
 ```powershell
-Approve-RemoteAgent -id 6751a2f0b7c84e1d9a3f5c22 -keyFingerprint "7D31 E09B 44C2 A1F0 93BB 5E6D 0C8A 71F2 6A90 B3D4 18EE 52C7 F00D 9A41 C6B8 2E35"
+Approve-RemoteAgent -id 6751a2f0b7c84e1d9a3f5c22 -keyFingerprint "7D31 E09B 4A1C 88F2 0B6D 93E4 5C7A 12FF 6E08 B4D1 C3A9 7F25 E610 9D4B A852 52AA"
 ```
 
 Display the status of [certificate synchronisation](adcs_certificate_sync.html) for a Microsoft CA Certificate Issuer, and start a synchronisation:

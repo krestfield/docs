@@ -156,7 +156,7 @@ Certificate sync: CA request 20 was not sent to certdog: its template (CAExchang
 
 Select **Agents** from the menu and check that an agent selected for the issuer is *Approved* and *Connected*. See [Troubleshooting](adcsagent.html#troubleshooting)  
 
-If the agents are connected, check that the agent allows synchronisation. Click the agent and check that its **Operations** include ``adcs.sync``. An agent installed with the ``-DisableSync`` option will not allow it. To allow it, run the following on the agent's server:
+If the agents are connected, check that the agent allows synchronisation. Click the agent and check that its **Operations** include **Sync**. An agent installed with the ``-DisableSync`` option will not allow it. To allow it, run the following on the agent's server:
 
 ```powershell
 .\configure-certdog-adcs-agent.ps1 -DisableSync:$false

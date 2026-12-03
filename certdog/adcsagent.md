@@ -145,6 +145,8 @@ Enter a **Name** for the agent. This is the name it will be shown as in certdog,
 
 **Certdog Address** is the address the agent will use to reach certdog. It is taken from the *System URL* in [Settings](settings.html). Check that this is an address the agent's server can reach and that it matches certdog's TLS certificate. If it is not, correct it here  
 
+Leave **Auto Approve** switched off (recommended). The agent must then be approved after it registers, once its key fingerprint has been checked (step 4 below). If switched on, the agent is approved as soon as it registers with the code, with no fingerprint check  
+
 Click **Create Code**  
 
 <img src=".\images\adcsagent-add-agent-code.png" alt="The registration code" style="zoom: 50%;" />
@@ -182,8 +184,8 @@ Waiting for the agent...
 The agent has registered with certdog.
 
   KEY FINGERPRINT
-  7D31 E09B 44C2 A1F0 93BB 5E6D 0C8A 71F2
-  6A90 B3D4 18EE 52C7 F00D 9A41 C6B8 2E35
+  7D31 E09B 4A1C 88F2 0B6D 93E4 5C7A 12FF
+  6E08 B4D1 C3A9 7F25 E610 9D4B A852 52AA
 
 It is waiting for approval. In certdog, open Agents, click this agent, and check that the
 key fingerprint shown there is the same as the one above. Then click Approve.
@@ -197,7 +199,7 @@ The script has other options, such as running the agent under a service account.
 
 ### 4. Approve the Agent
 
-In certdog, select **Agents** from the menu. The new agent will be listed with a status of *Pending*. Click the agent to display its details  
+In certdog, select **Agents** from the menu. The new agent will be listed with a status of *Awaiting Approval*. Click the agent to display its details  
 
 <img src=".\images\adcsagent-pending.png" alt="An agent waiting to be approved" style="zoom: 50%;" />
 
@@ -331,13 +333,13 @@ In this case the service remains running under LOCAL SYSTEM and your Certificate
 
 ## Managing Agents in Certdog
 
-Select **Agents** from the menu. All agents are listed, showing whether each is approved and whether it is currently connected  
+Select **Agents** from the menu. All agents are listed, showing the server each is installed on, whether it is approved, whether it is currently connected and its version  
 
 Click an agent to display its details  
 
 <img src=".\images\adcsagent-details.png" alt="Agent details" style="zoom: 50%;" />
 
-This shows the server the agent is on, the account it runs under, its version, its key fingerprint, what operations it will perform, which Certificate Issuers use it and when it was last connected  
+This shows the agent's key fingerprint, the account it runs under, the server's operating system, what operations it will perform, which Certificate Issuers use it and when it was last connected  
 
 * **Approve** allows a new agent (or one that was denied) to connect
 * **Deny** disconnects the agent and stops it from connecting. It remains listed and can be approved again
@@ -371,8 +373,8 @@ State            : Connected
 Message          : Connected to certdog
 certdog          : https://certdog.krestfield.com/certdog/api
 Agent ID         : 6751a2f0b7c84e1d9a3f5c22
-Key fingerprint  : 7D31 E09B 44C2 A1F0 93BB 5E6D 0C8A 71F2
-                   6A90 B3D4 18EE 52C7 F00D 9A41 C6B8 2E35
+Key fingerprint  : 7D31 E09B 4A1C 88F2 0B6D 93E4 5C7A 12FF
+                   6E08 B4D1 C3A9 7F25 E610 9D4B A852 52AA
 Agent version    : 1.18.0
 Last updated     : 2026-12-03T10:14:55.1827364+00:00
 Logs             : C:\ProgramData\Krestfield\CertdogAdcsAgent\logs

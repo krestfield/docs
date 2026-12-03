@@ -55,3 +55,18 @@ If you have chosen a strong password and/or changed the filename, perform the fo
 3. Set **keystoreFile** to point to your new p12 file and set **keystorePass** to be the new password
 4. Save ``server.xml``
 5. Restart the application
+
+### ADCS Agents
+
+If you are using the [ADCS Agent](adcsagent.html) to interface to Microsoft CAs, note that an agent only connects to certdog when the server it is on trusts certdog's TLS certificate and the certificate matches the address the agent connects to  
+
+After changing the TLS certificate:
+
+* Ensure the root (and any intermediate) CA certificates that issued the new certificate are trusted by each server that an agent is installed on
+* If the agent was connecting to an address that the new certificate does not include (e.g. an agent on the certdog server connecting to ``https://127.0.0.1`` when the new certificate is for a host name), tell the agent the address to use by running the following on the agent's server:
+
+```powershell
+.\configure-certdog-adcs-agent.ps1 -CertdogUrl https://certdog.krestfield.com/certdog/api
+```
+
+If an agent does not trust the certificate it will not connect. The reason is recorded in the agent's log and the Windows Application event log. It will connect by itself once this has been corrected. See [TLS Certificates](adcsagent.html#tls-certificates)  

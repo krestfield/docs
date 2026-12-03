@@ -9,4 +9,4 @@ permalink: /certdog/section/installation/
 
 # Installation
 
-Install Certdog on Windows or Linux, set up the ADCS driver, and add servers for scale or high availability.
+Install Certdog on Windows or Linux, set up the ADCS agent, and add servers for scale or high availability.

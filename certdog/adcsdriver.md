@@ -1,12 +1,16 @@
 ---
 layout: default
-title: ADCS Driver
+title: ADCS Driver (Legacy)
 parent: Installation
-nav_order: 60
+nav_order: 65
 grand_parent: Certdog
 keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Services", "Windows CA"]
 ---
 # Certdog ADCS (Microsoft CA) Driver
+
+> **This is the legacy ADCS Driver.**  
+> From version 1.18 it is replaced by the [ADCS Agent](adcsagent.html) and you should migrate to the agent. The agent does not need access to the certdog database, is simpler to install on other servers, and adds support for requests that require CA manager approval and for synchronising certificates from the CA.  
+> The driver continues to work and existing installations are not changed by an upgrade, but it will be removed in a later release. See [Migrating to the ADCS Agent](#migrating-to-the-adcs-agent) at the end of this page
 
 This component is the interface to ADCS (Active Directory Certificate Services)  
 
@@ -182,3 +186,19 @@ e.g.
 ![image-20201222143722766](./images/threadsenvvar.png) 
 
 Restart the Krestfield Adcs Driver from the services snapin  
+
+## Migrating to the ADCS Agent
+
+From version 1.18 the [ADCS Agent](adcsagent.html) replaces this driver  
+
+The driver and the agent can be installed on the same server and run side by side. Each Certificate Issuer uses one or the other (the **Connection** setting on the issuer), so issuers can be moved to the agent one at a time and moved back if required  
+
+In summary:
+
+1. Install the agent. See [Installing on the certdog Server](adcsagent.html#installing-on-the-certdog-server) or [Installing on Another Server](adcsagent.html#installing-on-another-server)
+2. Edit each Microsoft CA Certificate Issuer, change **Connection** to *ADCS agent* and select the agent(s)
+3. Test, then uninstall the driver
+
+The full steps, and a comparison of the driver and the agent, are here: [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)  
+
+Once an issuer is using the agent, see [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html) for the settings that are then available  

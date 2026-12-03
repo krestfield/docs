@@ -27,5 +27,5 @@ When you request a certificate you then select the *Organisational TLS Certifica
 For more information on creating certificate issuers click one of the following links:
 
 * [Create a Local Certificate Issuer](create_local_certificate_issuer.html#3-create-a-certificate-issuer)
-* [Create a Microsoft AD CS Certificate Issuer](create_adcs_certificate_issuer.html#2-create-a-certificate-issuer)
+* [Create a Microsoft AD CS Certificate Issuer](create_adcs_certificate_issuer.html#2-create-a-certificate-issuer) (for versions before 1.18, or the legacy ADCS Driver, see [here](create_adcs_certificate_issuer_legacy.html#2-create-a-certificate-issuer))
 * [Create an EJBCA Certificate Issuer](create_ejbca_issuer.html#configure-ejbca-issuer)

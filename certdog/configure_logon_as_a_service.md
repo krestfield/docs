@@ -8,7 +8,7 @@ grand_parent: Certdog
 
 # Configuring Logon as a Service
 
-When configuring a Microsoft CA (ADCS), a credential is required. This credential is used by the ADCS Driver to request certificates from the CA. It must have the correct permissions on the CA and certificate templates in order to provision the certificates. See [here](https://krestfield.github.io/docs/pki/setting_adcs_template_permissions.html) for configuring permissions on a certificate template  
+When configuring a Microsoft CA (ADCS), a credential is required. This credential is used by the [ADCS Agent](adcsagent.html) (or the legacy [ADCS Driver](adcsdriver.html)) to request certificates from the CA. It must have the correct permissions on the CA and certificate templates in order to provision the certificates. See [here](https://krestfield.github.io/docs/pki/setting_adcs_template_permissions.html) for configuring permissions on a certificate template  
 
 You will normally use a Service Account for this purpose. This account requires the **Logon as a Service** right and this is usually coupled with the **Deny Logon Locally** assignment. This is fairly self explanatory but means that this account can run as a service on a server but could not be used by a user to logon to that (or another) server
 
@@ -18,7 +18,7 @@ Note that everyone's domain will be configured differently and there may be proc
 
 ### Summary
 
-In summary the steps to create an account that can then be used as the Credential to access a Microsoft CA (via the ADCS Driver) are as follows:
+In summary the steps to create an account that can then be used as the Credential to access a Microsoft CA (via the ADCS Agent or ADCS Driver) are as follows:
 
 1. Create an account in AD
 2. Create a group for service accounts e.g. **SERVICE_ACCOUNTS**

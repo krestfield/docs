@@ -9,6 +9,9 @@ grand_parent: Certdog
 
 > From version 1.17
 
+> From version 1.18 this can be done without scripts. The [ADCS Agent](adcsagent.html) can continually synchronise the certificates in the AD CS database with certdog, including revocations, and is configured from the Certificate Issuer. See [Synchronising Certificates from AD CS](adcs_certificate_sync.html).  
+> The script described below remains available and can be used where the ADCS Agent is not in use
+
 Certificates issued from Active Directory Certificate Services can continually be pulled into the certdog database using the Scripts functionality.
 
 ## Configuration

@@ -117,9 +117,15 @@ The Krestfield CertDog Service service could not be started.
 
 This may be because the service is taking longer than expected to start the first time. Wait a short period then attempt to access the URL (e.g. https://127.0.0.1/certdog) anyway. If running OK, then the upgrade has succeeded. 
 
-### Step 6: Upgrade the ADCS Driver
+### Step 6: Upgrade the ADCS Agent or Driver
 
-If you are using the ADCS Driver to interface with the Microsoft CA. You should also perform the following steps:
+This step is only required if you interface with a Microsoft CA  
+
+**If you are using the ADCS Agent** (available from version 1.18), upgrade each agent. On the certdog server, open a PowerShell window as Administrator, navigate to the ``.\install`` directory and run ``.\install-adcs-service.ps1``. For agents on other servers see [Upgrading](adcsagent.html#upgrading). The agent keeps its registration and does not need to be approved again  
+
+**If you are upgrading to version 1.18 from an earlier version**, your Microsoft CA Certificate Issuers continue to use the ADCS Driver and nothing changes until you choose to switch them. Upgrade the driver as described below. You can then move to the new [ADCS Agent](adcsagent.html) when ready. See [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)  
+
+**If you are using the ADCS Driver**, you should also perform the following steps:
 
 * Start **Apps and Features**. Locate the **Certdog ADCS Driver** and select **Uninstall**
 * As an Administrator, run the ``AdcsDriverInstaller.msi``file from the ``\install\bin`` directory (e.g. ``c:\certdog\install\bin\AdcsDriverInstaller.msi``)

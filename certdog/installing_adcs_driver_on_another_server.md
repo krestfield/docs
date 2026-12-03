@@ -1,12 +1,15 @@
 ---
 layout: default
-title: Installing ADCS on Another Machine
+title: Installing the ADCS Driver on Another Machine (Legacy)
 parent: Installation
 nav_order: 70
 grand_parent: Certdog
 ---
 
-# Installing the ADCS Agent on another machine
+# Installing the ADCS Driver on another machine
+
+> **This guide is for the legacy ADCS Driver.**  
+> From version 1.18 use the [ADCS Agent](adcsagent.html) instead. The agent connects to certdog over HTTPS and does not need access to the database, so none of the database changes described below are required. Simply copy a folder to the other machine and run a script. See [Installing on Another Server](adcsagent.html#installing-on-another-server)
 
 The free version of certdog assumes that all components will be installed on the same machine. But if you wish to connect to a Microsoft CA on another domain (or from a non-domain connected machine), you will need to install the ADCS driver separately
 

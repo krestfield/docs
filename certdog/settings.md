@@ -99,4 +99,4 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
   * As above but this timeout occurs when attempting to obtain the list of templates from the CA
 
 * Response Poll Interval
-  * This is the time the API will wait (in milliseconds) before checking if the ADCS Agent has obtained a certificate. If you have a fast CA, this can be reduced for more responsiveness 
+  * This is the time the API will wait (in milliseconds) before checking if the legacy [ADCS Driver](adcsdriver.html) has obtained a certificate. If you have a fast CA, this can be reduced for more responsiveness. It is not used with the [ADCS Agent](adcsagent.html) (from version 1.18), which returns each certificate as soon as it has been issued 

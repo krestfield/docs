@@ -35,9 +35,11 @@ The host does not need to be in the same domain (or any domain), nor on the same
 
 In this example, the host could be a Linux machine.  Domains 1 and 2 would be two separate active directory domains, that may or may not have a trust relationship
 
-For each domain, an ADCS agent would be deployed onto a server that is in the same domain as the CA i.e. Server 1 and Server 2 in this example 
+For each domain, an [ADCS agent](adcsagent.html) would be deployed onto a server that is in the same domain as the CA i.e. Server 1 and Server 2 in this example 
 
-Outgoing ports (by default these are 27017,27018 and 27019) from the servers (Server 1 and Server 2) would need to be opened to the Linux host
+From version 1.18 the ADCS Agent connects out to certdog over HTTPS. The servers (Server 1 and Server 2) therefore only need to be able to reach the certdog host on its HTTPS port (443 by default). No inbound ports need to be opened on those servers and the agents do not need access to the database  
+
+If you are using the legacy [ADCS Driver](adcsdriver.html) instead, it connects directly to the database, so outgoing ports (by default these are 27017,27018 and 27019) from the servers (Server 1 and Server 2) would need to be opened to the Linux host
 
 ### Multi Server Load Balanced
 

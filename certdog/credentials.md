@@ -13,7 +13,7 @@ When you configure a Microsoft Certificate Issuer you must either specify a cred
 
 When you configure other issuers, you may only need to configure a password credential
 
-When a certificate is requested from the Certificate Issuer (or the Microsoft CA's templates are queried) this account is used by the ADCS Agent. If *No Credential* is selected the account that the ADCS Agent service is running under will be used instead  
+When a certificate is requested from the Certificate Issuer (or the Microsoft CA's templates are queried) this account is used by the [ADCS Agent](adcsagent.html). If *No Credential* is selected the account that the ADCS Agent service is running under will be used instead. See [Service Account](adcsagent.html#service-account) for the options  
 
 ---
 

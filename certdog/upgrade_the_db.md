@@ -126,7 +126,7 @@ If you have have made changes to your TLS certificates - server or database, the
 
 <u>Validating</u>
 
-Once complete, ensure that all operations, including logging on and requesting certificates are operating correctly. Restart the AD CS Driver is this is in use. This component must trust the database certificate and will fail to connect back if any of the replaced certificates are untrusted.
+Once complete, ensure that all operations, including logging on and requesting certificates are operating correctly. Restart the AD CS Driver is this is in use. This component must trust the database certificate and will fail to connect back if any of the replaced certificates are untrusted. (The [ADCS Agent](adcsagent.html), from version 1.18, does not connect to the database and does not need to be restarted.)
 
 ### Troubleshooting
 

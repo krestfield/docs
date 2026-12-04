@@ -187,11 +187,9 @@ Go to ``https://<this server>:1443/certdog``. Your browser warns that the connec
 give Certdog a trusted TLS certificate (see [Configure Server SSL](configure_server_ssl.html)): click
 **Advanced**, then **Continue**.
 
-![The Certdog login page](./images/certdog-118-login.png)
+![The Certdog sign-in page](./images/login_page.png)
 
-Log in as the first administrator.
-
-![Certdog after the first login](./images/certdog-118-first-login.png)
+Sign in as the first administrator.
 
 Then see [Post Installation](post-Installation.html), in particular setting the **System URL**.
 

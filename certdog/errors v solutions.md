@@ -80,6 +80,8 @@ You may also try running the ADCS Agent service under this account and setting t
 
 ### Login screen runs slow
 
+> This applies to versions before 1.18 only. From 1.18 the sign-in screen has no video background, and the file below no longer exists.
+
 On some virtual machines that have limited graphics processing power or that may have 3d acceleration switched off, the login screen can appear to run slow
 
 <u>Error</u>

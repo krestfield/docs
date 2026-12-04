@@ -242,17 +242,13 @@ Your browser warns that the connection is not private: Certdog uses a temporary 
 one your organisation trusts (see [Replace the temporary TLS certificate](#4-replace-the-temporary-tls-certificate)
 below). Click **Advanced**, then **Continue**.
 
-![The Certdog login page](./images/certdog-118-login.png)
+![The Certdog sign-in page](./images/login_page.png)
 
-Log in as the first administrator. You see the **Certificates** page, empty for now. The version is shown at the
+Sign in as the first administrator. You see the **Certificates** page, empty for now. The version is shown at the
 foot of every page.
 
-![Certdog after the first login](./images/certdog-118-first-login.png)
-
-If you installed with ``-unattended`` and did not give a password, log in as ``admin`` with the password
-``password``. You are asked to choose a new password straight away:
-
-![Changing the default password at first login](./images/certdog-118-change-password.png)
+If you installed with ``-unattended`` and did not give a password, sign in as ``admin`` with the password
+``password``. You are asked to choose a new password straight away.
 
 ## 4. Replace the temporary TLS certificate
 

@@ -4,45 +4,133 @@ title: Get the Docker Image
 parent: Containers & Kubernetes
 nav_order: 10
 grand_parent: Certdog
+keywords: ["docker", "container", "volume", "upgrade"]
 ---
 # Get the Docker Image
 
-Take a look here on the docker hub:
+> From version: 1.18.0
 
+The Certdog image holds Certdog and its database (MongoDB) in one container. It is made from the Linux installer,
+so it is configured just as a [Linux installation](linux_installation.html) is. It is on Docker Hub:
 [https://hub.docker.com/r/krestfield/certdog](https://hub.docker.com/r/krestfield/certdog)
 
-Or just grab the image:
+## Run it
 
 ```bash
-docker pull krestfield/certdog
+docker run -d -p 443:443 -p 80:80 -p 8443:8443 -v certdog-data:/var/lib/certdog --name certdog krestfield/certdog
 ```
 
-Start the image:
+Certdog is configured on each container's **first start**, not when the image was built, so every container has
+its own database passwords and master password. The first start takes a minute or two longer;
+``docker logs certdog`` shows what it is doing:
+
+![The first start of a container](./images/docker-first-start.png)
+
+``docker ps`` shows the container as ``healthy`` once Certdog is answering. Then go to
+[https://127.0.0.1/certdog](https://127.0.0.1/certdog) and log in as **admin** with the password **password**. You
+are asked to choose a new password straight away.
+
+{: .note }
+> The ``-v certdog-data:/var/lib/certdog`` keeps Certdog's data in a named volume, so that it is kept when the
+> container is removed, and can be given to the container of a newer image to upgrade it. Without it, Docker
+> makes an anonymous volume, which is removed with the container
+
+### If port 443 is already in use
+
+Map other ports on the host, e.g. 1443 and 1480, and go to ``https://127.0.0.1:1443/certdog``:
 
 ```bash
-docker run -d -p 443:443 --name certdog krestfield/certdog
+docker run -d -p 1443:443 -p 1480:80 -p 8443:8443 -v certdog-data:/var/lib/certdog --name certdog krestfield/certdog
 ```
 
-And when running, open a  browser and navigate to:  
+## Settings
 
-[https://127.0.0.1](https://127.0.0.1)  
+These environment variables are used on the container's first start:
 
-Making sure you don't have any other instances of IIS, Apache or Tomcat listening on port 443  
+| Variable | |
+|---|---|
+| ``CERTDOG_FIRST_ADMIN_USERNAME`` | The first administrator (default ``admin``) |
+| ``CERTDOG_FIRST_ADMIN_EMAIL`` | Their email address (default ``certdog@example.com``) |
+| ``CERTDOG_FIRST_ADMIN_PASSWORD`` | Their password. Without it, it is ``password``, which must be changed at first login |
+| ``CERTDOG_FIRST_ADMIN_PASSWORD_FILE`` | A file holding their password, e.g. a Docker secret, instead of the above (which ``docker inspect`` would show) |
+| ``CERTDOG_ENABLE_MCP`` | ``y`` to enable AI assistant access (MCP). See [Certdog AI (MCP)](certdog-ai-mcp.html) |
 
-Login with username: **admin** password: **password**  
+For example:
 
-### Issue a Certificate
+```bash
+docker run -d -p 443:443 -p 80:80 -p 8443:8443 -v certdog-data:/var/lib/certdog \
+    -e CERTDOG_FIRST_ADMIN_EMAIL=pki@example.com \
+    -e CERTDOG_FIRST_ADMIN_PASSWORD_FILE=/run/secrets/certdog_admin \
+    --name certdog krestfield/certdog
+```
 
-The image comes pre-configured with a Local CA and profiles for TLS and Code Signing - more can be easily added  
+## The data
 
-From the menu, choose **Request  > DN Request**
+Everything the container changes is in ``/var/lib/certdog``, the volume:
 
-<img src=".\images\image-20210121134446386.png" alt="image-20210121134446386" style="zoom:67%;" />
+| Folder | What it holds |
+|---|---|
+| ``/var/lib/certdog/certdog`` | The installation: configuration, certificates, the master password, logs |
+| ``/var/lib/certdog/mongodb`` | The database, its configuration and its TLS key |
+| ``/var/lib/certdog/backups`` | The installations that upgrades replaced |
 
-Enter a value for the **DN** and enter a **password** (the issuer and CSR generator fields should be pre-populated for now). If you want to add any SANs (Subject Alternative Names, click the drop down and add). Then click **Request Certificate**  
+The master password is in ``/var/lib/certdog/certdog/config/MASTERPASSWORD.txt``, and the database passwords in
+``/var/lib/certdog/certdog/config/pwd/DBPASSWORDS.txt``. Certdog's logs are in ``/var/lib/certdog/certdog/logs``.
 
-<img src=".\images\first_cert_issued.png" alt="image-20210121134641020" style="zoom:67%;" />
+To get a shell in the running container:
 
-Click **Download PKCS12** and save the file. Then click **More** to view further details about the certificate  
+```bash
+docker exec -it certdog bash
+```
 
-Browse the other documentation to set up more CAs, add users etc. Remember all operations can also be carried out via the REST API for scripting common tasks
+## Upgrade
+
+Run the new image with the same volume:
+
+```bash
+docker stop certdog
+docker rm certdog
+docker pull krestfield/certdog:<new version>
+docker run -d -p 443:443 -p 80:80 -p 8443:8443 -v certdog-data:/var/lib/certdog --name certdog krestfield/certdog:<new version>
+```
+
+When it starts, the container sees that the volume holds an older version and upgrades it, as
+[upgrading on Linux](upgrading.html#linux) does: it keeps the configuration, certificates, logs and database, adds
+the settings the new version needs, and backs up the previous installation to ``/var/lib/certdog/backups``.
+``docker logs certdog`` shows what it did:
+
+![The container upgrading the data in its volume](./images/docker-upgrade.png)
+
+An image older than the version in the volume does not start, and changes nothing.
+
+{: .tip }
+> Back up the volume before upgrading, e.g.
+> ``docker run --rm -v certdog-data:/data -v "$PWD":/backup debian tar -czf /backup/certdog-data.tar.gz -C /data .``
+> with the container stopped
+
+### Going back to the previous version
+
+Stop the container, restore the backup with a one-off container, then run the previous image:
+
+```bash
+docker stop certdog
+docker rm certdog
+docker run --rm -v certdog-data:/var/lib/certdog krestfield/certdog:<new version> ls /var/lib/certdog/backups
+docker run --rm -v certdog-data:/var/lib/certdog krestfield/certdog:<new version> \
+    /opt/certdog/install/upgrade.sh --install-dir /var/lib/certdog/certdog \
+    --restore /var/lib/certdog/backups/<backup> --yes --no-start
+docker run -d -p 443:443 -p 80:80 -p 8443:8443 -v certdog-data:/var/lib/certdog --name certdog krestfield/certdog:<previous version>
+```
+
+The database is not changed by an upgrade (apart from new indexes), so it does not need to be restored.
+
+### From an image before 1.18
+
+Containers made from images before 1.18 kept their data inside the container, not in a volume, so they cannot be
+upgraded this way. Copy out what you need (e.g. with ``docker cp``) before removing such a container, and set up
+the new one again.
+
+## Issue a certificate
+
+A new container has no certificate issuers yet. To issue certificates, create a Local CA and a certificate issuer:
+see [Getting Started](getting_started.html) and [Create a Local Certificate Issuer](create_local_certificate_issuer.html).

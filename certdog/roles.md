@@ -55,7 +55,7 @@ There are three types of role:
 | CA Manager | Configure Certificate Issuers (including certificate synchronisation from Microsoft CAs), Local CAs, profiles, key stores, OCSP, revocation monitors, DN restrictions, CSR generators and CA credentials. Can view the list of ADCS agents in order to select them for a Certificate Issuer |
 | Automation Manager | Manage workflows, tasks, scripts and agents (including adding, approving and deleting ADCS agents) |
 | Interfaces Manager | Configure the ACME, EST and SCEP interfaces |
-| Infrastructure Administrator | Email server, system settings, notifications and logs. No access to certificates or CAs |
+| Infrastructure Administrator | Email server, system settings, notifications, logs and the dashboards added for everyone. No access to certificates or CAs |
 | User Manager | Manage users, teams, roles and Active Directory settings. See [Identity & Access](#identity--access) below |
 | Auditor | Read-only access to certificates, issuers, configuration and logs. Cannot download private keys or see secrets (such as CA credentials, SCEP challenge secrets, ACME EAB keys or EST device secrets) |
 

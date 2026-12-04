@@ -65,7 +65,7 @@ Some things do not need to be included in a role as all logged in users can acce
 
 * Their own account (via the ![image-20210109153916067](./images/user_icon.png) icon) e.g. viewing their teams, changing their password and revoking their own API tokens
 * Logging out
-* The **Dashboard**. The dashboard only shows information on the certificates the user is permitted to see (see *Users Can See* under [Additional Permissions](#additional-permissions)). Sections that require other permissions (such as the Revocation Monitor) are only shown to users that have those permissions
+* The **Dashboards** (see [Dashboards](dashboards.html)). Each dashboard only shows information on the certificates the user is permitted to see (see *Users Can See* under [Additional Permissions](#additional-permissions)). Sections that require other permissions (such as the Revocation Monitor on the *Certificate overview* dashboard) are only shown to users that have those permissions. Adding dashboards for everyone, and choosing the default dashboard for everyone, need the `/admin/dashboards` permissions (part of the *Infrastructure Administrator* role)
 
 ---
 
@@ -250,7 +250,7 @@ Where possible, give users roles that permit only what they need (e.g. CA Manage
 
 ### What Users See
 
-The menu only shows the items that a user's roles permit. For example, a member of a team with only the *CA Manager* role will see the *Dashboard*, *Certificate Issuers*, *Local CAs* and other CA configuration items, but not *Certificates*, *Users* or *Teams*  
+The menu only shows the items that a user's roles permit. For example, a member of a team with only the *CA Manager* role will see the *Dashboards*, *Certificate Issuers*, *Local CAs* and other CA configuration items, but not *Certificates*, *Users* or *Teams*  
 
 If a user attempts to call an end point (via the API) that their roles do not permit, a ``403 Forbidden`` response is returned  
 

@@ -268,13 +268,13 @@ Clearing of the cache is browser dependant but for Chrome, click the![image-2025
 
 Access the certdog site. If you are still logged in from a previous session, click the user icon (top-right) and click Log Out.
 
-The logon screen should now show the OAuth button:
+The sign-in screen should now show the **Sign in with single sign-on** button:
 
-<img src="./images/image-20250926090231821.png" alt="image-20250926090231821" style="zoom:50%;" />
+<img src="./images/login_page_sso.png" alt="The sign-in screen with single sign-on" style="zoom:50%;" />
 
 If you don't see this. Check the ``config.json`` file as configured above, ensuring it has an oauth entry and the formatting and data are correct. Ensure that the browser cache has been cleared.
 
-At this point, clicking the **OAuth** button will fail as no groups have yet been mapped. This needs to be configured first, as described in the next section.
+At this point, clicking the **Sign in with single sign-on** button will fail as no groups have yet been mapped. This needs to be configured first, as described in the next section.
 
 ## Map Entra ID Groups to Certdog Teams
 
@@ -346,13 +346,13 @@ There is still the option to login with a local or Active Directory account (if 
 https://[certdog server]/certdog/ui/#/login
 ```
 
-Or by simply choosing the **Log Out** option from the user icon at the top of the screen. In both cases you will be presented with the login screen:
+Or by simply choosing the **Log Out** option from the user icon at the top of the screen. In both cases you will be presented with the sign-in screen:
 
-<img src="./images/image-20250918115043674.png" alt="image-20250918115043674" style="zoom:67%;" />
+<img src="./images/login_page_sso.png" alt="The sign-in screen with single sign-on" style="zoom:67%;" />
 
-You may enter username and password details for local or AD users and click **Login**. You can still invoke the OAuth process from this screen by clicking the **OAuth** button.
+You may enter username and password details for local or AD users and click **Sign in**. You can still invoke the OAuth process from this screen by clicking the **Sign in with single sign-on** button.
 
-Clicking the **OAuth** button will always ask you to confirm what account you wish to use. This is intentional to allow the switching of accounts.
+Clicking the **Sign in with single sign-on** button will always ask you to confirm what account you wish to use. This is intentional to allow the switching of accounts.
 
 ## Mapping alternative User ID claims
 

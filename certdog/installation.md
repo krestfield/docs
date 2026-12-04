@@ -225,11 +225,11 @@ You should see a warning such as:
 
 This is because we have not yet configured a valid SSL certificate.  For now, click **Advanced** then click **Continue to 127.0.0.1 (unsafe)** 
 
-You should see the login screen:
+You should see the sign-in screen:
 
-<img src=".\images\login.png" alt="image-20210325144153311" style="zoom:67%;" />
+<img src="./images/login_page.png" alt="The certdog sign-in screen" style="zoom:67%;" />
 
-Enter the **username** and **password** for the First Admin User that you provided during the installation and click **Login**  
+Enter the **username** and **password** for the First Admin User that you provided during the installation and click **Sign in**  
 
 You should be logged in OK.  The initial view will be ***Certificates***, but at this stage there are none to show    
 

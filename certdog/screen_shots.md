@@ -8,11 +8,44 @@ grand_parent: Certdog
 
 # Certdog Screen Shots
 
-### Dashboard
+### Sign In
 
-An overview of the certificate estate
+Sign in with a local or Active Directory account, or with single sign-on (OAuth) when configured
 
-![image-20250605135056151](./images/image-20250605135056151.png)
+<img src="./images/login_page_sso.png" alt="The certdog sign-in screen" style="zoom:67%;" />
+
+### Dashboards
+
+A choice of dashboards, each looking at the certificate estate in a different way. Make any of them your default, and
+add your own (see [Dashboards](dashboards.html))
+
+**Certificate overview**: expiry, issuers, key algorithms, recent activity and revocation monitoring
+
+![Certificate overview dashboard](./images/dashboard_overview.png)
+
+**PQC readiness**: which algorithms are in use, and how far the move to post-quantum has got
+
+![PQC readiness dashboard](./images/dashboard_pqc_readiness.png)
+
+**Expiry galaxy**: every CA and its certificates, orbiting at their days to expiry
+
+![Expiry galaxy dashboard](./images/dashboard_expiry_galaxy.png)
+
+**Trust map**: roots, issuing CAs and the certificates under them: what a CA problem would hit
+
+![Trust map dashboard](./images/dashboard_trust_map.png)
+
+**Renewal readiness**: how many renewals shorter public certificate lives will bring, and how many are automated
+
+![Renewal readiness dashboard](./images/dashboard_renewal_readiness.png)
+
+**CA migration**: certificates moving from one CA to another over time
+
+![CA migration dashboard](./images/dashboard_ca_migration.png)
+
+**Custom dashboards**: administrators can add dashboards for everyone (see [Custom Dashboards](custom_dashboards.html))
+
+![A custom dashboard](./images/dashboard_custom_example.png)
 
 ### Certificates
 

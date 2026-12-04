@@ -149,7 +149,9 @@ Enter a **Name** and select the **Local Configuration** and **Certificate Profil
 
 If required, select the DN Restriction. See [here](dn_restrictions.html) for more details on configuring DN restrictions
 
-Select the **Team**(s) that will be authorised to use this issuer. Members of these teams will be able to issue and revoke certificates  
+Under **Authorise Teams**, add the **Team**(s) that will be authorised to use this issuer (or tick **Select All**). Members of these teams will be able to issue and revoke certificates, as their teams' [Roles](roles.html) allow. Type part of a name to search the list, then click it (or use the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it  
+
+Under **Permitted CSR Generators**, add the CSR Generators that may be used with this issuer for DN requests in the same way  
 
 Click **Add**  
 

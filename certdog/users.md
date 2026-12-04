@@ -31,7 +31,7 @@ See [Email Settings](email_settings.html) to edit the message that is sent to th
 
 You can also just set a password manually and also have the option at any time of selecting the **Force change at next login**
 
-Choose the team(s) to add the user to. What the user can do is determined by the [Roles](roles.html) of these teams. Note that if no team is chosen, the user will be able to login but will be unable to request any certificates as *Certificate Issuer* permissions are managed at the team level  
+Choose the team(s) to add the user to in the *Add a team...* box. Type part of a name to search the list, then click it (or use the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it. What the user can do is determined by the [Roles](roles.html) of these teams. Note that if no team is chosen, the user will be able to login but will be unable to request any certificates as *Certificate Issuer* permissions are managed at the team level  
 
 Click **Add**  
 

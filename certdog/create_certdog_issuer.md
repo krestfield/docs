@@ -128,8 +128,8 @@ These are the same as for other issuers:
 
 * **Allow DN Requests**. Allow users to request a certificate by entering a DN, with the RA certdog generating the key and CSR. The upstream issuer must also allow DN requests (the upstream certdog only ever receives a CSR, but it applies its own setting)
 * **DN Restriction**. Optionally, a [DN Restriction](dn_restrictions.html) checked on the RA before a request is sent
-* **Authorise Teams**. The teams on the RA certdog that may use this issuer
-* **Permitted CSR Generators**. The [CSR Generators](create_csr_generator.html) that may be used for DN requests
+* **Authorise Teams**. The teams on the RA certdog that may use this issuer. Type part of a team's name to search, then click it to add it (click the **x** to remove one)
+* **Permitted CSR Generators**. The [CSR Generators](create_csr_generator.html) that may be used for DN requests, added in the same way
 
 Note that the upstream certdog applies its own rules to every request as well: its DN restrictions, its issuer's settings and its workflows (including any approvals). The settings here can only narrow what is allowed, never widen it  
 

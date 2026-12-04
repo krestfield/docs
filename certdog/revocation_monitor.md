@@ -287,6 +287,12 @@ The ``event`` is ``failure`` or ``recovery``. Use a custom **Webhook payload** f
 
 A certdog notification can be sent to **Everyone**, to chosen **Teams**, or to chosen **Users**. It appears in the notification bell at the top of the certdog console
 
+For **Teams** or **Users**, add who to notify. Type part of a name to search the list, then click it (or use the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it. Users can also be found by their email address. All members of a chosen team are notified
+
+<img src="./images/revmon_notify_teams.png" alt="Choosing the teams to notify" style="zoom:80%;" />
+
+If a chosen team or user is later deleted, it is shown as *Deleted team* (or *Deleted user*) when the monitor is edited. Click its **x** to remove it
+
 Each monitor raises **one** notification, which follows its state:
 
 * When the monitor starts failing, a **Critical** notification is raised, e.g. *Revocation monitor failing: Partner CA OCSP*, with the reason

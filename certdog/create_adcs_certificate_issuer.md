@@ -103,9 +103,11 @@ If this fails, the error returned from the agent or the CA will be displayed. Se
 
 If you wish to apply any DN restrictions to this issuer, select the **DN Restriction** from the drop down list. See [here](dn_restrictions.html) for details on configuring DN Restrictions  
 
-Select the **team** that will have access to this Certificate Issuer. All members of this team will be able to request and revoke certificates from this issuer  
+Under **Authorise Teams**, add the teams that will have access to this Certificate Issuer (or tick **Select All**). Members of these teams will be able to use this issuer, as their teams' [Roles](roles.html) allow. Type part of a name to search the list, then click it (or use the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it  
 
-For **Permitted CSR Generators** select which CSR Generators may be used with this issuer when DN requests are allowed. See [Create a CSR Generator](create_csr_generator.html)  
+For **Permitted CSR Generators** add the CSR Generators that may be used with this issuer when DN requests are allowed, in the same way. See [Create a CSR Generator](create_csr_generator.html)  
+
+<img src="./images/issuer_teams_generators.png" alt="Authorise Teams and Permitted CSR Generators" style="zoom:80%;" />
 
 **Sync Certificates** can be left off for now. It allows the certificates that the CA has issued (including those not requested through certdog) to be imported into certdog automatically. See [Synchronising Certificates from AD CS](adcs_certificate_sync.html)  
 

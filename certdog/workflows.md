@@ -95,6 +95,10 @@ Choose when the workflow should run. The options are:
 
 Next choose any criteria that must be satisfied for this workflow to be triggered. If none are selected then the Workflow will always be triggered. If multiple options are selected (e.g. *If Team Matches* and *If User Matches* are set) then if both are true, the Workflow will be triggered
 
+The teams, issuers and users to match are chosen by typing part of a name to search the list, then clicking it (or using the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it:
+
+<img src="./images/workflow_criteria.png" alt="Choosing the teams, issuers and users to match" style="zoom:80%;" />
+
 The following options are available here:
 
 * **If DN Matches Regex**
@@ -103,13 +107,13 @@ The following options are available here:
   
 * **If Team Matches**
   
-  Click **Select Teams** and select one or more teams. If a user in any of these teams makes the request, the Workflow will activate
+  Add one or more teams. If a user in any of these teams makes the request, the Workflow will activate
 * **If Issuer Matches**
   
-  Click **Select Issuers** and select one or more Certificate Issuers. If a request is made from one of these Certificate Issuers, the Workflow will activate
+  Add one or more Certificate Issuers. If a request is made from one of these Certificate Issuers, the Workflow will activate
 * **If User Matches**
   
-  Click **Select Users** and select one or more Users. If a request is made from any of these Users, the Workflow will activate
+  Add one or more Users (you can search by username or email). If a request is made from any of these Users, the Workflow will activate
   
 * **If Expires in Days**
 
@@ -144,10 +148,12 @@ When **Obtain Approval** is selected, the *Approval From* options are:
   * From version 1.18, this option is only available for existing workflows that already use it (it is shown as *Any Admin (legacy)*). For new workflows, choose **Team** and select the teams whose members should approve (for example your administrator team, or a team with the *Request Approver* role)
 
 * **User**
-  * Click **Select Users** and select one or more Users who can approve the request
+  * Add one or more Users, any of whom can approve the request, in the *Approving Users* box
 
 * **Team**
-  * Click **Select Teams** and select one or more Teams, members of which can then approve the request
+  * Add one or more Teams in the *Approving Teams* box. Members of these teams can then approve the request
+
+<img src="./images/workflow_approvers.png" alt="Choosing the approving teams" style="zoom:80%;" />
 
 Note: That that the same user cannot approve their own requests, even if they meet the approval criteria. For example if an Administrator makes a request and approval is set to be from *Any Administrator*, another Administrator must still approve  
 

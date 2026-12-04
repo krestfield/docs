@@ -150,7 +150,8 @@ Enter the details as follows:
 * **End Entity Profile Name**: The name of the end entity profile. See step 4 above.
 * **Certificate Profile Name** The name of the certificate profile. See step 3 above.
 * **DN Restriction**: If you wish to restrict the DNs from certdog (this can also be done from EJBCA), select the *DN Restriction* here
-* **Authorise Teams**: Finally, select the Team(s) whose members will have access to this issuer
+* **Authorise Teams**: Add the Team(s) whose members will have access to this issuer. Type part of a team's name to search, then click it to add it (click the **x** to remove one), or tick **Select All**
+* **Permitted CSR Generators**: Add the CSR Generators that may be used with this issuer for DN requests, in the same way
 
 Click **Add**
 

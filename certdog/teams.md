@@ -40,13 +40,15 @@ Enter a **name** and optionally, a **description**
 
 **Roles**
 
-Select the **Roles** for members of this team from the *Add a role...* list. A team must have at least one role. New teams start with the *User* role, which can be removed once another role has been added. To remove a role, click the **x** next to it  
+Select the **Roles** for members of this team in the *Add a role...* box. Type part of a name to search the list, then click it (or use the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it  
+
+<img src="./images/teams_roles.png" alt="Searching for a role" style="zoom:80%;" />
+
+A team must have at least one role. New teams start with the *User* role, which can be removed once another role has been added  
 
 If you wish to make everyone in this team an administrator, add the **Global Admin** role  
 
-The *Effective permissions* panel shows what members of the team will be able to do with the selected roles combined, including the [Additional Permissions](roles.html#additional-permissions) (what certificates they can see, whether they can revoke others' certificates and whether they can bypass workflows):
-
-<img src="./images/teams_roles.png" alt="Team Roles" style="zoom:80%;" />
+The *Effective permissions* panel (shown above) lists what members of the team will be able to do with the selected roles combined, including the [Additional Permissions](roles.html#additional-permissions) (what certificates they can see, whether they can revoke others' certificates and whether they can bypass workflows)  
 
 Note that if a user is a member of several teams, their permissions are combined across all of those teams. See [Combining Roles](roles.html#combining-roles)  
 
@@ -134,9 +136,11 @@ Click **Users** from the menu
 
 Search for and click on the User then select **Edit**  
 
- <img src=".\images\teams2.png" alt="image-20210222160044126" style="zoom:67%;" />
+Under *Team Membership*, add the teams in the *Add a team...* box. Type part of a name to search the list, then click it (or use the arrow keys and **Enter**) to add it. Click the **x** next to a name to remove it. Click **Update**  
 
-Select the teams from the *Teams* list. Multiple teams may be selected (in windows you can select multiple by holding down CTRL, on Mac OS you hold down the Command Key). Click **Update**  
+<img src="./images/users_teams.png" alt="Adding a user to a team" style="zoom:80%;" />
+
+The teams of Active Directory and OAuth users come from their group memberships, so they are shown but cannot be changed here. Edit the team's group mappings instead  
 
 Note that if a user is already a member of any teams their resulting permissions will be displayed beside *Current Certificate Issuers*. This view is only updated once the user has been added to a team (it will not change as you select the teams from the list)  
 
@@ -144,7 +148,7 @@ If you wish  to change *your ow*n permissions (Global Admins only - other users 
 
 1. Click the ![image-20210109153916067](./images/user_icon.png) icon and select **Profile**   
 
-2. Select the *Teams* you wish to be a member of 
+2. Add the *Teams* you wish to be a member of (or click the **x** to leave one) 
 3. Click **Update**
 
 If a user is not a member of any Team, they are given the *User* role (as in previous versions). As they have no *Permitted Certificate Issuers*, they will be able to logon to the system and view certificates but not request certificates nor make any changes to the system  

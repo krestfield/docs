@@ -357,11 +357,11 @@ Save the file
 
 On the certdog server, open the ``config.json`` file located here:
 
-``[certdog install]\tomcat\webapps\certdog#ui\config.json``
+``[certdog install]\tomcat\webapps\certdog#ui\config\config.json``
 
 E.g.
 
-``C:\certdog\tomcat\webapps\certdog#ui\config.json``
+``C:\certdog\tomcat\webapps\certdog#ui\config\config.json``
 
 It will contain a configuration similar to:
 
@@ -576,7 +576,7 @@ To check which this is, perform the following:
 On the certdog server, open the ``config.json`` file:
 
 ```
-[certdog install]\tomcat\webapps\certdog#ui\config.json
+[certdog install]\tomcat\webapps\certdog#ui\config\config.json
 ```
 
 It should look like something like the following:

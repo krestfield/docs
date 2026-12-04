@@ -8,6 +8,9 @@ grand_parent: Certdog
 
 # Certdog Debian Installation
 
+{: .note }
+> This page is for Certdog 1.17 and earlier. From 1.18, see [Linux Installation](linux_installation.html)
+
 ## Pre-Requisites
 
 * A Debian 13 installation. Note other versions may work but this version is confirmed

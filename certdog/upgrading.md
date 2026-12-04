@@ -4,120 +4,212 @@ title: Upgrading Certdog
 parent: Upgrading
 nav_order: 10
 grand_parent: Certdog
-keywords: ["update", "new version", "patch"]
+keywords: ["update", "new version", "patch", "upgrade.ps1", "upgrade.sh", "rollback", "restore"]
 ---
 
 # Upgrading Certdog
 
-**NOTE: When upgrading from versions up to 1.16 to version 1.17, please first update the database as described [here](upgrade_the_db.html)**  
+> From version: 1.18.0. For upgrades to earlier versions see [Manually Upgrading](manual_upgrade.html)
 
-This must be carried out before the steps below are followed. This is a one-time operation for the update to version 1.17
+From 1.18, Certdog upgrades itself in place. You unzip the new version **anywhere except over the installation**,
+and run its upgrade script against the installation. The script:
 
-### Step 1: Download
+* checks first, and **changes nothing if a check fails**
+* stops Certdog, **backs up the installation** beside it, updates it and starts it again
+* **keeps your configuration, certificates, logs and database**, adding only what the new version needs
+* puts the installation back as it was if a step fails before Certdog starts
+* can **restore the backup** later, to go back to the previous version
 
-Download the new installer zip as per the details [given here](download-locations.html)
+{: .note }
+> **Upgrading from 1.16 or earlier?** First upgrade the database as described in
+> [Upgrading The Database](upgrade_the_db.html). This is needed once, for the move to 1.17 or later
 
-### Step 2: Stop the services
+## Before you upgrade
 
-Open the services snapin and stop the following services:
+* **Back up the database.** The upgrade backs up the installation, but not the database (it only adds indexes to
+  it). See [Backup](backup.html)
+* **Plan a short maintenance window.** Certdog is unavailable while it is upgraded: usually a few minutes
+* **Upgrade a test installation first**, if you have one, with the same configuration
+* **Read the release notes** for the new version
+* **Check the free disk space**: the backup needs about as much space as the installation (without its logs)
 
-* Krestfield Cerdog Service
-* Krestfield Cerdog Database
+## Windows
 
-![Certdog Services](./images/upgrade_services.png)
+### 1. Unzip the new version elsewhere
 
-(To open the services snapin - click **Start**, type **services** and select the **Services App**)
-
-### Step 3: Backup current installation
-
-Rename or move your existing installation as we will be placing the new version at this location (if a rollback is required we will simply move the original folder back)
-
-For example, rename the following folder:
-
-```powershell
-c:\certdog
-```
-
-to
-
-```powershell
-c:\certdog.bak
-```
-
-(If Windows complains that the folder cannot be renamed as it is in use, check that the services have stopped and there are no powershell, command prompts or file explorer windows open that are accessing the folder)
-
-Make a note of this new location e.g. ``c:\certdog.bak`` as it is required in step 4 below
-
-### Step 4: Extract the new version
-
-Extract the contents of the new zip file to the original location. For example:
+Download the new ``certdog.zip`` (see [Download Locations](download-locations.html)), unblock it (right-click,
+**Properties**, **Unblock**), and unzip it to a new folder, **not** over the installation. For example:
 
 ```powershell
-c:\certdog
+Expand-Archive .\certdog.zip C:\certdog-new
 ```
 
-### Step 5: Run the upgrade
+### 2. Run its upgrade script
 
-Open a PowerShell window as Administrator and navigate to your installations ``.\install`` folder e.g.
+Open PowerShell **as Administrator** and run the new version's ``upgrade.ps1``:
 
 ```powershell
-c:\certdog\install
+C:\certdog-new\certdog\install\upgrade.ps1
 ```
 
-From the prompt, type ``.\upgrade.ps1`` and press **Enter**. E.g.
+It finds the installation from the registry. To upgrade one in another folder, give it:
+``-installDir D:\apps\certdog``.
+
+After you accept the EULA, it checks the installation and the new version, and shows what it will do:
+
+```
+Checking the installation
+  [  OK  ] Installation               C:\certdog, certdog 1.18.0
+  [  OK  ] New version                1.18.1
+  [  OK  ] Installed files            1907 listed in install/manifest.sha256
+  [  OK  ] Registration               the certdog service runs this installation
+  [  OK  ] certdog service            running: it will be stopped during the upgrade
+  [  OK  ] Java                       jdk-25.0.5.1+2 (already this version)
+  [  OK  ] Backup                     C:\certdog-backup-1.18.0-20261204-0930
+  [  OK  ] mongosh                    C:\certdog\mongodb\bin\mongosh.exe
+
+  Installation               C:\certdog
+  From                       certdog 1.18.0
+  To                         certdog 1.18.1
+  Backup                     C:\certdog-backup-1.18.0-20261204-0930
+
+certdog will be unavailable while it is upgraded. Its configuration, certificates, logs and database are kept.
+Continue? (y/n): y
+```
+
+Type **y**. It upgrades in six steps:
+
+| Step | What it does |
+|---|---|
+| 1. Stopping certdog | Stops the **Krestfield Certdog Service** |
+| 2. Backing up the installation | Copies the installation (without its logs) to ``certdog-backup-<old version>-<time>`` beside it |
+| 3. Updating certdog's files | Replaces the files the old version installed, keeping any your site changed |
+| 4. Updating the configuration | Adds the settings the new version needs |
+| 5. Database | Adds new indexes |
+| 6. Starting certdog | Starts the service and waits for Certdog to answer |
+
+At the end it shows where the backup and log are, and how to go back:
+
+```
+certdog has been upgraded to 1.18.1.
+
+  Backup of 1.18.0            C:\certdog-backup-1.18.0-20261204-0930
+  To go back to it            C:\certdog\install\upgrade.ps1 -installDir C:\certdog -restore C:\certdog-backup-1.18.0-20261204-0930
+  Log                         C:\certdog\logs\upgrade-20261204-0930.log
+
+The new version's files (C:\certdog-new\certdog, and the zip it came from) are no longer needed: you can delete them.
+
+When you are satisfied that the upgrade is working, you can delete the backup (C:\certdog-backup-1.18.0-20261204-0930).
+The database was not backed up: only new indexes were added to it.
+```
+
+### Windows options
+
+| Parameter | |
+|---|---|
+| ``-installDir <folder>`` | The installation to upgrade (default: the one in the registry) |
+| ``-acceptEula`` | Accept the EULA without asking |
+| ``-unattended`` | Ask nothing (needs ``-acceptEula``) |
+| ``-backupDir <folder>`` | Where to put the backup (default: beside the installation) |
+| ``-noStart`` | Do not start Certdog at the end |
+| ``-restore <backup>`` | Go back to a backup (see [Going back](#going-back-to-the-previous-version)) |
+
+The exit codes are those of the [installer](installation.html#exit-codes).
+
+## Linux
+
+Unpack the new version anywhere except over the installation, and run its ``upgrade.sh`` **as the user that owns
+the installation**:
+
+```bash
+mkdir -p /tmp/certdog-new
+tar -xzf certdog.tar.gz -C /tmp/certdog-new
+/tmp/certdog-new/certdog/install/upgrade.sh --install-dir /opt/certdog
+```
+
+It checks the installation, the new version, the permissions, Java and the free space for the backup:
+
+![upgrade.sh checking the installation](./images/linux-upgrade-checks.png)
+
+Type **y**, and it upgrades in the same six steps as on Windows. At the end it lists any configuration file it
+kept because your site had changed it, with the new version's copy beside it:
+
+![upgrade.sh upgrading](./images/linux-upgrade-steps.png)
+
+### Linux options
+
+| Option | |
+|---|---|
+| ``--install-dir <folder>`` | The installation to upgrade |
+| ``--accept-eula`` | Accept the EULA without asking |
+| ``--yes`` | Do not ask to continue |
+| ``--backup-dir <folder>`` | Where to put the backup (default: beside the installation) |
+| ``--no-start`` | Do not start Certdog at the end |
+| ``--restore <backup>`` | Go back to a backup |
+
+For example, unattended: ``upgrade.sh --install-dir /opt/certdog --accept-eula --yes``. The exit codes are those
+of [configure.sh](linux_installation.html#exit-codes).
+
+If you start Certdog with systemd, stop it with ``systemctl stop certdog`` before upgrading, and give ``--no-start``,
+then start it again with ``systemctl start certdog``.
+
+## Docker
+
+Run the new image with the same volume: see [Upgrade](get_the_docker_image.html#upgrade).
+
+## What the upgrade keeps
+
+| | |
+|---|---|
+| **Configuration and certificates** | ``config``, ``tomcat\conf`` and the UI's ``config`` are kept. A file your site changed is never replaced: the new version's copy is put beside it, as ``<name>.new-<version>`` (see below). Certificates and keys are only ever kept |
+| **server.xml** | Kept as it is. A service the new version adds (e.g. EST, in 1.18) is added to it, on the same address and with the same TLS certificate as the UI, on its default port or the next free one |
+| **application.properties** | Kept. Settings the new version has, and it does not, are added at the end with their explanation. A setting you commented out is not added again. A setting whose default changed is changed only if it still has the old default |
+| **Logs, and files your site added** (e.g. a JDBC driver in ``tomcat\lib``) | Never removed |
+| **The database** | Not changed, apart from new indexes |
+| **Java** | Replaced with the new version's Java, if it is different. On Linux, a Java given with ``--java-home`` is not changed |
+
+### The .new files
+
+When the upgrade keeps a file because your site changed it, it lists it at the end, e.g.
+``config\log4j2.xml (new: log4j2.xml.new-1.18.1)``. Compare each file with its ``.new`` copy, merge any change you
+want (for example a new logger), and then delete the ``.new`` file. Certdog runs with your file until you do.
+
+## Going back to the previous version
+
+If a step fails before Certdog starts, the upgrade puts the installation back as it was by itself (the failed one
+is kept as ``certdog.failed-<time>``, to look into).
+
+To go back later, run the **restored version's** upgrade script with ``-restore`` (or ``--restore``) and the backup:
 
 ```powershell
-PS C:\certdog\install> .\upgrade.ps1
-
-Krestfield Certdog Upgrade Version 1.7 to Version 1.8
-=====================================================
-
-End User Agreement (EULA)
-The EULA for this software can be obtained from the following location:
-https://krestfield.s3.eu-west-2.amazonaws.com/certdog/KrestfieldCertdogEULA.pdf
-
-By continuing and installing the software you accept the terms of this license agreement
-
-Type 'y' to accept and continue, any other key to reject: 
+C:\certdog\install\upgrade.ps1 -installDir C:\certdog -restore C:\certdog-backup-1.18.0-20261204-0930
 ```
 
-Download and examine the EULA referenced. If happy to accept, type ``y`` to proceed with the upgrade
-
-```powershell
-Before proceeding ensure you have performed the following:
-
-  1. The following services have been stopped:
-     * Krestfield Certdog Database
-     * Krestfield CertDog Service
-  2. You have moved your current installation to a backup location
-     E.g. Rename C:\certdog to C:\certdog.bak
-  3. You have unzipped the new installer to the previous installed location E.g. C:\certdog
-  4. You are running this script from the new installation C:\certdog\install\upgrade.ps1
-
-For more information see: https://krestfield.github.io/docs/certdog/upgrading.html
-
-Enter the location of your backup (previous certdog installation) location (e.g. c:\certdog.bak): c:\certdog.bak
-
-Copying files from previous installation...
-482 File(s) copied
-83 File(s) copied
-1 File(s) copied
-8 File(s) copied
-Starting services...
-Starting database...
-Starting certdog...
-Upgrade Complete!
+```bash
+/opt/certdog/install/upgrade.sh --install-dir /opt/certdog --restore /opt/certdog-backup-1.18.0-20261204-0930
 ```
 
-If a message such as the following is seen:
+It stops Certdog, moves the installation as it is now aside (to ``certdog.failed-<time>``), puts the backup back,
+and starts Certdog:
 
-```powershell
-The Krestfield CertDog Service service could not be started.
-```
+![upgrade.sh restoring a backup](./images/linux-upgrade-restore.png)
 
-This may be because the service is taking longer than expected to start the first time. Wait a short period then attempt to access the URL (e.g. https://127.0.0.1/certdog) anyway. If running OK, then the upgrade has succeeded. 
+The database is not changed. If the new version changed data in a way the old one cannot read (the release notes
+say so), restore the database from the backup you took before upgrading.
 
-### Step 6: Upgrade the ADCS Agent or Driver
+## Upgrading from 1.17
+
+The upgrade from 1.17 works in the same way. In addition:
+
+* 1.17 kept ``server.xml`` in ``config``: the upgrade moves it to ``tomcat\conf`` (leaving
+  ``config\server.xml.moved-to-tomcat-conf``)
+* The database, and its configuration, are left as they are: the TLS, replica set and access control that new
+  1.18 installations set up are not added to them
+* On Linux, new start and stop scripts are written
+
+## After the upgrade
+
+### Upgrade the ADCS Agent or Driver
 
 This step is only required if you interface with a Microsoft CA  
 
@@ -140,34 +232,21 @@ If after the upgrade, the driver shows as unregistered in the Certdog UI, re-reg
 
 * For each of your Microsoft Certificate issuers, click **Edit** and select the Permitted Agents (which in most cases will just be the one agent)
 
-## Rollback
+### Check it is working
 
-If anything fails or you wish to revert back to your previous version, perform the following:
+* Log in, and check the version shown at the foot of the page
+* Check the certificate issuers, and issue a test certificate
+* Check the log (``logs\upgrade-<time>.log``) and Certdog's logs for errors
+* Compare the ``.new`` files, if any were listed
 
-**Step 1**: Open the services snapin and stop the following services:
+When you are satisfied, delete the backup, and the new version's package and zip.
 
-* Krestfield Cerdog Database
+## Tips
 
-* Krestfield Cerdog Service
-
-**Step 2**: Either move of delete the current certdog installation folder (this will currently contain the upgraded installation) e.g. delete the following folder
-
-```powershell
-c:\certdog
-```
-
-If you are just switching between versions or wish to retain the new instance - move or rename the folder (rather than delete) - so it can be moved back to the installation location later
-
-**Step 3**: Move (or copy) your backed up installation folder to this location. For example, copy
-
-```powershell
-c:\certdog.bak
-```
-
-to
-
-```powershell
-c:\certdog
-```
-
-**Step 4**: Start the services
+* **Keep the backup** until the new version has been running for a while: it is the quickest way back
+* **Keep the old version's zip** too, until you have deleted the backup
+* **Script it.** ``-unattended -acceptEula`` (Windows) or ``--accept-eula --yes`` (Linux) run the upgrade without
+  questions, and the exit code says how it went
+* **Several servers?** Upgrade them one at a time, checking each, as they share the database. See
+  [Adding Additional Servers](adding_servers.html)
+* If something goes wrong, see [Upgrade Troubleshooting](install_troubleshooting.html#upgrading)

@@ -305,9 +305,9 @@ Each update shows as unread again. The notification is removed when the monitor 
 
 ## The Dashboard
 
-Administrators (and users whose roles permit viewing revocation monitors e.g. *CA Manager* or *Auditor*) see the Revocation Monitor on the certdog **Dashboard**: a summary of passing and failing monitors, and the status of each monitor over the last 24 hours (one square per hour), with what expires next and recent changes:
+Administrators (and users whose roles permit viewing revocation monitors e.g. *CA Manager* or *Auditor*) see the Revocation Monitor at the bottom of the **Certificate overview** dashboard (**Monitoring > Dashboards**, then choose *Certificate overview* from the **Dashboard** list; see [Dashboards](dashboards.html)): a summary of passing and failing monitors, and the status of each monitor over the last 24 hours (one square per hour), with what expires next and recent changes:
 
-<img src="./images/revmon_dashboard.png" alt="Revocation monitoring on the Dashboard" style="zoom:67%;" />
+<img src="./images/dashboard_overview_revmon.png" alt="Revocation monitoring on the Certificate overview dashboard" style="zoom:67%;" />
 
 ## Settings
 
@@ -353,7 +353,7 @@ Monitors can also be managed with the REST API. See the API documentation (Swagg
 | POST | ``/admin/revmon/{id}/run`` | Run a monitor now |
 | GET | ``/admin/revmon/{id}/results`` | Get a monitor's results |
 | GET | ``/admin/revmon/{id}/stats`` | Get a monitor's statistics, grouped by time |
-| GET | ``/admin/revmon/summary`` | The status of all monitors (as on the Dashboard) |
+| GET | ``/admin/revmon/summary`` | The status of all monitors (as on the Certificate overview dashboard) |
 | GET / PATCH | ``/admin/revmon/settings`` | Get or update the proxy settings |
 | POST | ``/admin/revmon/certificates/search`` | Search certdog's certificates to monitor |
 | GET | ``/admin/revmon/localca/{caId}/template`` | The details needed to monitor a Local CA |

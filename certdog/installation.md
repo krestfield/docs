@@ -360,6 +360,11 @@ Certdog is also listed in **Apps and Features** (as *Krestfield Certdog*), from 
   runs the installer: use one that will not be deleted
 * **Starting again.** To start a failed or test installation again from scratch, run ``.\reset-db.ps1`` (which
   deletes **all** data), then ``.\install.ps1``
+* **Anti-virus software.** Anti-virus software that scans files as they are read can double the time Certdog takes
+  to start, as Tomcat reads thousands of files from its applications each time. If your organisation's policy
+  allows it, exclude these folders of the installation from real-time scanning: ``tomcat\webapps``,
+  ``tomcat\crlwebapps``, ``tomcat\estwebapps``, ``tomcat\work`` and ``tomcat\temp``. This is your decision: Certdog
+  works either way
 
 ## Installing versions before 1.18
 

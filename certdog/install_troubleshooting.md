@@ -196,9 +196,14 @@ If it does not:
    Start them if not (the database first), and refresh (F5): Certdog can take a minute to start
 2. In **Event Viewer**, under **Windows Logs > Application**, look for errors from *Krestfield Certdog Service* or
    *.NET Runtime*
-3. Look in ``logs\`` for Certdog's errors, and in ``tomcat\console.out`` and ``tomcat\console.err``
+3. Look in ``logs\`` for Certdog's errors, in ``bin\console.out`` and ``bin\console.err``, and in ``tomcat\logs\``
 4. To start it by hand and see its output, open PowerShell as Administrator and run ``bin\start-db.ps1``, then
    ``bin\start-tomcat.ps1``
+
+The service waits up to 3 minutes for Certdog to answer, and stops it if it has not (``bin\console.out`` then ends
+with *the API did not answer within 180 seconds*). On a slow server, make it wait longer: put the number of seconds
+(e.g. ``300``) in ``config\starttimeout.conf``, then start the service again. Anti-virus software scanning Tomcat's
+files is a common cause of a slow start: see the anti-virus tip in [Windows Installation](installation.html#tips).
 
 **Linux**
 

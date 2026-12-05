@@ -154,8 +154,11 @@ A `table` can also have `headings`, naming its columns, e.g. `{ "team": "Owning 
 | `outcome` | What happened to it: renewed, expired, revoked… (not for trends) |
 | `renewedToIssuer` | The CA its renewal came from (not for trends) |
 
-Values of `issuer`, `team` and `keyAlgorithm`, and of `commonName`, link to the matching active certificates in the
-certificate list.
+Values of `issuer`, `team`, `keyAlgorithm`, `keySize`, `quantumSafe` and the expiry and issue dates (`expiryYear`,
+`expiryMonth`, `expiryDay`, `issuedYear`, `issuedMonth`) link to the certificate list, showing exactly the certificates
+counted: the list also applies the widget's own query parameters, and every value of a table row. A value does not link
+where the list cannot show just those certificates: other dimensions (such as `tls` or `commonName`), the *Other* group,
+and widgets counting `expired` certificates or using `activeAt`.
 
 ### Query parameters
 

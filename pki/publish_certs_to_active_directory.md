@@ -9,6 +9,8 @@ nav_order: 60
 
 When you create CAs in certdog you may want them to be trusted in your Windows domain. One way to achieve this is outlined below
 
+See [Trusting CA Certificates](../certdog/trusting_ca_certificates.html) for the other ways: on the server certdog runs on, on a single computer, with Group Policy, and on Linux
+
 ### Root CA Certificates
 
 To be trusted by domain users and machines, a root CA certificate must reside in the Local Computer's **Trusted Root Certificate Authorities** store  

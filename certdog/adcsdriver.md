@@ -9,7 +9,7 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 # Certdog ADCS (Microsoft CA) Driver
 
 > **This is the legacy ADCS Driver.**  
-> From version 1.18 it is replaced by the [ADCS Agent](adcsagent.html) and you should migrate to the agent. The agent does not need access to the certdog database, is simpler to install on other servers, and adds support for requests that require CA manager approval and for synchronising certificates from the CA.  
+> From version 2.0 it is replaced by the [ADCS Agent](adcsagent.html) and you should migrate to the agent. The agent does not need access to the certdog database, is simpler to install on other servers, and adds support for requests that require CA manager approval and for synchronising certificates from the CA.  
 > The driver continues to work and existing installations are not changed by an upgrade, but it will be removed in a later release. See [Migrating to the ADCS Agent](#migrating-to-the-adcs-agent) at the end of this page
 
 This component is the interface to ADCS (Active Directory Certificate Services)  
@@ -189,7 +189,7 @@ Restart the Krestfield Adcs Driver from the services snapin
 
 ## Migrating to the ADCS Agent
 
-From version 1.18 the [ADCS Agent](adcsagent.html) replaces this driver  
+From version 2.0 the [ADCS Agent](adcsagent.html) replaces this driver  
 
 The driver and the agent can be installed on the same server and run side by side. Each Certificate Issuer uses one or the other (the **Connection** setting on the issuer), so issuers can be moved to the agent one at a time and moved back if required  
 

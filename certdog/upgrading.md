@@ -9,9 +9,9 @@ keywords: ["update", "new version", "patch", "upgrade.ps1", "upgrade.sh", "rollb
 
 # Upgrading Certdog
 
-> From version: 1.18.0. For upgrades to earlier versions see [Manually Upgrading](manual_upgrade.html)
+> From version: 2.0.0. For upgrades to earlier versions see [Manually Upgrading](manual_upgrade.html)
 
-From 1.18, Certdog upgrades itself in place. You unzip the new version **anywhere except over the installation**,
+From 2.0, Certdog upgrades itself in place. You unzip the new version **anywhere except over the installation**,
 and run its upgrade script against the installation. The script:
 
 * checks first, and **changes nothing if a check fails**
@@ -59,19 +59,19 @@ After you accept the EULA, it checks the installation and the new version, and s
 
 ```
 Checking the installation
-  [  OK  ] Installation               C:\certdog, certdog 1.18.0
-  [  OK  ] New version                1.18.1
+  [  OK  ] Installation               C:\certdog, certdog 2.0.0
+  [  OK  ] New version                2.0.1
   [  OK  ] Installed files            1907 listed in install/manifest.sha256
   [  OK  ] Registration               the certdog service runs this installation
   [  OK  ] certdog service            running: it will be stopped during the upgrade
   [  OK  ] Java                       jdk-25.0.5.1+2 (already this version)
-  [  OK  ] Backup                     C:\certdog-backup-1.18.0-20261204-0930
+  [  OK  ] Backup                     C:\certdog-backup-2.0.0-20261204-0930
   [  OK  ] mongosh                    C:\certdog\mongodb\bin\mongosh.exe
 
   Installation               C:\certdog
-  From                       certdog 1.18.0
-  To                         certdog 1.18.1
-  Backup                     C:\certdog-backup-1.18.0-20261204-0930
+  From                       certdog 2.0.0
+  To                         certdog 2.0.1
+  Backup                     C:\certdog-backup-2.0.0-20261204-0930
 
 certdog will be unavailable while it is upgraded. Its configuration, certificates, logs and database are kept.
 Continue? (y/n): y
@@ -91,15 +91,15 @@ Type **y**. It upgrades in six steps:
 At the end it shows where the backup and log are, and how to go back:
 
 ```
-certdog has been upgraded to 1.18.1.
+certdog has been upgraded to 2.0.1.
 
-  Backup of 1.18.0            C:\certdog-backup-1.18.0-20261204-0930
-  To go back to it            C:\certdog\install\upgrade.ps1 -installDir C:\certdog -restore C:\certdog-backup-1.18.0-20261204-0930
+  Backup of 2.0.0            C:\certdog-backup-2.0.0-20261204-0930
+  To go back to it            C:\certdog\install\upgrade.ps1 -installDir C:\certdog -restore C:\certdog-backup-2.0.0-20261204-0930
   Log                         C:\certdog\logs\upgrade-20261204-0930.log
 
 The new version's files (C:\certdog-new\certdog, and the zip it came from) are no longer needed: you can delete them.
 
-When you are satisfied that the upgrade is working, you can delete the backup (C:\certdog-backup-1.18.0-20261204-0930).
+When you are satisfied that the upgrade is working, you can delete the backup (C:\certdog-backup-2.0.0-20261204-0930).
 The database was not backed up: only new indexes were added to it.
 ```
 
@@ -162,7 +162,7 @@ Run the new image with the same volume: see [Upgrade](get_the_docker_image.html#
 | | |
 |---|---|
 | **Configuration and certificates** | ``config``, ``tomcat\conf`` and the UI's ``config`` are kept. A file your site changed is never replaced: the new version's copy is put beside it, as ``<name>.new-<version>`` (see below). Certificates and keys are only ever kept |
-| **server.xml** | Kept as it is. A service the new version adds (e.g. EST, in 1.18) is added to it, on the same address and with the same TLS certificate as the UI, on its default port or the next free one. Certdog's applications are started at the same time (``startStopThreads="0"`` on each ``Host``), unless your ``server.xml`` already sets ``startStopThreads`` |
+| **server.xml** | Kept as it is. A service the new version adds (e.g. EST, in 2.0) is added to it, on the same address and with the same TLS certificate as the UI, on its default port or the next free one. Certdog's applications are started at the same time (``startStopThreads="0"`` on each ``Host``), unless your ``server.xml`` already sets ``startStopThreads`` |
 | **catalina.properties** | Kept. Tomcat is set to look only in the jars that need it when Certdog starts, which makes it start faster: ``*.jar`` is added to ``jarsToSkip``, and the jars Certdog needs to ``jarsToScan``. This is done once: the upgrade marks the file with a comment, and does not change these settings again |
 | **application.properties** | Kept. Settings the new version has, and it does not, are added at the end with their explanation. A setting you commented out is not added again. A setting whose default changed is changed only if it still has the old default |
 | **Logs, and files your site added** (e.g. a JDBC driver in ``tomcat\lib``) | Never removed |
@@ -172,7 +172,7 @@ Run the new image with the same volume: see [Upgrade](get_the_docker_image.html#
 ### The .new files
 
 When the upgrade keeps a file because your site changed it, it lists it at the end, e.g.
-``config\log4j2.xml (new: log4j2.xml.new-1.18.1)``. Compare each file with its ``.new`` copy, merge any change you
+``config\log4j2.xml (new: log4j2.xml.new-2.0.1)``. Compare each file with its ``.new`` copy, merge any change you
 want (for example a new logger), and then delete the ``.new`` file. Certdog runs with your file until you do.
 
 ### What earlier upgrades left
@@ -191,11 +191,11 @@ is kept as ``certdog.failed-<time>``, to look into).
 To go back later, run the **restored version's** upgrade script with ``-restore`` (or ``--restore``) and the backup:
 
 ```powershell
-C:\certdog\install\upgrade.ps1 -installDir C:\certdog -restore C:\certdog-backup-1.18.0-20261204-0930
+C:\certdog\install\upgrade.ps1 -installDir C:\certdog -restore C:\certdog-backup-2.0.0-20261204-0930
 ```
 
 ```bash
-/opt/certdog/install/upgrade.sh --install-dir /opt/certdog --restore /opt/certdog-backup-1.18.0-20261204-0930
+/opt/certdog/install/upgrade.sh --install-dir /opt/certdog --restore /opt/certdog-backup-2.0.0-20261204-0930
 ```
 
 It stops Certdog, moves the installation as it is now aside (to ``certdog.failed-<time>``), puts the backup back,
@@ -213,7 +213,7 @@ The upgrade from 1.17 works in the same way. In addition:
 * 1.17 kept ``server.xml`` in ``config``: the upgrade moves it to ``tomcat\conf`` (leaving
   ``config\server.xml.moved-to-tomcat-conf``)
 * The database, and its configuration, are left as they are: the TLS, replica set and access control that new
-  1.18 installations set up are not added to them
+  2.0 installations set up are not added to them
 * On Linux, new start and stop scripts are written
 
 ## After the upgrade
@@ -222,9 +222,9 @@ The upgrade from 1.17 works in the same way. In addition:
 
 This step is only required if you interface with a Microsoft CA  
 
-**If you are using the ADCS Agent** (available from version 1.18), upgrade each agent. On the certdog server, open a PowerShell window as Administrator, navigate to the ``.\install`` directory and run ``.\install-adcs-service.ps1``. For agents on other servers see [Upgrading](adcsagent.html#upgrading). The agent keeps its registration and does not need to be approved again  
+**If you are using the ADCS Agent** (available from version 2.0), upgrade each agent. On the certdog server, open a PowerShell window as Administrator, navigate to the ``.\install`` directory and run ``.\install-adcs-service.ps1``. For agents on other servers see [Upgrading](adcsagent.html#upgrading). The agent keeps its registration and does not need to be approved again  
 
-**If you are upgrading to version 1.18 from an earlier version**, your Microsoft CA Certificate Issuers continue to use the ADCS Driver and nothing changes until you choose to switch them. Upgrade the driver as described below. You can then move to the new [ADCS Agent](adcsagent.html) when ready. See [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)  
+**If you are upgrading to version 2.0 from an earlier version**, your Microsoft CA Certificate Issuers continue to use the ADCS Driver and nothing changes until you choose to switch them. Upgrade the driver as described below. You can then move to the new [ADCS Agent](adcsagent.html) when ready. See [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)  
 
 **If you are using the ADCS Driver**, you should also perform the following steps:
 

@@ -8,7 +8,7 @@ keywords: ["docker", "container", "volume", "upgrade"]
 ---
 # Get the Docker Image
 
-> From version: 1.18.0
+> From version: 2.0.0
 
 The Certdog image holds Certdog and its database (MongoDB) in one container. It is made from the Linux installer,
 so it is configured just as a [Linux installation](linux_installation.html) is. It is on Docker Hub:
@@ -124,9 +124,9 @@ docker run -d -p 443:443 -p 80:80 -p 8443:8443 -v certdog-data:/var/lib/certdog 
 
 The database is not changed by an upgrade (apart from new indexes), so it does not need to be restored.
 
-### From an image before 1.18
+### From an image before 2.0
 
-Containers made from images before 1.18 kept their data inside the container, not in a volume, so they cannot be
+Containers made from images before 2.0 kept their data inside the container, not in a volume, so they cannot be
 upgraded this way. Copy out what you need (e.g. with ``docker cp``) before removing such a container, and set up
 the new one again.
 

@@ -9,7 +9,7 @@ keywords: ["install", "quick start", "setup"]
 
 # Certdog Quick Windows Installation
 
-> From version: 1.18.0
+> From version: 2.0.0
 
 This installs Certdog with one command, asking nothing. It is the quickest way to try Certdog out. For a
 step-by-step installation, and for every option, see [Windows Installation](installation.html).

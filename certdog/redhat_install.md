@@ -9,7 +9,7 @@ grand_parent: Certdog
 # Certdog RedHat Installation
 
 {: .note }
-> This page is for Certdog 1.17 and earlier. From 1.18, see [Linux Installation](linux_installation.html)
+> This page is for Certdog 1.17 and earlier. From 2.0, see [Linux Installation](linux_installation.html)
 
 ## Pre-Requisites
 

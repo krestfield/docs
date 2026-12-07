@@ -8,13 +8,13 @@ keywords: ["certificate list", "certificate details", "classic view", "columns",
 
 # Viewing Certificates
 
-> This feature is available from certdog 1.18
+> This feature is available from certdog 2.0
 
 From the menu choose **Certificates**
 
 certdog has two certificate views:
 
-* The **Standard view** - the default from certdog 1.18, described on this page. Saved searches and filters sit on the left, the certificates are shown in a table, and clicking a certificate opens a details pane on the right
+* The **Standard view** - the default from certdog 2.0, described on this page. Saved searches and filters sit on the left, the certificates are shown in a table, and clicking a certificate opens a details pane on the right
 * The **Classic view** - the view used by earlier versions of certdog. It is still available for those who prefer it (see [Switching to the Classic View](#switching-to-the-classic-view))
 
 For details on finding certificates in either view, refer to [Searching Certificates](searching_certificates.html)
@@ -162,7 +162,7 @@ For the Classic view, refer to:
 * [Revoking a Certificate](revoking_a_certificate.html)
 * [Changing Certificate Details](changing_certificate_details.html)
 
-> The Standard view requires the ``POST /certs/search/page`` permission. If a user's role does not include this (for example, a custom role created before 1.18), only the Classic view is available. See [Roles](roles.html)
+> The Standard view requires the ``POST /certs/search/page`` permission. If a user's role does not include this (for example, a custom role created before 2.0), only the Classic view is available. See [Roles](roles.html)
 
 ## Keyboard Shortcuts
 

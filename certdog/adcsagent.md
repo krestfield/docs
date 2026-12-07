@@ -8,7 +8,7 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 ---
 # Certdog ADCS (Microsoft CA) Agent
 
-> From version: 1.18.0
+> From version: 2.0.0
 
 The ADCS Agent is the component that connects certdog to Microsoft CAs (Active Directory Certificate Services)  
 
@@ -375,7 +375,7 @@ certdog          : https://certdog.krestfield.com/certdog/api
 Agent ID         : 6751a2f0b7c84e1d9a3f5c22
 Key fingerprint  : 7D31 E09B 4A1C 88F2 0B6D 93E4 5C7A 12FF
                    6E08 B4D1 C3A9 7F25 E610 9D4B A852 52AA
-Agent version    : 1.18.0
+Agent version    : 2.0.0
 Last updated     : 2026-12-03T10:14:55.1827364+00:00
 Logs             : C:\ProgramData\Krestfield\CertdogAdcsAgent\logs
 ```
@@ -565,7 +565,7 @@ Then, in certdog, select **Agents**, click the agent and click **Delete**
 
 The ADCS Driver and the ADCS Agent can be installed on the same server and run side by side. Each Certificate Issuer uses one or the other, so issuers can be moved across one at a time and moved back if required  
 
-After upgrading to version 1.18, existing Microsoft CA Certificate Issuers continue to use the ADCS Driver. Nothing changes until an issuer is switched  
+After upgrading to version 2.0, existing Microsoft CA Certificate Issuers continue to use the ADCS Driver. Nothing changes until an issuer is switched  
 
 To migrate:
 

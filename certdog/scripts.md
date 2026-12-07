@@ -21,7 +21,7 @@ Some examples of usage include:
 
 * Push certificate data to another system or database
 
-* Synchronising an AD CS database with the Certdog inventory (from version 1.18 this can also be done without a script, see [Synchronising Certificates from AD CS](adcs_certificate_sync.html))
+* Synchronising an AD CS database with the Certdog inventory (from version 2.0 this can also be done without a script, see [Synchronising Certificates from AD CS](adcs_certificate_sync.html))
 
 * Generating weekly reports
 

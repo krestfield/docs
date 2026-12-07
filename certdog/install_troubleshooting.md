@@ -8,9 +8,9 @@ keywords: ["installation error", "install fails", "setup problem", "upgrade fail
 
 # Certdog Installation Troubleshooting
 
-> From version: 1.18.0
+> From version: 2.0.0
 
-From 1.18 the installers (``install.ps1`` on Windows, ``configure.sh`` on Linux) and the upgrade scripts
+From 2.0 the installers (``install.ps1`` on Windows, ``configure.sh`` on Linux) and the upgrade scripts
 (``upgrade.ps1``, ``upgrade.sh``) check the machine before they change anything. Most problems show up as a failed
 check, with what to do:
 
@@ -212,8 +212,8 @@ files is a common cause of a slow start: see the anti-virus tip in [Windows Inst
 3. Look in ``logs/`` and ``tomcat/logs/`` for Certdog's errors
 
 {: .note }
-> Before 1.18, Certdog started with ``start-certdog.sh`` on Linux stopped when the terminal or SSH session that
-> started it was closed. From 1.18 it keeps running. On earlier versions, start it with
+> Before 2.0, Certdog started with ``start-certdog.sh`` on Linux stopped when the terminal or SSH session that
+> started it was closed. From 2.0 it keeps running. On earlier versions, start it with
 > ``nohup bin/start-certdog.sh &``
 
 ### The browser cannot connect
@@ -240,7 +240,7 @@ The upgrade scripts check first, and change nothing if a check fails.
 | New version | *has been configured* | The new package was installed, not just unzipped. Unzip it again, somewhere else |
 | New version | *is older than the installed* | To go back to an earlier version, use ``-restore`` with its backup (see [Going back](upgrading.html#going-back-to-the-previous-version)) |
 | New version | ``[ WARN ]`` *is already installed* | The same version: the upgrade checks the files and puts back any that are missing |
-| Installed files | ``[ WARN ]`` *no manifest (installed before 1.18)* | Expected when upgrading from 1.17: every configuration file that differs from the new version's is kept, with a ``.new`` copy beside it |
+| Installed files | ``[ WARN ]`` *no manifest (installed before 2.0)* | Expected when upgrading from 1.17: every configuration file that differs from the new version's is kept, with a ``.new`` copy beside it |
 | Registration (Windows) | *the certdog service runs the installation in ...* | Upgrade that installation instead, or uninstall it |
 | certdog service (Windows) | *is not installed* | Run ``install\install-certdog-service.ps1`` in the installation first |
 | Permissions (Linux) | *cannot change ...* | Run the upgrade as the user who owns the installation (the one Certdog runs as), or as root |

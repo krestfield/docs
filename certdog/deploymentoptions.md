@@ -37,7 +37,7 @@ In this example, the host could be a Linux machine.  Domains 1 and 2 would be tw
 
 For each domain, an [ADCS agent](adcsagent.html) would be deployed onto a server that is in the same domain as the CA i.e. Server 1 and Server 2 in this example 
 
-From version 1.18 the ADCS Agent connects out to certdog over HTTPS. The servers (Server 1 and Server 2) therefore only need to be able to reach the certdog host on its HTTPS port (443 by default). No inbound ports need to be opened on those servers and the agents do not need access to the database  
+From version 2.0 the ADCS Agent connects out to certdog over HTTPS. The servers (Server 1 and Server 2) therefore only need to be able to reach the certdog host on its HTTPS port (443 by default). No inbound ports need to be opened on those servers and the agents do not need access to the database  
 
 If you are using the legacy [ADCS Driver](adcsdriver.html) instead, it connects directly to the database, so outgoing ports (by default these are 27017,27018 and 27019) from the servers (Server 1 and Server 2) would need to be opened to the Linux host
 
@@ -69,7 +69,7 @@ This could connect back to your on-premises CAs, via the ADCS agent and you coul
 
 ### Central certdog with RA certdogs
 
-From version 1.18 one certdog can act as a Registration Authority (RA) for another. A central certdog in a protected network holds the connections to the CAs. Other certdogs, e.g. in a DMZ, a cloud subscription or a business unit, have their own users and settings and request certificates from the central certdog through its REST API, with no access to the CAs themselves  
+From version 2.0 one certdog can act as a Registration Authority (RA) for another. A central certdog in a protected network holds the connections to the CAs. Other certdogs, e.g. in a DMZ, a cloud subscription or a business unit, have their own users and settings and request certificates from the central certdog through its REST API, with no access to the CAs themselves  
 
 <img src="./images/ra-mode-overview.png" alt="Central certdog with RA certdogs" style="zoom: 50%;" />
 

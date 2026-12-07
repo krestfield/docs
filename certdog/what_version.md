@@ -43,7 +43,7 @@ This will display the database version. In the example above this is **4.4.1**
 
 ### ADCS Agent Version
 
-From version 1.18, the version of each [ADCS Agent](adcsagent.html) is displayed in certdog. Select **Agents** from the menu. The **Version** column displays the version of each agent  
+From version 2.0, the version of each [ADCS Agent](adcsagent.html) is displayed in certdog. Select **Agents** from the menu. The **Version** column displays the version of each agent  
 
 On the agent's server, the version is also displayed by running the following from the ``adcs-agent`` folder:
 

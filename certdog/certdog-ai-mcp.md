@@ -26,7 +26,7 @@ Both use certdog API tokens, so each user only sees what their certdog account a
 
 ## Option 1: Hosted by certdog
 
-From certdog 1.18 the MCP server can run inside certdog itself, using certdog's own address and TLS certificate. It is served at:
+From certdog 2.0 the MCP server can run inside certdog itself, using certdog's own address and TLS certificate. It is served at:
 
 ```
 https://{certdog host}/certdog/claude/mcp

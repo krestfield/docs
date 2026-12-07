@@ -18,7 +18,7 @@ Teams can also restrict members from specific IP Addresses (or ranges of IP Addr
 
 If the Team has the *Global Admin* role, all members of that team are Certdog Administrators and can manage all aspects of the system  
 
-Note: Prior to version 1.18, a team was either marked as *Administrator* or not. From version 1.18, *Administrator* teams have the *Global Admin* role and other teams have the *User* role. See [Roles](roles.html#upgrading-from-117)  
+Note: Prior to version 2.0, a team was either marked as *Administrator* or not. From version 2.0, *Administrator* teams have the *Global Admin* role and other teams have the *User* role. See [Roles](roles.html#upgrading-from-117)  
 
 Users can be members of multiple teams  
 

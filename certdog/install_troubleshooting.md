@@ -103,7 +103,8 @@ removed some. Delete the folder, unblock the zip, and extract it again.
 If the package does not include them, the installer downloads Java from ``github.com`` and MongoDB from
 ``fastdl.mongodb.org``. If the machine cannot reach them, the check fails, naming the file to download and the
 folder to unzip it to. Either allow the machine to reach those addresses (or set the proxy for this PowerShell
-session), or download the files elsewhere and copy them over: see
+session), use the offline package ``certdog-fat.zip``, which includes both, or download the files elsewhere and
+copy them over: see
 [Installing without internet access](installation.html#installing-without-internet-access).
 
 ### Address and ports
@@ -149,7 +150,8 @@ are standard packages, e.g. ``openssl``, ``procps``).
 
 | Message | What to do |
 |---|---|
-| *curl or wget is needed to download it* | Install one of them, or put a Java 25 runtime in ``certdog/java`` |
+| *is not included, and ... cannot be reached to download it* | Allow the machine to reach ``github.com`` (or set ``https_proxy``), use the offline package ``certdog-fat.tar.gz``, which includes Java, or put a Java 25 runtime in ``certdog/java`` |
+| *curl or wget is needed to download it* | Install one of them, use ``certdog-fat.tar.gz``, or put a Java 25 runtime in ``certdog/java`` |
 | *it cannot be downloaded for this processor* | Put a Java 25 runtime for the processor in ``certdog/java``, or give ``--java-home`` |
 | *... bin/java was not found* | The folder given with ``--java-home`` is not a Java installation |
 | The download fails | Check the machine can reach ``github.com`` (and ``objects.githubusercontent.com``), or set ``https_proxy``. Or put Java in ``certdog/java`` yourself |
@@ -181,6 +183,23 @@ If a step fails after the checks, the installer names the step and says what to 
 On Windows, if the database service did not start, the Visual C++ runtime is usually missing or a mismatched
 version is installed: run ``.\VC_redist.x64.exe`` from the ``install`` folder, then ``.\reset-db.ps1`` and
 ``.\install.ps1``.
+
+### The database step fails with MongoServerSelectionError
+
+``installlog.out`` shows, for example, *createreplicaset.js failed: MongoServerSelectionError: Server selection
+timed out after 2000 ms*, although the database service started. The database was running, but did not answer the
+installer's first (TLS) connection in time.
+
+On Windows machines without internet access this is usually Windows checking the database's certificate: it
+tries to fetch root certificate updates and revocation lists, and waits for each attempt to time out. Installers
+since this was found wait up to 2 minutes for the database to answer, and give each database command a minute to
+connect. With an older installer:
+
+* Check ``mongodb\log\mongod.log`` (in the installation folder) for errors, to rule out another cause
+* Allow the machine to reach ``ctldl.windowsupdate.com``, or, where policy allows, turn on the group policy
+  *Computer Configuration > Administrative Templates > System > Internet Communication Management > Internet
+  Communication settings > Turn off Automatic Root Certificates Update*
+* Then run ``.\reset-db.ps1`` and ``.\install.ps1`` again
 
 ## Certdog does not start, or does not answer
 

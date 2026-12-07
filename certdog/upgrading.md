@@ -162,11 +162,7 @@ Run the new image with the same volume: see [Upgrade](get_the_docker_image.html#
 | | |
 |---|---|
 | **Configuration and certificates** | ``config``, ``tomcat\conf`` and the UI's ``config`` are kept. A file your site changed is never replaced: the new version's copy is put beside it, as ``<name>.new-<version>`` (see below). Certificates and keys are only ever kept |
-<<<<<<< HEAD
 | **server.xml** | Kept as it is. A service the new version adds (e.g. EST, in 2.0) is added to it, on the same address and with the same TLS certificate as the UI, on its default port or the next free one. Certdog's applications are started at the same time (``startStopThreads="0"`` on each ``Host``), unless your ``server.xml`` already sets ``startStopThreads`` |
-=======
-| **server.xml** | Kept as it is. A service the new version adds (e.g. EST, in 1.18) is added to it, on the same address and with the same TLS certificate as the UI, on its default port or the next free one. Certdog's applications are started at the same time (``startStopThreads="0"`` on each ``Host``), unless your ``server.xml`` already sets ``startStopThreads`` |
->>>>>>> claude/tender-shannon-f9dr87
 | **catalina.properties** | Kept. Tomcat is set to look only in the jars that need it when Certdog starts, which makes it start faster: ``*.jar`` is added to ``jarsToSkip``, and the jars Certdog needs to ``jarsToScan``. This is done once: the upgrade marks the file with a comment, and does not change these settings again |
 | **application.properties** | Kept. Settings the new version has, and it does not, are added at the end with their explanation. A setting you commented out is not added again. A setting whose default changed is changed only if it still has the old default |
 | **Logs, and files your site added** (e.g. a JDBC driver in ``tomcat\lib``) | Never removed |

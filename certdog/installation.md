@@ -320,8 +320,10 @@ Run ``Get-Help .\install.ps1 -Full`` for every parameter.
 ## Installing without internet access
 
 The installer downloads Java and MongoDB unless they are already in the package. To install on a machine without
-internet access, either use a package that includes them (ask support@krestfield.com), or put them there yourself
-before running the installer:
+internet access, use the offline package, ``certdog-fat.zip``, which includes both (ask support@krestfield.com if
+you do not have it). Unzip and run it exactly as ``certdog.zip``: the checks show Java and MongoDB as *included*.
+
+Or put them in the standard package yourself before running the installer:
 
 * **Java**: download the Eclipse Temurin 25 JDK zip for Windows x64 from [Adoptium](https://adoptium.net) and
   unzip it to ``C:\certdog\java``, so that ``C:\certdog\java\bin\java.exe`` exists. (A ``java`` folder holding
@@ -330,7 +332,11 @@ before running the installer:
   ``C:\certdog\mongodb\bin\mongod.exe`` exists
 
 The Java and MongoDB checks then show that the included copy will be used. If a component is neither included nor
-downloadable, the check fails and names the address the machine could not reach, and the file to download instead.
+downloadable, the check fails, before any questions are asked or anything is changed, and names the address the
+machine could not reach and the file to download instead.
+
+On a machine without internet access, the database step can take longer: see
+[The database step fails with MongoServerSelectionError](install_troubleshooting.html#the-database-step-fails-with-mongoserverselectionerror).
 
 ## Logs
 

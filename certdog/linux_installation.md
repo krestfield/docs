@@ -232,7 +232,14 @@ session). Run ``./configure.sh --help`` for every option.
 
 ## Installing without internet access
 
-Before running ``configure.sh``, put a Java 25 runtime in ``certdog/java`` (so that ``certdog/java/bin/java``
+Use the offline package, ``certdog-fat.tar.gz`` (ask support@krestfield.com if you do not have it). It includes the
+Java packages for x64 and ARM64 (in ``certdog/java-packages``), and ``configure.sh`` installs the one for this
+machine, checking its SHA-256 hash, instead of downloading it. It does not include MongoDB (see below).
+
+If the machine cannot reach ``github.com`` and Java is not included, ``configure.sh`` stops in its checks, before
+any questions are asked or anything is changed.
+
+Or, with the standard package, before running ``configure.sh``, put a Java 25 runtime in ``certdog/java`` (so that ``certdog/java/bin/java``
 exists), for example from the Eclipse Temurin 25 JDK or JRE ``tar.gz`` for Linux from [Adoptium](https://adoptium.net).
 Or give ``--java-home <folder>`` to use a Java 25 installed elsewhere. MongoDB must be installed from packages
 copied to the machine, or a local mirror of MongoDB's repository.

@@ -343,7 +343,7 @@ configure-adcs-service.ps1
 
 This configures the ADCS service to use the same URL as just configured.
 
-This is not required for the [ADCS Agent](adcsagent.html) (from version 1.18), which does not connect to the database.
+This is not required for the [ADCS Agent](adcsagent.html) (from version 2.0), which does not connect to the database.
 
 ## Final Steps
 

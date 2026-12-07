@@ -40,7 +40,7 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
 
   * Whilst the key data is retained the owner of the certificate can return to the system and download the certificate as a PKCS#12, JKS or PEM file. Once this period has expired, this data will be purged from the system and will no longer be available
 
-  * From version 1.18, this must be more than 0 for DN requests that have to wait before they are issued: requests held at a Microsoft CA for CA manager approval (see [here](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests waiting for approval at an upstream certdog (see [here](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). If it is 0, the key is not kept and the certificate issued will have no usable private key
+  * From version 2.0, this must be more than 0 for DN requests that have to wait before they are issued: requests held at a Microsoft CA for CA manager approval (see [here](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests waiting for approval at an upstream certdog (see [here](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). If it is 0, the key is not kept and the certificate issued will have no usable private key
 
 * Users can see
 
@@ -51,12 +51,12 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
 
   * Note that even if users can see the certificates, they can only download keys associated with a certificate (PKCS#12, JKS, PEM etc.) they are the owner
 
-  * From version 1.18 this can also be set per role (see [Roles](roles.html#additional-permissions)). Roles set to *Use global setting* (the default) use this value
+  * From version 2.0 this can also be set per role (see [Roles](roles.html#additional-permissions)). Roles set to *Use global setting* (the default) use this value
 
 * Can Revoke Others
   * Only available if *Teams Certificates* or *All Certificates* are chosen for *Users can see*
   * With this option switched off, users can only revoke their own certificates, regardless of whether they can view their teams or all certificates. When checked, they are also permitted the revoke any certificates they have visibility of
-  * From version 1.18 this can also be set per role (see [Roles](roles.html#additional-permissions)). Roles set to *Use global setting* (the default) use this value
+  * From version 2.0 this can also be set per role (see [Roles](roles.html#additional-permissions)). Roles set to *Use global setting* (the default) use this value
 
 * Enforce Role Separation
   * Off by default. When switched on, users whose teams give them *Identity & Access* permissions (managing users, teams, roles or Active Directory settings) together with any other permissions are refused access. Global Admins are not affected
@@ -103,4 +103,4 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
   * As above but this timeout occurs when attempting to obtain the list of templates from the CA
 
 * Response Poll Interval
-  * This is the time the API will wait (in milliseconds) before checking if the legacy [ADCS Driver](adcsdriver.html) has obtained a certificate. If you have a fast CA, this can be reduced for more responsiveness. It is not used with the [ADCS Agent](adcsagent.html) (from version 1.18), which returns each certificate as soon as it has been issued 
+  * This is the time the API will wait (in milliseconds) before checking if the legacy [ADCS Driver](adcsdriver.html) has obtained a certificate. If you have a fast CA, this can be reduced for more responsiveness. It is not used with the [ADCS Agent](adcsagent.html) (from version 2.0), which returns each certificate as soon as it has been issued 

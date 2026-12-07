@@ -145,7 +145,7 @@ When **Obtain Approval** is selected, the *Approval From* options are:
 
 * **Any Admin**
   * If this option is chosen, any Administrator (a member of a team with the *Global Admin* role) will be able to approve the request
-  * From version 1.18, this option is only available for existing workflows that already use it (it is shown as *Any Admin (legacy)*). For new workflows, choose **Team** and select the teams whose members should approve (for example your administrator team, or a team with the *Request Approver* role)
+  * From version 2.0, this option is only available for existing workflows that already use it (it is shown as *Any Admin (legacy)*). For new workflows, choose **Team** and select the teams whose members should approve (for example your administrator team, or a team with the *Request Approver* role)
 
 * **User**
   * Add one or more Users, any of whom can approve the request, in the *Approving Users* box
@@ -302,7 +302,7 @@ If the request is denied, the status will show *Denied* and the request will sho
 
 **Requests waiting at a CA or an upstream certdog**
 
-From version 1.18, *My Requests* also lists requests that were sent to a CA but are waiting there before being issued, with a status of *Pending CA Approval*. These are requests held at a Microsoft CA for CA manager approval (see [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests sent to a [Certdog Issuer](create_certdog_issuer.html) that are waiting for approval at the upstream certdog (see [Requests Waiting for Approval Upstream](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). They are approved at the CA or the upstream certdog, not here
+From version 2.0, *My Requests* also lists requests that were sent to a CA but are waiting there before being issued, with a status of *Pending CA Approval*. These are requests held at a Microsoft CA for CA manager approval (see [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests sent to a [Certdog Issuer](create_certdog_issuer.html) that are waiting for approval at the upstream certdog (see [Requests Waiting for Approval Upstream](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). They are approved at the CA or the upstream certdog, not here
 
 ### Approvers
 
@@ -324,7 +324,7 @@ The requesting user will receive an email indicating whether the request was acc
 
 **Requests from a certdog RA**
 
-Where another certdog acts as a Registration Authority for this certdog, its requests are caught by workflows in the same way. The *Requestor* is the RA's account and, from version 1.18, the details also show **On Behalf Of**: the user on the RA certdog who made the request. When the request is approved or rejected here, the RA certdog picks up the decision and notifies its user. See [Using Certdog in RA Mode](certdog_ra_mode.html#approvals-happen-upstream)
+Where another certdog acts as a Registration Authority for this certdog, its requests are caught by workflows in the same way. The *Requestor* is the RA's account and, from version 2.0, the details also show **On Behalf Of**: the user on the RA certdog who made the request. When the request is approved or rejected here, the RA certdog picks up the decision and notifies its user. See [Using Certdog in RA Mode](certdog_ra_mode.html#approvals-happen-upstream)
 
 ## Matching DNs with Regular Expressions
 

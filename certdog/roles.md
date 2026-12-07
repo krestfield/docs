@@ -7,7 +7,7 @@ grand_parent: Certdog
 
 # Roles
 
-*Available from version 1.18*
+*Available from version 2.0*
 
 Roles define what users are permitted to do in certdog. Each role is a list of the REST API end points (e.g. ``GET /certs/{id}`` or ``POST /certs/requestp10``) that its members may call. As the certdog UI uses the same REST API, a role controls access from the UI as well as from the API  
 
@@ -21,7 +21,7 @@ Three settings together decide what a user can do:
 
 For example, a member of a team with the *Certificate Requestor* role, whose team is permitted to use the *Internal TLS Issuer*, can request certificates from the *Internal TLS Issuer* only  
 
-Prior to version 1.18, teams were either *Administrator* teams or standard teams. These are now the **Global Admin** and **User** roles. See [Upgrading from 1.17](#upgrading-from-117) below for how existing teams are updated  
+Prior to version 2.0, teams were either *Administrator* teams or standard teams. These are now the **Global Admin** and **User** roles. See [Upgrading from 1.17](#upgrading-from-117) below for how existing teams are updated  
 
 ---
 
@@ -36,7 +36,7 @@ There are three types of role:
   * The **Certdog RA Service** role is for the account another certdog uses when acting as a Registration Authority for this certdog. See [Using Certdog in RA Mode](certdog_ra_mode.html)
 
 * **Default**
-  * These are created by certdog when it is first installed (or upgraded to 1.18) and are provided as starting points
+  * These are created by certdog when it is first installed (or upgraded to 2.0) and are provided as starting points
   * They may be used as they are, edited, copied or deleted
   * When certdog is upgraded to a version that adds new functionality, the new end points are added to the Default roles they belong in (e.g. a new option for managing Certificate Issuers is added to *CA Manager*). Nothing else about a Default role is changed by an upgrade: an end point that you have removed from a Default role is not put back, and if a Default role is deleted it is not re-created
   * Custom roles are never changed by an upgrade. This includes a copy of a Default role, so review your Custom roles after upgrading if you want them to include new functionality
@@ -221,7 +221,7 @@ The service roles do not allow workflows to be bypassed. If a service must bypas
 
 ### Upgrading from 1.17
 
-When certdog is upgraded to 1.18, existing access is unchanged:
+When certdog is upgraded to 2.0, existing access is unchanged:
 
 * The Default roles are created
 * Teams that were *Administrator* teams are given the **Global Admin** role

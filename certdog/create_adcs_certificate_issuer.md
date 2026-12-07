@@ -7,8 +7,8 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 ---
 # Create an ADCS Certificate Issuer
 
-> From version: 1.18.0  
-> This guide describes creating a Certificate Issuer that uses the [ADCS Agent](adcsagent.html). For versions before 1.18, or if you are still using the legacy ADCS Driver, see [Create an ADCS Certificate Issuer (Legacy Driver)](create_adcs_certificate_issuer_legacy.html)
+> From version: 2.0.0  
+> This guide describes creating a Certificate Issuer that uses the [ADCS Agent](adcsagent.html). For versions before 2.0, or if you are still using the legacy ADCS Driver, see [Create an ADCS Certificate Issuer (Legacy Driver)](create_adcs_certificate_issuer_legacy.html)
 
 This guide describes how to create a Certificate Issuer for a Microsoft ADCS (Active Directory Certificate Services) instance  
 
@@ -143,7 +143,7 @@ The agent approves the request at the CA itself and returns the certificate stra
 
 The account being used (the Credential, or the account the agent runs under) requires the *Issue and Manage Certificates* permission on the CA. If it does not have this permission, the request can not be approved by the agent and is left for a CA manager, as described below  
 
-This is how the legacy ADCS Driver always behaved. Issuers that were created before version 1.18 keep this behaviour when they are switched to the agent  
+This is how the legacy ADCS Driver always behaved. Issuers that were created before version 2.0 keep this behaviour when they are switched to the agent  
 
 **Approve Pending Requests: Off**
 

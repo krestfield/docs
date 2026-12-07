@@ -7,7 +7,7 @@ keywords: ["RA", "RA mode", "registration authority", "upstream certdog", "certd
 ---
 # Using Certdog in RA Mode
 
-> From version: 1.18.0  
+> From version: 2.0.0  
 
 A certdog can act as a **Registration Authority (RA)** for another certdog. Users request, download, renew and revoke certificates on the *RA certdog*, which passes the requests to a Certificate Issuer on the *upstream certdog*. Only the upstream certdog connects to the CAs  
 
@@ -45,7 +45,7 @@ The **upstream certdog** is a normal certdog with Certificate Issuers connected 
 
 The **RA certdog** is a normal certdog that has one or more **Certdog Issuers**. It can also have other types of issuer of its own  
 
-Both must be version 1.18.0 or later. One upstream certdog can serve several RA certdogs. Each should have its own account, so that requests can be told apart and an RA can be shut off on its own  
+Both must be version 2.0.0 or later. One upstream certdog can serve several RA certdogs. Each should have its own account, so that requests can be told apart and an RA can be shut off on its own  
 
 ### The Certdog Issuer
 
@@ -184,7 +184,7 @@ If users on the upstream certdog need to see certificates requested through an R
 
 ## Notes and Limitations
 
-* Both certdogs must be version 1.18.0 or later
+* Both certdogs must be version 2.0.0 or later
 * An RA certdog can not be the upstream of another RA
 * The upstream certdog only ever receives a CSR. For DN requests, keys are generated and held on the RA certdog. Private keys are never sent to, or synced from, the upstream certdog
 * ACME, SCEP and EST on the RA certdog can use a Certdog Issuer like any other issuer. If the request has to wait for approval upstream, the client is told the certificate was not issued

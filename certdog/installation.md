@@ -9,7 +9,7 @@ keywords: ["install", "setup", "Windows Server", "install.ps1", "unattended"]
 
 # Certdog Windows Installation
 
-> From version: 1.18.0. For earlier versions see [Installing versions before 1.18](#installing-versions-before-118)
+> From version: 2.0.0. For earlier versions see [Installing versions before 2.0](#installing-versions-before-20)
 
 The installer checks that the machine is ready before it changes anything, asks for the few details it needs, shows
 a summary for you to confirm, and then installs Certdog in five or six numbered steps. If the prerequisites are in
@@ -103,7 +103,7 @@ cd C:\certdog\install
 The installer shows where to read the End User Licence Agreement (EULA) and asks you to accept it:
 
 ```
-Krestfield Certdog 1.18.0  |  Installation
+Krestfield Certdog 2.0.0  |  Installation
 
   End User Licence Agreement (EULA): https://krestfield.s3.eu-west-2.amazonaws.com/certdog/KrestfieldCertdogEULA.pdf
   By installing this software you accept the terms of this licence agreement.
@@ -366,9 +366,9 @@ Certdog is also listed in **Apps and Features** (as *Krestfield Certdog*), from 
   ``tomcat\crlwebapps``, ``tomcat\estwebapps``, ``tomcat\work`` and ``tomcat\temp``. This is your decision: Certdog
   works either way
 
-## Installing versions before 1.18
+## Installing versions before 2.0
 
-Versions before 1.18 run ``install.ps1`` in the same way, but without the checks, summary or exit codes above, and
+Versions before 2.0 run ``install.ps1`` in the same way, but without the checks, summary or exit codes above, and
 always ask for a master password to start the service. See the documentation that came with that version, or
 contact support@krestfield.com.
 

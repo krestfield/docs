@@ -8,7 +8,7 @@ keywords: ["CRL", "OCSP", "revocation check"]
 
 # Revocation Monitor
 
-> This feature is available from certdog 1.18
+> This feature is available from certdog 2.0
 
 The Revocation Monitor continually checks the OCSP responders and CRLs (Certificate Revocation Lists) that your certificates depend on, and alerts you when they fail
 

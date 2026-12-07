@@ -71,14 +71,14 @@ Sensitive data stored in the database is encrypted by the API service before bei
 
 This is the component that interfaces with the Microsoft CA (Active Directory Certificate Services). It is only required if Microsoft CAs are being used  
 
-From version 1.18 the [ADCS Agent](adcsagent.html) connects out to the REST API over HTTPS and holds that connection open. This means that as soon as a request is placed, the API can push the request to the agent for immediate processing. The agent does not connect to the database and nothing needs to connect in to the agent, which allows it to be installed on the CA server or in another domain with only the HTTPS port to certdog being required  
+From version 2.0 the [ADCS Agent](adcsagent.html) connects out to the REST API over HTTPS and holds that connection open. This means that as soon as a request is placed, the API can push the request to the agent for immediate processing. The agent does not connect to the database and nothing needs to connect in to the agent, which allows it to be installed on the CA server or in another domain with only the HTTPS port to certdog being required  
 
 Each agent has its own key and must be approved by an administrator before it can connect. The agent will only connect to a certdog server whose TLS certificate it trusts  
 
-In versions before 1.18 this component was the [ADCS Driver](adcsdriver.html), which communicates directly with the database. The driver is still supported and is shown in the diagram above  
+In versions before 2.0 this component was the [ADCS Driver](adcsdriver.html), which communicates directly with the database. The driver is still supported and is shown in the diagram above  
 
 ### Certdog as a Registration Authority
 
-From version 1.18 a certdog can request certificates from another certdog, through a [Certdog Issuer](create_certdog_issuer.html). The certdog users work with (the RA certdog) then calls the other certdog's REST API over HTTPS. Only the other certdog (the upstream certdog) connects to the CAs, so it, and the CA components above, can be placed where users can not reach them. See [Using Certdog in RA Mode](certdog_ra_mode.html)  
+From version 2.0 a certdog can request certificates from another certdog, through a [Certdog Issuer](create_certdog_issuer.html). The certdog users work with (the RA certdog) then calls the other certdog's REST API over HTTPS. Only the other certdog (the upstream certdog) connects to the CAs, so it, and the CA components above, can be placed where users can not reach them. See [Using Certdog in RA Mode](certdog_ra_mode.html)  
 
 By default all communication between the components is protected via TLS

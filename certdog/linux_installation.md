@@ -9,7 +9,7 @@ keywords: ["install", "setup", "Linux", "Debian", "Ubuntu", "Red Hat", "RHEL", "
 
 # Certdog Linux Installation
 
-> From version: 1.18.0. For earlier versions see [Debian Installation](debian_install.html) and
+> From version: 2.0.0. For earlier versions see [Debian Installation](debian_install.html) and
 > [Red Hat Installation](redhat_install.html)
 
 The Linux installer, ``configure.sh``, works like the Windows one: it checks the system before changing anything,

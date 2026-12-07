@@ -57,7 +57,7 @@ If the account is an Active Directory you will be unable to make any changes as 
 
 **Can Bypass Interruptible Workflows**
 
-This option allows the user to bypass interruptible [workflows](workflows.html) when calling the API. It is kept for compatibility with previous versions. From version 1.18 it is preferable to allow this in a role (see [Additional Permissions](roles.html#additional-permissions)) so it applies to all members of a team. A user can bypass interruptible workflows if this option is set on their account or if any of their roles allow it
+This option allows the user to bypass interruptible [workflows](workflows.html) when calling the API. It is kept for compatibility with previous versions. From version 2.0 it is preferable to allow this in a role (see [Additional Permissions](roles.html#additional-permissions)) so it applies to all members of a team. A user can bypass interruptible workflows if this option is set on their account or if any of their roles allow it
 
 **Users Managed by non-Administrators**
 

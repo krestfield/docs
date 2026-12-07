@@ -8,8 +8,8 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 # Create an ADCS Certificate Issuer (Legacy ADCS Driver)
 
 > **This guide is for the legacy ADCS Driver.**  
-> From version 1.18 a Microsoft CA is reached through the [ADCS Agent](adcsagent.html), which replaces the driver. For new installations follow [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html) instead.  
-> This guide remains for versions before 1.18, and for systems that are still using the driver. To move from the driver to the agent see [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)
+> From version 2.0 a Microsoft CA is reached through the [ADCS Agent](adcsagent.html), which replaces the driver. For new installations follow [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html) instead.  
+> This guide remains for versions before 2.0, and for systems that are still using the driver. To move from the driver to the agent see [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)
 
 This guide describes how to create a Certificate Issuer for a Microsoft ADCS (Active Directory Certificate Services) instance  
 
@@ -83,7 +83,7 @@ If successful, the templates will be displayed. Select from the drop-down which 
 
 <img src=".\images\msca-setup.png" alt="image-20230217133447989" style="zoom:67%;" />
 
-From version 1.18 the form also has a **Connection** setting. To use the driver, select *Legacy ADCS driver*. The drivers are then listed under **Permitted Agents** as before  
+From version 2.0 the form also has a **Connection** setting. To use the driver, select *Legacy ADCS driver*. The drivers are then listed under **Permitted Agents** as before  
 
 For **Permitted Agents**, if running a single agent (i.e. the default) only one will be present and it will be selected. If you have multiple agents configured, select the agent(s) you wish to process the requests for this CA  
 

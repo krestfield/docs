@@ -207,7 +207,7 @@ This can happen if your SCEP user does not have the required permissions to bypa
 
 To fix this, select **Users** from the menu, select your user, click **View/Edit**, check **Can Bypass Interruptible Workflows**, and then click "Update".
 
-Alternatively, from version 1.18, create a role with **Bypass Interruptible Workflows** set (see [Roles](roles.html#additional-permissions)) and add it to the SCEP user's team.
+Alternatively, from version 2.0, create a role with **Bypass Interruptible Workflows** set (see [Roles](roles.html#additional-permissions)) and add it to the SCEP user's team.
 
 ### Unauthorised Requests Do Not Require Approvals
 

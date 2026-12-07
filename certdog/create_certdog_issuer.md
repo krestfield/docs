@@ -7,7 +7,7 @@ keywords: ["RA", "registration authority", "upstream", "certdog issuer", "upstre
 ---
 # Create an Upstream Certdog Issuer
 
-> From version: 1.18.0  
+> From version: 2.0.0  
 
 A *Certdog Issuer* is a Certificate Issuer that sends its requests to a Certificate Issuer on **another certdog** (the *upstream certdog*). The certdog you configure it on (the *RA certdog*) acts as a Registration Authority: its users request, download and revoke certificates as normal, but the certificates are issued by the upstream certdog, through its REST API  
 
@@ -34,7 +34,7 @@ Then, optionally, [switch on Certificate Sync](#certificate-sync)
 
 ### Pre-Requisites
 
-* Both certdogs must be version **1.18.0** or later
+* Both certdogs must be version **2.0.0** or later
 * The RA certdog must be able to reach the upstream certdog's REST API over HTTPS. If there is a firewall between them, allow the RA certdog server to connect to the upstream certdog's port (e.g. 443)
 * If the upstream certdog's TLS certificate was not issued by a CA trusted by the RA certdog's Java trust store (e.g. it was issued by your own internal CA), you will need the PEM CA certificate(s) that issued it
 * The Certificate Issuer that the RA will use must already exist on the upstream certdog. If DN requests will be made through the RA, a CSR Generator must be available on the RA certdog (see [Create a CSR Generator](create_csr_generator.html))

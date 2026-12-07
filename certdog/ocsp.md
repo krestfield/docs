@@ -15,7 +15,7 @@ When using OCSP services for local CAs, certdog can setup all of the components 
 
 When using OCSP services for external CAs, users must create the OCSP configuration manually 
 
-The OCSP signing certificate can be obtained automatically from a CA that certdog connects to, or, from version 1.18.0, issued by an external CA that certdog is not connected to (see [Signing Certificate from an External CA](#signing-certificate-from-an-external-ca)). This allows certdog to provide OCSP services for CAs it does not control
+The OCSP signing certificate can be obtained automatically from a CA that certdog connects to, or, from version 2.0.0, issued by an external CA that certdog is not connected to (see [Signing Certificate from an External CA](#signing-certificate-from-an-external-ca)). This allows certdog to provide OCSP services for CAs it does not control
 
 ### Configuration for an Internal CA  
 
@@ -199,7 +199,7 @@ The following settings apply when the signing certificate is from a **Managed CA
 
 ### Signing Certificate from an External CA
 
-> From version: 1.18.0
+> From version: 2.0.0
 
 If certdog is not connected to the CA that the OCSP server provides status for, the OCSP signing certificate can be issued by that CA from a CSR that certdog generates. The certificate is then imported into certdog and the OCSP server signs responses with it
 

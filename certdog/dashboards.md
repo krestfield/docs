@@ -6,7 +6,7 @@ grand_parent: Certdog
 ---
 # Dashboards
 
-From version 1.18, **Monitoring > Dashboards** offers a choice of dashboards, each looking at your certificates in a
+From version 2.0, **Monitoring > Dashboards** offers a choice of dashboards, each looking at your certificates in a
 different way. Choose one from the **Dashboard** list at the top of the page.
 
 ![The dashboard bar](./images/dashboard_picker.png)

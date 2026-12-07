@@ -8,7 +8,7 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 
 # Synchronising Certificates from AD CS
 
-> From version: 1.18.0
+> From version: 2.0.0
 
 Certdog can keep itself in step with a Microsoft CA. Certificates the CA has issued, including those that were not requested through certdog (e.g. via auto-enrolment or requested at the CA directly), are imported into certdog automatically and on a schedule  
 

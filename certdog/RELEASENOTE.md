@@ -15,6 +15,30 @@ Support: [support@krestfield.com](mailto:support@krestfield.com)
 
 Web: [https://www.krestfield.com](https://www.krestfield.com)
 
+> **Version 2.0.0**
+> **Release Date**: TBC
+
+**Updates**
+
+* ADCS Agent. A new agent for Microsoft AD CS that connects out to certdog over HTTPS, with no access to the certdog database. It issues, revokes and lists templates, handles requests a Microsoft CA holds for CA manager approval, and can keep certdog in step with the AD CS database. The legacy ADCS Driver is still supported.
+* Roles. Teams are given roles, which decide what their members may do. Administrator teams become Global Admin and other teams the User role when certdog is upgraded, so existing access is unchanged.
+* Certdog as a Registration Authority. One certdog can request certificates from another through a Certdog Issuer.
+* Revocation monitoring of OCSP responders and CRLs, with alerts by email and certdog notifications.
+* Dashboards. A choice of dashboards, including renewal readiness, and dashboards shared by administrators.
+* EST service and the API for configuring EST services and their devices.
+* Notifications in the console, including when an approval is needed, approved or rejected.
+* New certificates view, with saved searches and filters at the side, paging, chosen columns and a details panel. Search is fast at any number of certificates. The classic view is still available.
+* A global admin can add a CA certificate to the trust store of the certdog server.
+* Installation and upgrade. The Windows and Linux installers check and summarise what they do, and certdog upgrades itself in place, keeping a backup to go back to.
+
+**Security Updates**
+
+* Findings from the 2.0 security review resolved.
+* Workflow DN regular expressions are limited in how long they can run, and slow ones are rejected when saved.
+* OCSP "return for not issued" now defaults to revoked.
+
+---
+
 > **Version 1.17.0**
 > **Release Date**: 7th September 2026
 

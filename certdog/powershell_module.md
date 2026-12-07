@@ -133,7 +133,7 @@ $30daysAgoStr = $now.AddDays(-30).ToString("yyyy-MM-ddTHH:mm")
 $certs = search -validFromFrom $30daysAgoStr -validFromTo $nowStr -status "active"
 ```
 
-List the [ADCS Agents](adcsagent.html) and whether they are connected (from version 1.18):
+List the [ADCS Agents](adcsagent.html) and whether they are connected (from version 2.0):
 
 ```powershell
 Get-RemoteAgents | Format-Table -Property id, name, fqdn, status, connected, agentVersion

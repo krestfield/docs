@@ -8,7 +8,7 @@ keywords: ["Enrollment over Secure Transport", "enrolment"]
 
 # EST
 
-> This feature is available from certdog 1.18
+> This feature is available from certdog 2.0
 
 Certdog supports the EST protocol - Enrollment over Secure Transport ([RFC7030](https://datatracker.ietf.org/doc/html/rfc7030))
 

@@ -29,6 +29,6 @@ When you request a certificate you then select the *Organisational TLS Certifica
 For more information on creating certificate issuers click one of the following links:
 
 * [Create a Local Certificate Issuer](create_local_certificate_issuer.html#3-create-a-certificate-issuer)
-* [Create a Microsoft AD CS Certificate Issuer](create_adcs_certificate_issuer.html#2-create-a-certificate-issuer) (for versions before 1.18, or the legacy ADCS Driver, see [here](create_adcs_certificate_issuer_legacy.html#2-create-a-certificate-issuer))
+* [Create a Microsoft AD CS Certificate Issuer](create_adcs_certificate_issuer.html#2-create-a-certificate-issuer) (for versions before 2.0, or the legacy ADCS Driver, see [here](create_adcs_certificate_issuer_legacy.html#2-create-a-certificate-issuer))
 * [Create an EJBCA Certificate Issuer](create_ejbca_issuer.html#configure-ejbca-issuer)
-* [Create an Upstream Certdog Issuer](create_certdog_issuer.html) (from version 1.18.0). Requests certificates from an issuer on another certdog, with this certdog acting as a Registration Authority. See [Using Certdog in RA Mode](certdog_ra_mode.html)
+* [Create an Upstream Certdog Issuer](create_certdog_issuer.html) (from version 2.0.0). Requests certificates from an issuer on another certdog, with this certdog acting as a Registration Authority. See [Using Certdog in RA Mode](certdog_ra_mode.html)

@@ -49,9 +49,14 @@ add your own (see [Dashboards](dashboards.html))
 
 ### Certificates
 
-Filter views of certificates
+Search, filter and save views of the certificate estate, choose the columns to show, and page quickly through very
+large numbers of certificates (see [Viewing Certificates](viewing_certificates.html))
 
-![image-20250605164102861](./images/image-20250605164102861.png)
+<img src="./images/viewing_certs_list.png" alt="The certificates view" style="zoom:67%;" />
+
+Select a certificate to see its details, chain and history in a side pane without leaving the list
+
+<img src="./images/viewing_certs_pane.png" alt="The certificate details pane" style="zoom:67%;" />
 
 ### Certificate Search
 
@@ -61,9 +66,10 @@ A wide range of search options and the ability to save specific searches
 
 ### Certificate Details
 
-View certificate details and history
+Everything about a certificate on one page: identity, key and signature, ownership and monitoring, extensions, chain,
+history, and notes and alerts. Renew or download it from the same page
 
-![image-20250605140052284](./images/image-20250605140052284.png)
+<img src="./images/viewing_certs_details.png" alt="The certificate details page" style="zoom:67%;" />
 
 ### Request a Certificate with a DN
 

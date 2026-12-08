@@ -215,6 +215,11 @@ The upgrade from 1.17 works in the same way. In addition:
 * The database, and its configuration, are left as they are: the TLS, replica set and access control that new
   2.0 installations set up are not added to them
 * On Linux, new start and stop scripts are written
+* The trust store ``config/sslcerts/dbssltrust.jks`` is replaced by ``truststore.p12``, made from it with the new
+  Java's public CA roots. ``dbssltrust.jks`` is left as it was, for going back to 1.17. See
+  [Managing Certdog's Own Certificates](manage_certificates.html#upgrading-from-117)
+* If the installation still uses the certificates 1.17 and earlier shipped (the same in every installation, so their
+  keys are public), the upgrade says so at the end. Replace them with ``manage-certs``
 
 ## After the upgrade
 

@@ -7,6 +7,11 @@ grand_parent: Certdog
 
 # Updating the Database SSL Certificate
 
+> From version 2.0, the database certificate of a single certdog server (with its database on the same server) can be
+> replaced with the **manage-certs** script, which checks the certificate, updates certdog and MongoDB, and rolls the
+> change back if they do not come back with it. See [Managing Certdog's Own Certificates](manage_certificates.html#replacing-the-database-certificate).
+> Follow the steps below for a database cluster or a database on another server
+
 A default database certificate is provided with the installation which protects the local database traffic  
 
 This certificate is bound to the 127.0.0.1 IP address  

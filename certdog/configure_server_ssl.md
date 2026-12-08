@@ -6,6 +6,11 @@ grand_parent: Certdog
 ---
 # Configuring the Server's TLS Certificates
 
+> From version 2.0, use the **manage-certs** script to see and replace the UI and API certificate: it requests a
+> new certificate from certdog, or takes one from a file, checks it, updates ``server.xml`` and restarts certdog,
+> and rolls the change back if certdog does not come back with it. See
+> [Managing Certdog's Own Certificates](manage_certificates.html). The manual steps below still work
+
 The system uses TLS server certificates to protect the UI and API end-points  
 
 Once installed, the system will be configured with a default SSL certificate issued under a test CA with the subject ``CN=127.0.0.1``  

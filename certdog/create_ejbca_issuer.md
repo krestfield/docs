@@ -180,3 +180,17 @@ The most likely cause is that the certificate included in the User KeyStore does
 <img src=".\images\ejbca_error3.png" alt="image-20210205170327789" style="zoom:80%;" />
 
 The Web Service URL is most likely protected with a TLS certificate that is not trusted.  Identify the CA that issued the TLS certificate and download its certificate chain as a JKS - then upload as outlined above
+
+From version 2.0 the error says so directly:
+
+```
+certdog does not trust the TLS certificate of the EJBCA server at https://ejbca.example.com:8443/ejbca/ejbcaws/ejbcaws?wsdl ... PKIX path building failed ...
+```
+
+The CA to trust is the one that issued the EJBCA **server's TLS certificate** (often EJBCA's **ManagementCA**), which is not usually the CA that will issue certificates (e.g. *IssuingCA01*). To see which CA it is, run this from the certdog server:
+
+```bash
+openssl s_client -connect ejbca.example.com:8443 -showcerts
+```
+
+Add that CA to the issuer's **Trust KeyStore**, as above. Alternatively, add it to certdog's own trust store with ``manage-certs trust add`` (see [Managing Certdog's Own Certificates](manage_certificates.html#trusting-a-ca)), which certdog uses for EJBCA as well as for the issuer's Trust KeyStore

@@ -29,4 +29,6 @@ For information, when certdog calls EJBCA, certdog creates the CSR - this requir
 
 <img src=".\images\ejbca_ee_profile2.png" alt="image-20210206091121351" style="zoom: 67%;" />
 
+Further down the page, make sure **Allow merge DN for all interfaces** is **not** ticked. If it is, certificate requests can fail with *Wrong number of DNSNAME fields in Subject Alternative Name* (see [Errors when requesting certificates](create_ejbca_issuer.html#errors-when-requesting-certificates))
+
 Scroll to the bottom and click **Save**

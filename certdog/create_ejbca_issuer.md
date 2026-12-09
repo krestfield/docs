@@ -93,6 +93,8 @@ It is recommended that a new End Entity profile be created for certdog. Ensure t
 
 For an example on setting up an end-entity profile, see [EJBCA - Sample End Entity Profile](ejbca_sample_end_entity_profile.html)
 
+Leave **Allow merge DN for all interfaces** (and **Allow merge DN Web Services**) unticked. If either is ticked, requests may fail. See [Errors when requesting certificates](#errors-when-requesting-certificates)
+
 ## certdog Configuration
 
 Before starting this, ensure you have the following:
@@ -194,3 +196,17 @@ openssl s_client -connect ejbca.example.com:8443 -showcerts
 ```
 
 Add that CA to the issuer's **Trust KeyStore**, as above. Alternatively, add it to certdog's own trust store with ``manage-certs trust add`` (see [Managing Certdog's Own Certificates](manage_certificates.html#trusting-a-ca)), which certdog uses for EJBCA as well as for the issuer's Trust KeyStore
+
+## Errors when requesting certificates
+
+### Wrong number of DNSNAME fields
+
+If a certificate request fails with:
+
+```
+There was an error generating the certificate. org.ejbca.core.model.ra.raadmin.EndEntityProfileValidationException: Wrong number of DNSNAME fields in Subject Alternative Name.
+```
+
+check whether **Allow merge DN for all interfaces** is ticked in the End Entity Profile. If it is, untick it and click **Save**, then request the certificate again.
+
+certdog uses the same EJBCA end entity for every request. With merge on, EJBCA adds the DNS name(s) saved on that end entity from an earlier request to the ones in the new request (for example the DNS name copied from the Common Name when **Use entity CN field** is ticked). The request then has more DNS names than the profile allows, even when the CSR has none. The same applies to **Allow merge DN Web Services**, if it is shown

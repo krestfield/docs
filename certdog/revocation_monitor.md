@@ -251,6 +251,44 @@ For failed checks the raw OCSP response is kept, and can be copied (base64) or d
 
 > By default the transcript and raw response are kept for failures and for checks where the monitor changed between passing and failing. The pass/fail result, response time, size and validity of every check are always kept. See *Detail kept* in [Settings](#settings)
 
+### Log File
+
+Every check (scheduled or **Run now**) is also written to a text log, so that tools such as Splunk can pick it up and raise their own alerts. The file is:
+
+``[certdog install]\logs\certdogrevmon.log``
+
+For each check the full transcript is written, exactly as shown in the check details, followed by a single summary line. The transcript is always written, whatever the *Detail kept* setting. Checks run with **Test** when editing a monitor are not written. For example:
+
+```
+2026-12-08 07:36:56.190 INFO  certdogrevmon - [system] 2026-12-08T07:36:56.149002600Z Check: Certum Code Signer
+2026-12-08 07:36:56.190 INFO  certdogrevmon - [system] 2026-12-08T07:36:56.149002600Z OCSP URL: http://ccsca2021.ocsp-certum.com
+...
+2026-12-08 07:36:56.190 INFO  certdogrevmon - [system] 2026-12-08T07:36:56.186535800Z Check FAILED
+2026-12-08 07:36:56.191 INFO  certdogrevmon - [system] Revocation check FAILED: monitor="Certum Code Signer" monitorId="..." resultId="..." type="OCSP" target="http://ccsca2021.ocsp-certum.com" expected="GOOD" observed="no result" consecutiveFailures="2" stateChange="false" responseTimeMs="36" server="CERTDOG01" manual="false" failures="There was an error communicating with the OCSP responder: ...; Expected 'GOOD' but received 'no result'"
+```
+
+``[system]`` is the user that ran the check: ``system`` for scheduled checks, or the user who clicked **Run now**.
+
+The summary line contains everything needed to act on a check, so an alert can be raised from that one line. It starts ``Revocation check PASSED:`` or ``Revocation check FAILED:`` followed by ``name="value"`` fields:
+
+| Field | Description |
+| ----- | ----------- |
+| monitor, monitorId | The monitor's name and ID |
+| resultId | The ID of the stored result (as viewed from **Details**) |
+| type, target | OCSP or CRL, and the URL checked |
+| expected, observed | The expected and received status (when an expected status is set) |
+| consecutiveFailures | How many checks in a row have failed (0 when passed) |
+| stateChange | true when the monitor has just changed between passing and failing |
+| responseTimeMs | The response time |
+| thisUpdate, nextUpdate | The validity of the response or CRL |
+| server | The certdog server that ran the check |
+| manual | true when run with **Run now** |
+| failures | The reasons the check failed, separated by ``; `` |
+
+Fields with no value are left out. Splunk extracts these fields automatically, e.g. ``"Revocation check FAILED" | stats count by monitor`` or ``"Revocation check FAILED" stateChange="true"`` to alert only when a monitor starts failing.
+
+The file rolls over every day or at 100Mb, like the other logs (see [Logs](logs.html)). It is configured by the ``certdogrevmon`` logger in ``[certdog install]\config\log4j2.xml``. If you have changed your ``log4j2.xml``, an upgrade keeps your file and the new version is saved beside it; copy the ``revmonfile`` appender and ``certdogrevmon`` logger from the new version into yours. Until then these lines are written to ``certdog.log``
+
 ## Alerts
 
 Alerts are sent when a monitor starts failing (once the **Alert after** number of checks in a row have failed) and, if **Alert on recovery** is set, when it passes again. With **Alert on every failed check** set, an alert is sent for each failed check

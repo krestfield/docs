@@ -36,6 +36,8 @@ This file is configured to rollover every day or when the file reaches 100Mb. Th
 
 ``[certdog install]\config\log4j2.xml``
 
+Separate files are also written for some services, in the same folder: e.g. ``certdogocsp.log`` (OCSP responder), ``certdogacme.log``, ``certdogscep.log``, ``certdogest.log`` and ``certdogrevmon.log`` (each [Revocation Monitor](revocation_monitor.html#log-file) check, for tools such as Splunk)
+
 This file may be updated as required. Refer to the [log4j2.xml documentation](https://logging.apache.org/log4j/2.x/) for more information
 
 ### Container Log

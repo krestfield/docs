@@ -257,13 +257,13 @@ Every check (scheduled or **Run now**) is also written to a text log, so that to
 
 ``[certdog install]\logs\certdogrevmon.log``
 
-For each check the full transcript is written, exactly as shown in the check details, followed by a single summary line. The transcript is always written, whatever the *Detail kept* setting. Checks run with **Test** when editing a monitor are not written. For example:
+For each check the full transcript is written as shown in the check details (without each line's own timestamp, as the log adds its own: the time the check was written), followed by a single summary line. The transcript is always written, whatever the *Detail kept* setting. Checks run with **Test** when editing a monitor are not written. For example:
 
 ```
-2026-12-08 07:36:56.190 WARN  certdogrevmon - [system] 2026-12-08T07:36:56.149002600Z Check: Certum Code Signer
-2026-12-08 07:36:56.190 WARN  certdogrevmon - [system] 2026-12-08T07:36:56.149002600Z OCSP URL: http://ccsca2021.ocsp-certum.com
+2026-12-08 07:36:56.190 WARN  certdogrevmon - [system] Check: Certum Code Signer
+2026-12-08 07:36:56.190 WARN  certdogrevmon - [system] OCSP URL: http://ccsca2021.ocsp-certum.com
 ...
-2026-12-08 07:36:56.190 WARN  certdogrevmon - [system] 2026-12-08T07:36:56.186535800Z Check FAILED
+2026-12-08 07:36:56.190 WARN  certdogrevmon - [system] Check FAILED
 2026-12-08 07:36:56.191 WARN  certdogrevmon - [system] Revocation check FAILED: monitor="Certum Code Signer" monitorId="..." resultId="..." type="OCSP" target="http://ccsca2021.ocsp-certum.com" expected="GOOD" observed="no result" consecutiveFailures="2" stateChange="false" responseTimeMs="36" server="CERTDOG01" manual="false" failures="There was an error communicating with the OCSP responder: ...; Expected 'GOOD' but received 'no result'"
 ```
 

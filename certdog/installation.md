@@ -234,6 +234,12 @@ Keep these safe, then delete them from this machine
 
 Both files are encrypted under the Windows account that ran the installer, so other accounts cannot read them.
 
+The other files holding secrets are protected too. ``config`` (the database password in ``application.properties``,
+and the keys in ``config\sslcerts``) and ``tomcat\conf`` (the TLS keystore password in ``server.xml``) can be opened
+by administrators and SYSTEM only, as can the two files above. If you change the account the Certdog service runs
+as, give that account **Modify** on ``config`` and ``tomcat\conf`` (an upgrade does this for you). Work in these
+folders from an elevated PowerShell: Explorer, run without elevation, offers to add your own account to them.
+
 ## 3. Log in
 
 Open a browser at the address shown, e.g. ``https://127.0.0.1/certdog`` (or the server's name).

@@ -7,18 +7,32 @@ grand_parent: EzSign
 ---
 # EzSign Installation
 
-The software is delivered as either a zip or gzip (tar.gz) file. Unzip and unpack the installation file to a location of your choice
+The software is delivered as a zip file for Windows and a gzip (tar.gz) file for Linux. Unpack the installation file to a location of your choice
+
+On **Linux**, e.g. to unpack into ``/opt``:
+
+```
+tar -xzf ezsign-X.Y.Z.tar.gz -C /opt
+```
+
+This creates ``/opt/ezsign-X.Y.Z``. To list the contents without unpacking them, use ``tar -tzf ezsign-X.Y.Z.tar.gz``. The scripts in ``EzSignServer/bin`` are already executable
+
+On **Windows**, right-click the zip file and select **Extract All...**, or in PowerShell:
+
+```
+Expand-Archive -Path .\ezsign-X.Y.Z.zip -DestinationPath C:\EzSign
+```
 
 The installation files are organised as follows:
 
 ```
-[Installation Folder]/EzSignVX.Y.Z/EzSignClient
-[Installation Folder]/EzSignVX.Y.Z/EzSignServer
+[Installation Folder]/ezsign-X.Y.Z/EzSignClient
+[Installation Folder]/ezsign-X.Y.Z/EzSignServer
 ```
 
-(Where X.Y.Z is the version number e.g. EzSignV4.4.0)
+(Where X.Y.Z is the version number e.g. ezsign-4.6.0)
 
-The EzSignClient folder (or just the kezsign-client-X.Y.Z.jar file) should be copied to all clients that will be accessing the server
+The EzSignClient folder (or just the ezsign-client-X.Y.Z.jar file) should be copied to all clients that will be accessing the server
 
  Within the EzSignClient folder there are the following directories
 
@@ -40,10 +54,34 @@ The EzSignClient folder (or just the kezsign-client-X.Y.Z.jar file) should be co
 
 * /samples – contains sample configurations
 
-The product is bundled with a Java runtime but if you prefer to use your own, edit the envs.sh file in the EzSignServer/bin directory and edit the JAVA_HOME parameter so that it points to your JDK/JRE installation folder e.g. 
+### Java
+
+EzSign needs Java 8u241 or later
+
+**Windows:** the Windows version includes a Java runtime, and the scripts use it by default. To use your own Java instead, edit ``envs.bat`` in the ``EzSignServer\bin`` folder and set ``JAVA_HOME`` to your JDK/JRE installation folder e.g.
 
 ```
-JAVA_HOME=/fs01/app/jdk1.8.0_251
+set JAVA_HOME=C:\Program Files\Java\jdk-21
+```
+
+**Linux:** the Linux version does not include a Java runtime, so install Java first (e.g. your distribution's OpenJDK package). The scripts use, in this order:
+
+1. ``JAVA_HOME``, if it is set in ``envs.sh`` (in the ``EzSignServer/bin`` folder) or in the environment
+2. Otherwise, the ``java`` found on the ``PATH``
+
+To set it in ``envs.sh``, point ``JAVA_HOME`` at the JDK/JRE installation folder (the folder containing ``bin/java``) e.g.
+
+```
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+```
+
+``envs.sh`` files from versions before 4.6.0 set ``JAVA`` rather than ``JAVA_HOME``. This is still accepted
+
+To check which Java will be used:
+
+```
+echo $JAVA_HOME
+java -version
 ```
 
 The account used to run the server must have permissions to access the ``EzSignServer`` folder and be able to execute the scripts (located in the /bin directory) and jar files (located in the ``/lib`` directory). The account must also have read/write access to the keystore location (see the Key Store Files section later)

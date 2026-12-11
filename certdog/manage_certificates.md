@@ -21,6 +21,9 @@ The **manage-certs** script shows them, replaces them and changes what certdog t
 backed up, and checked again once certdog has restarted. If certdog does not come back with the change, it is rolled
 back automatically. A change can also be rolled back later.
 
+On Windows, the [health check](health_check.html) checks these certificates each time certdog starts and once a day,
+and writes a warning to the event log when one expires within 30 days.
+
 * TOC
 {:toc}
 

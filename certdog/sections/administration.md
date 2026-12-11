@@ -9,4 +9,4 @@ permalink: /certdog/section/administration/
 
 # Administration
 
-Back up Certdog, read its logs, recover passwords and check which version you are running.
+Back up Certdog, read its logs, check its own certificates and disk space ([Health Check](../../health_check.html)), recover passwords and check which version you are running.

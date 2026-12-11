@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Installation & Configuration
+title: Configuration
 parent: Installation & Upgrading
-nav_order: 10
+nav_order: 20
 grand_parent: EzSign
 ---
 
-# EzSign Installation & Configuration
+# EzSign Configuration
 
 Follow these links for instructions:
 

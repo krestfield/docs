@@ -2,7 +2,7 @@
 layout: default
 title: Installation
 parent: Installation & Upgrading
-nav_order: 20
+nav_order: 10
 grand_parent: EzSign
 ---
 # EzSign Installation

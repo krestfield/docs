@@ -26,6 +26,8 @@ The form is in numbered parts. A summary of your request (**Your request**) is s
 
 **From CSR**
 
+<img src="./images/request_from_csr.png" alt="Requesting a certificate from a CSR" style="zoom:50%;" />
+
 1. **Your certificate signing request**. Drop a CSR file onto the page, click **Paste CSR** if you have copied it, or **Upload CSR** to choose a file. Once a valid CSR is read, its subject DN is shown. Click **Replace** to use a different CSR. If the CSR's DN is in reverse order, tick **Reverse the CSR's DN in the issued certificate** (where shown)
 2. **Issuer and team**. Choose the issuer that will issue the certificate (each is shown with its type and when its CA expires), and the team the certificate will belong to
 3. **Extra details** (optional). Click to open it, then enter any **Extra information** to keep with the certificate (e.g. "This certificate resides on server srv44772") and any email addresses to **Also notify**. These addresses are sent the certificate on issue and renewal reminders (if configured). Separate several addresses with commas, e.g. user1@org.com,user2@org.com
@@ -35,6 +37,8 @@ Click **Request Certificate**
 ---
 
 **From DN**
+
+<img src="./images/request_from_dn.png" alt="Requesting a certificate from a DN" style="zoom:50%;" />
 
 1. **Subject**. Enter the **Common name (CN)** and any other fields (O, OU, C...). Tick **Also add it as a DNS name (SAN)** to add the CN as a DNS SAN, as TLS certificates need. Click **Type a DN instead** to type the whole DN, e.g. *CN=domain.com,O=organisation*
 2. **Subject alternative names**. Choose the kind of name (e.g. DNS), enter it and add it. Each name added is shown as a chip, which can be removed

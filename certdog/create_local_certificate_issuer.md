@@ -137,11 +137,11 @@ See [Create a Local Certificate Profile](create_a_local_certificate_profile.html
 
 Select **Issuers & CAs** > **Certificate Issuers** from the menu
 
-<img src=".\images\new_ms_issuer.png" alt="image-20210108170849399" style="zoom:67%;" />
+<img src="./images/issuers_list.png" alt="The Certificate Issuers page" style="zoom:50%;" />
 
 Click **Add New Issuer**
 
-<img src=".\images\new_localca_issuer2.png" alt="image-20210108170947087" style="zoom:67%;" />
+<img src="./images/issuer_type_cards.png" alt="Choosing the type of issuer" style="zoom:50%;" />
 
 Choose the **Local (Internal) CA** card and click **Next** (before version 2.0, select **Local CA** from the drop down)
 

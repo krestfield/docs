@@ -47,6 +47,8 @@ Each issuer is listed with:
 * What it **connects to**: for example the ADCS agent, the address of an EJBCA or Vault server and the role or profile used
 * The state of its **certificate sync**, for issuer types that can sync their CA's certificates (Microsoft CA, Certdog, EJBCA and HashiCorp Vault)
 
+<img src="./images/issuers_list.png" alt="The Certificate Issuers page" style="zoom:50%;" />
+
 Type in the search box to find an issuer by name, or choose a type to list only issuers of that type. Click an issuer to see its details, its CA certificates and the actions for it (such as **View/Edit**, **Download PEM** and **Trust on my computer**, see [Trusting CA Certificates](trusting_ca_certificates.html))
 
 ### Adding an Issuer
@@ -56,8 +58,12 @@ Click **Add New Issuer**. Each type of issuer is shown as a card with a one-line
 * **Run by certdog**: a *Local (Internal) CA*
 * **Connect to an existing CA**: *Microsoft CA*, *Certdog Issuer*, *Keyfactor EJBCA* and *HashiCorp Vault*
 
+<img src="./images/issuer_type_cards.png" alt="Choosing the type of issuer" style="zoom:50%;" />
+
 Click a card, then **Next**, to open the form for that type (or double click the card). The pages linked above describe each form
 
 ## My Issuers
 
 Users see the issuers they may request from under **My Issuers** in the menu. Each issuer shows its type's icon, its issuing CA and when that CA expires, with **From CSR** and **From DN** buttons (**From DN** only where the issuer allows DN requests) that open the [Request](issuing-a-certificate.html) page with the issuer already chosen. Type in the search box to find an issuer
+
+<img src="./images/my_issuers.png" alt="My Issuers" style="zoom:50%;" />

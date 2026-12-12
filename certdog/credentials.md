@@ -23,7 +23,10 @@ When a certificate is requested from the Certificate Issuer (or the Microsoft CA
 
 To create a new Credential:
 
-1. Select **Credentials** from the menu
+1. Select **Users & Access** > **Credentials** from the menu. Each credential is listed with its type, its username (if any) and the issuers that use it
+
+<img src="./images/credentials_list.png" alt="The Credentials page" style="zoom:50%;" />
+
 2. Click **Add New Credential**
 
 <img src=".\images\new_credential.png" alt="image-20210207171112963" style="zoom:67%;" />

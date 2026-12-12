@@ -116,6 +116,8 @@ The **Role** and **Issuer** can be typed in, or chosen from a list: click **Get 
 
 Click **Test Connection**. certdog logs in, checks the policy, the role and the issuer, and reads the CA certificates. Each check that passed is listed, with any warnings (for example, that Vault takes the rest of the subject from the role). Nothing is saved by a test
 
+<img src="./images/vault_issuer_connection.png" alt="The HashiCorp Vault issuer form after Test Connection" style="zoom:50%;" />
+
 Then complete the remaining settings:
 
 * **Allow DN Requests** and **DN Restriction**: as for the other issuer types
@@ -172,9 +174,13 @@ With sync on, certdog keeps a copy of each certificate the issuer's CA certifica
 
 To switch it on, edit the issuer and turn on **Sync Certificates**. The settings (**Sync Every**, **Team**, **Owner**, **Include**, **Issued After**, **Extra Info**, **Extra Emails** and **Track Expiry**) are the same as for an [EJBCA issuer](create_ejbca_issuer.html#certificate-sync). ``{serialNumber}`` and ``{caName}`` can be used in **Extra Info**. The owner must be a member of the team
 
+<img src="./images/vault_issuer_sync.png" alt="The Sync Certificates settings" style="zoom:50%;" />
+
 With sync on, **Test Connection** also checks that the policy allows the sync paths shown in [step 1](#1-a-policy-for-certdog)
 
 Click **View Sync Status** in the *Sync Certificates* section to see the totals, the recent runs (listed, new to certdog, read, imported, revocations, left out and failed), any failures by serial number and how many certificates are left to read while catching up. From there, **Sync Now** runs a sync within a few seconds, and **Re-sync...** considers again the certificates earlier runs left out (for example after changing **Include** or **Issued After**)
+
+<img src="./images/vault_sync_status.png" alt="The sync status of a Vault issuer" style="zoom:50%;" />
 
 Things to know:
 

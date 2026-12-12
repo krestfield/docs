@@ -306,7 +306,9 @@ From version 2.0, *My Requests* also lists requests that were sent to a CA but a
 
 #### Withdrawing a Request
 
-From version 2.0, a request that is still waiting for approval can be withdrawn by the user who made it. From **Approvals**, under **My Requests**, click **Withdraw** beside the request and confirm
+From version 2.0, a request that is still waiting for approval can be withdrawn by the user who made it. From **Approvals**, under **My Requests**, click the request to open it, click **Withdraw** and confirm
+
+<img src="./images/approvals_withdraw.png" alt="Withdrawing a request from My Requests" style="zoom:50%;" />
 
 Nothing is issued (or, for a revocation request, revoked). The approvers' notification is removed and the request is kept, shown as *Withdrawn* with who withdrew it and when. A withdrawn revocation request is also recorded in the certificate's history. If an approver has just approved or rejected the request, it cannot also be withdrawn
 

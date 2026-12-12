@@ -100,7 +100,7 @@ Log in to the **RA** certdog as an administrator. Select **Issuers & CAs** > **C
 
 Choose the **Certdog Issuer** card and click **Next**
 
-<img src="./images/certdog-issuer-type.png" alt="CA Type: Certdog Issuer" style="zoom: 50%;" />
+<img src="./images/issuer_type_cards.png" alt="Choosing the Certdog Issuer card" style="zoom:50%;" />
 
 **Connection**
 

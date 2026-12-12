@@ -75,13 +75,13 @@ history, and notes and alerts. Renew or download it from the same page
 
 Request a certificate by providing a Distinguished Name
 
-<img src=".\images\dn_request_ss.png" alt="image-20210319174524532" style="zoom:67%;" />
+<img src="./images/request_from_dn.png" alt="Requesting a certificate from a DN" style="zoom:50%;" />
 
 ### Request a Certificate from a CSR
 
 Request a certificate from a Certificate Signing Request
 
-<img src=".\images\cert_req_csr_ss.png" alt="image-20210222091553114" style="zoom:67%;" />
+<img src="./images/request_from_csr.png" alt="Requesting a certificate from a CSR" style="zoom:50%;" />
 
 ### Download Options
 
@@ -111,9 +111,9 @@ Permissions on specific Certificate Issuers are managed via Teams
 
 ### Certificate Issuers
 
-Support for multiple issuers from the same system, including Microsoft ADCS and PrimeKey EJBCA
+Support for multiple issuers from the same system, including Microsoft ADCS, Keyfactor EJBCA, HashiCorp Vault and other certdog servers
 
-<img src=".\images\cert_issuers_ss.png" alt="image-20210222151503850" style="zoom:67%;" />
+<img src="./images/issuers_list.png" alt="Certificate Issuers" style="zoom:50%;" />
 
 ### Email Settings
 

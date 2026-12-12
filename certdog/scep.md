@@ -22,6 +22,8 @@ From the menu, select **Interfaces** and then choose **SCEP**
 
 Click **Add New SCEP Service**. From version 2.0 the form is in titled sections. The recommended settings are already chosen, and settings that depend on another are indented and only shown when they apply
 
+<img src="./images/scep_new_service_1.png" alt="New SCEP service: Service, Certificates and RA Certificate" style="zoom:50%;" />
+
 #### Service
 
 * **Service Name**. A name to identify the service to administrators. End users will not see this value
@@ -47,6 +49,8 @@ Click **Add New SCEP Service**. From version 2.0 the form is in titled sections.
 
 #### How Devices Are Authorised
 
+<img src="./images/scep_new_service_2.png" alt="New SCEP service: How Devices Are Authorised and Device Compatibility" style="zoom:50%;" />
+
 * **Use Global Shared Secret**. Accept one shared secret, set here (**Global Shared Secret**), as the challenge password for every device
 * **Use Long Life Shared Secrets**. Allow a secret to be used again by the device that first used it. When off, each secret can be used once
 * **Microsoft Intune Validation**. From version 2.0. Use this SCEP service as the third-party CA for Intune SCEP profiles: challenge passwords are validated by Intune, and Intune is told of each certificate issued or failure. See [Microsoft Intune](#microsoft-intune) below
@@ -69,6 +73,8 @@ Click **Add New SCEP Service**. From version 2.0 the form is in titled sections.
 * **Cisco IOS Compatibility**. From version 2.0. Always accept GET for PKI operations and return only the issued certificate, as Cisco IOS and IOS-XE need. Older IOS versions also need the *Legacy* algorithms (below)
 
 #### Algorithms
+
+<img src="./images/scep_new_service_3.png" alt="New SCEP service: Algorithms and Certdog Connection" style="zoom:50%;" />
 
 Only RSA is supported for signatures, so there is nothing to choose for the signature algorithm
 

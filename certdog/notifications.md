@@ -39,6 +39,8 @@ Every notification sent is recorded in the [Logs](logs.html) with its title and 
 
 ## Sent Notifications
 
+<img src="./images/notifications_sent.png" alt="Sent Notifications" style="zoom:67%;" />
+
 Below the form, **Sent Notifications** lists the notifications sent, with their severity, who they were sent to, how many of the recipients have read them (**Read by**), who sent them and when they expire. Type in the search box to search titles, messages and recipients
 
 Tick **Show certdog's own notifications** to include those certdog raised itself

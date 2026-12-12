@@ -87,7 +87,7 @@ Request a certificate from a Certificate Signing Request
 
 If the system generates the keys (as when requesting using a DN), the certificate and keys are available in several formats, including JKS and PKCS#12
 
-<img src=".\images\download_options_ss.png" alt="image-20210222091304432" style="zoom:67%;" />
+![image-20261212151104841](./images/image-20261212151104841.png)
 
 ### Notifications
 

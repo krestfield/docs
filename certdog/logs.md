@@ -8,19 +8,41 @@ keywords: ["logging", "log files", "debug", "diagnostics"]
 
 # Logs
 
- Certdog's main logs are stored in the database. To view the logs click **Logs** the **View Logs** from the menu. The logs will be displayed, time ordered with the most recent topmost
+Certdog's main logs are stored in the database. From the menu, under **Management**, select **Logs** then **View Logs**. The logs are displayed, time ordered with the most recent topmost
 
-This log view can continually be refreshed to monitor events. Click **Log View** at the top of the view and click **Auto Refresh** to continually refresh the view 
+## View Logs
 
-<img src=".\images\logs1.png" alt="logs" style="zoom:80%;" />
+<img src="./images/logs1.png" alt="View Logs" style="zoom:50%;" />
 
-To locate specific log entries, click **Search Logs** from under the **Logs** main menu
+From version 2.0 the page is **live** as soon as it opens: it refreshes itself and shows *Live* with the time it was last updated. The bar above the list holds:
 
-<img src=".\images\logs2.png" alt="Search Logs" style="zoom:80%;" />
+* **Show last** - how far back to show (e.g. 1 day)
+* **Refresh every** - how often the page refreshes
+* **Pause** / **Resume** - stop and restart the refreshes. The bar shows *Paused* while they are stopped
+* **Refresh now** - refresh straight away
 
-Set a time span and optionally, username and source. Click **Search**
+Type in the box above the list to filter the entries shown by message, source, level or user. Click a column heading to sort by it
 
-When *Search* is clicked the **Download** button will appear. Click this button to download the current filtered logs to a JSON file
+The automatic refreshes do not count as activity, so leaving the page open does not keep your session alive: you are still signed out after the *API Key Inactive Timeout* (see [Settings](settings.html)). If a refresh fails, the error is shown in the page
+
+## Search Logs
+
+To find specific log entries, select **Search Logs** under **Logs** in the menu
+
+<img src="./images/logs2.png" alt="Search Logs" style="zoom:50%;" />
+
+Set the filters, then click **Search** (or press **Enter**). The search also runs when the page opens
+
+* **Time** - *Last 15 minutes* up to *Last 30 days*, counted from when **Search** is clicked, or **Custom range** to enter a **From** and **to** time (in your local time)
+* **Levels** - click the levels to include: **Debug**, **Info**, **Warn**, **Error** and **Fatal**. At least one must be chosen
+* **User** and **Source** - optional
+* **Message** - optional. Finds entries whose message contains this text. It is plain text and ignores case
+
+Click **Reset** to return the filters to their defaults
+
+Up to 1,000 entries are returned. If there are more, the page says so: narrow the search to see them all. Type in the box above the results to filter the entries found
+
+Click **Download** to download the entries found as **CSV** or **JSON**
 
 ## Additional Logs
 

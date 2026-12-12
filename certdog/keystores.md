@@ -273,7 +273,7 @@ You would now have created an account that can be configured in Certdog to acces
 ## Creating a Key Store
 
 1. From the certdog application, login as an **Administrator**
-2. From the menu select, **Local CA** &#8594; **Key Stores**
+2. From the menu select, **Issuers & CAs** &#8594; **Local CAs**, then the **Key Stores** tab
 3. Click **Add New Key Store**
 4. Enter a **Name** for the Key Store. This can be anything you like and is used to reference it later  
 5. Select the **Key Store Type** from the drop down

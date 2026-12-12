@@ -141,7 +141,7 @@ To reset, perform the following:
 
 Once the service has been successfully installed to enable it for use within Certdog it must be approved as follows:  
 
-Login to the UI and select **Administration > Agents** from the menu  
+Login to the UI and select **Issuers & CAs > Agents** from the menu  
 
 You should see an entry for the agent. It will be named the FQDN of the machine it resides on  
 

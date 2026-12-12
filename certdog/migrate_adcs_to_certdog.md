@@ -137,7 +137,7 @@ For the **Authority Information Access (AIA)** extension note all entries where 
 
 > **Include in the online certificate status protocol (OCSP) extension**
 
-From Certdog, locate your imported Local CA by navigating to **Local CAs > CA Configuration** from the menu, then clicking your CA and click **View/Edit**  
+From Certdog, locate your imported Local CA by navigating to **Issuers & CAs > Local CAs** from the menu (the **Configuration** tab), then clicking your CA and click **View/Edit**  
 
 For each of the *Include in the online certificate status protocol (OCSP) extension* items add an entry for **AIA OCSP Locations**. Remember to comma separate each entry e.g. ``http://server1.com/ocsp,http://server2.com/ocsp``  
 

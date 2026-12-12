@@ -10,9 +10,10 @@ grand_parent: Certdog
 A machine only trusts the certificates a CA issues once it trusts the CA's **root certificate**. This page explains how
 to add a CA certificate to the trusted certificates of:
 
-* [The server certdog runs on](#from-certdog-the-server-certdog-runs-on), from within certdog
+* [The computer you are using](#from-certdog-trust-on-my-computer), with a script downloaded from certdog
 * [A single Windows computer](#windows-a-single-computer)
 * [Every computer in a Windows domain](#windows-every-computer-in-a-domain)
+* [A Mac](#macos)
 * [A Linux machine](#linux)
 
 Trusting a root CA is a security decision: every certificate it issues will then be trusted. Only trust CAs your
@@ -31,58 +32,54 @@ certificates are not usually trusted directly: servers send them with their own 
 from the address in the certificate (AIA). On Windows they can be added to *Intermediate Certification Authorities*,
 which is never a trust decision.
 
-## From certdog (the server certdog runs on)
+## From certdog: Trust on my computer
 
-A **global administrator** can add a CA certificate to the trusted certificates of the server certdog runs on:
+A **global administrator** can download a script that makes the computer they are using to reach certdog trust a CA:
 
-* **Certificate Issuers**: choose the issuer, then **Trust on this server**. This trusts the issuer's CA certificates
-* **A CA certificate's details**: open the **...** (more actions) menu, then **Trust on this server...**
+* **Certificate Issuers**: choose the issuer, then **Trust on my computer**. This trusts the issuer's CA certificates
+* **A CA certificate's details**: open the **...** (more actions) menu, then **Trust on my computer...**
 
-certdog does not check whether the certificate is already trusted. Adding it again changes nothing. Every request is
-recorded in the **Logs**, with who made it.
+certdog never changes any computer's trusted certificates itself, including the server it runs on. It only provides the script, which you run yourself
 
-This changes the operating system's trusted certificates, which browsers, PowerShell, agents and other software on
-that server use. It does not change the certificates certdog itself trusts for its own outgoing connections, which
-are held in certdog's own trust store.
+In the dialog, choose your computer's system: **Windows**, **macOS** or **Linux**. certdog picks the one your browser runs on where it can tell, and you can choose another if the script is for a different computer. The dialog says how to run the script on that system. Click **Download script** and save it
 
-### On Windows
+* **Windows**: run it from a PowerShell started with **Run as administrator**:
 
-certdog adds the certificates itself, to the **Local Machine** stores:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\trust-MyRootCA.ps1
+  ```
 
-* A root CA certificate to **Trusted Root Certification Authorities**
-* Any other CA certificate to **Intermediate Certification Authorities**
+  It adds a root CA certificate to **Trusted Root Certification Authorities** and any other CA certificate to **Intermediate Certification Authorities**, in the **Local Machine** stores
 
-No prompt is shown. This needs the **Krestfield Certdog Service** to run as **Local System** (the default) or as an
-account in the server's *Administrators* group. To check which account it runs as:
+* **macOS**: run it from Terminal. It trusts the root CA certificate in the **System** keychain, which Safari, Chrome, Edge and Firefox use. macOS may ask for an administrator's password:
 
-```
-sc qc "Krestfield Certdog Service"
-```
+  ```bash
+  sudo sh trust-MyRootCA.sh
+  ```
 
-(``SERVICE_START_NAME`` is ``LocalSystem`` by default.)
+* **Linux**: run it as root. It works out which Linux family it is running on and uses that family's folder and command (see [Linux](#linux)). It adds the root of the issuer's chain only, as any certificate added there is trusted as a root:
 
-If the service runs as any other account (e.g. *Network Service* or a domain service account), Windows refuses the
-change. certdog then explains why and offers a **PowerShell script** to download. Run it on the server, from a
-PowerShell started with **Run as administrator**:
+  ```bash
+  sudo sh trust-MyRootCA.sh
+  ```
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\trust-MyRootCA.ps1
-```
+The macOS and Linux scripts stop if they are run on another system
 
-This only changes the server certdog runs on. To trust the CA across your domain, see
-[Every computer in a domain](#windows-every-computer-in-a-domain).
+This only changes the one computer the script is run on. To trust the CA across your domain, see [Every computer in a domain](#windows-every-computer-in-a-domain). Software that keeps its own trusted certificates (such as Firefox on Linux, or Java) also needs the CA adding: see [Software with its own trusted certificates](#software-with-its-own-trusted-certificates)
 
-### On Linux
+This option is for global administrators only, and cannot be given to other users through a role. The scripts are downloaded with ``GET /admin/trustscript/issuer/{id}?os=`` and ``GET /admin/trustscript/cert/{id}?os=``, where ``os`` is ``WINDOWS``, ``MACOS`` or ``LINUX``
 
-certdog does not change the trusted certificates of a Linux server itself, as that needs root. Instead it downloads a
-**script**: copy it to the server and run it as root:
+> To trust a CA on the certdog server itself, follow the steps below on that server. For the certificates certdog itself trusts for its own outgoing connections, use ``manage-certs trust add`` for the certificates certdog itself trusts (see [Managing Certdog's Own Certificates](manage_certificates.html#trusting-a-ca))
+
+## macOS
+
+Run this from Terminal (it asks for an administrator's password):
 
 ```bash
-sudo sh trust-MyRootCA.sh
+sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain rootca.cer
 ```
 
-The script works out which Linux family it is running on and uses that family's folder and command (see
-[Linux](#linux)). It adds the root of the issuer's chain only, as any certificate added there is trusted as a root.
+Or with the console: open **Keychain Access**, drag the certificate into the **System** keychain, double click it, expand **Trust** and set **When using this certificate** to **Always Trust**
 
 ## Windows: a single computer
 

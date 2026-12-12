@@ -9,77 +9,60 @@ grand_parent: Certdog
 
 ### From the UI
 
-From the menu, select **Request**  
+> This section describes certdog 2.0 and later. Earlier versions had separate **CSR Request** and **DN Request** menu items
 
-If you have already generated a CSR, choose **CSR Request**  
+From the menu, select **Request**. One page handles both kinds of request. Use the switch at the top right to choose:
 
-If you want certdog to generate the request on your behalf and return a PKCS#12 (JKS or PEM) file, choose **DN Request**  
+* **From CSR** - if you have already generated a certificate signing request (CSR)
+* **From DN** - if you want certdog to generate the key and request on your behalf. You download the certificate with its key (as a PKCS#12, JKS or PEM file) once it is issued
+
+The switch only shows the choices your role allows. The issuer and team you have chosen are kept when you switch
+
+You can also start a request from **My Issuers**: the **From CSR** and **From DN** buttons beside an issuer open this page with that issuer already chosen (see [My Issuers](certificate_issuers.html#my-issuers))
+
+The form is in numbered parts. A summary of your request (**Your request**) is shown beside the form as you fill it in, with the full subject, the SANs, the issuer, the key and the team, and the **Request Certificate** button
 
 ---
 
-**CSR Request**  
+**From CSR**
 
-<img src=".\images\csr_request.png" alt="image-20210319174811059" style="zoom:67%;" />
+<img src="./images/request_from_csr.png" alt="Requesting a certificate from a CSR" style="zoom:50%;" />
 
-From the *Issuer to Process Request* drop down, select the issuer you want to issue this certificate  
-
-Select the team that this certificate will be associated with  
-
-Click **Paste CSR** if you have copied the data or choose **Upload CSR** if you want to upload a file CSR  
-
-If you wish to add additional data to certificate, click **Click to add extra details**  
-
-You may then enter text as Extra Information (e.g. "This certificate resides on server srv44772") or additional emails. Any emails entered will also be sent the certificate on issuance and renewal reminders (if configured). Multiple email addresses must be comma separated e.g. user1@org.com,user2@org.com 
+1. **Your certificate signing request**. Drop a CSR file onto the page, click **Paste CSR** if you have copied it, or **Upload CSR** to choose a file. Once a valid CSR is read, its subject DN is shown. Click **Replace** to use a different CSR. If the CSR's DN is in reverse order, tick **Reverse the CSR's DN in the issued certificate** (where shown)
+2. **Issuer and team**. Choose the issuer that will issue the certificate (each is shown with its type and when its CA expires), and the team the certificate will belong to
+3. **Extra details** (optional). Click to open it, then enter any **Extra information** to keep with the certificate (e.g. "This certificate resides on server srv44772") and any email addresses to **Also notify**. These addresses are sent the certificate on issue and renewal reminders (if configured). Separate several addresses with commas, e.g. user1@org.com,user2@org.com
 
 Click **Request Certificate**
 
 ---
 
-**DN Request**
+**From DN**
 
-<img src=".\images\dn_request2.png" alt="DN Request" style="zoom: 67%;" />
+<img src="./images/request_from_dn.png" alt="Requesting a certificate from a DN" style="zoom:50%;" />
 
-For the **Subject DN** enter the name required e.g. *CN=domain.com,O=organisation*  
+1. **Subject**. Enter the **Common name (CN)** and any other fields (O, OU, C...). Tick **Also add it as a DNS name (SAN)** to add the CN as a DNS SAN, as TLS certificates need. Click **Type a DN instead** to type the whole DN, e.g. *CN=domain.com,O=organisation*
+2. **Subject alternative names**. Choose the kind of name (e.g. DNS), enter it and add it. Each name added is shown as a chip, which can be removed
+3. **Issuer, key and team**. Choose the issuer, the **CSR generator** (which sets the key type and size certdog generates) and the team
+4. **Protect the key**. Enter a **Key password** of 8 characters or more. The generated key is kept under this password, and you need it to download the key once the certificate is issued
+5. **Extra details** (optional). As for *From CSR* above
 
-If you wish to enter the domain components separately, click the ![image-20220304095027786](./images/down_arrow.png)button and complete the fields:
-
-<img src=".\images\dn_fields.png" alt="DN Fields" style="zoom:80%;" />
-
-If you want the CN field to be automatically added as a DNS SAN (as required for TLS certificates), click the **Add as a DNS SAN** option
-
-For *Issuer to Process Request*, choose the required issuer  
-
-Choose a *CSR Generator* from the drop down  
-
-For *Team*, select the team you wish this certificate to be associated with  
-
-If you wish to add additional data to certificate, click **Click to add extra details**  
-
-You may then enter text as Extra Information (e.g. "This certificate resides on server srv44772") or additional emails. Any emails entered will also be sent the certificate on issuance and renewal reminders (if configured). Multiple email addresses must be comma separated e.g. user1@org.com,user2@org.com  
-
-If you require any SANs (Subject Alternative Names) such as a DNS entry (as required for TLS certificates), click the drop down and add the required SANs:
-
-<img src=".\images\sans.png" alt="image-20210121192822632" style="zoom:67%;" />
-
-Enter a **password**. This password will protect the PKCS#12 (JKS or PEM) file. Then click **Request Certificate**
+Click **Request Certificate**. The download format (PKCS#12, JKS or PEM) is no longer chosen before issue: choose it when you download
 
 ---
 
 The certificate will be issued.
 
-If the request needs approval first (by a [workflow](workflows.html#approvals), a Microsoft CA manager, or the upstream certdog of a [Certdog Issuer](create_certdog_issuer.html#requests-waiting-for-approval-upstream)), you are told that it is waiting and it is listed under **Approvals** > **My Requests** until it is issued. Otherwise:
+If the request needs approval first (by a [workflow](workflows.html#approvals), a Microsoft CA manager, or the upstream certdog of a [Certdog Issuer](create_certdog_issuer.html#requests-waiting-for-approval-upstream)), you are told that it is waiting and it is listed under **Approvals** > **My Requests** until it is issued. While it is waiting you can withdraw it from there (see [Withdrawing a Request](workflows.html#withdrawing-a-request))
 
-<img src=".\images\cert_issued.png" alt="image-20210121193025891" style="zoom:67%;" />
+Otherwise certdog opens the new certificate's [details page](viewing_certificates.html#the-certificate-details-page) straight away, with a banner saying it was issued:
 
-You may then download the certificate, chain or PKCS#12 file. Alternatively, click **More** to display further details:
+<img src="./images/issuing_cert_issued.png" alt="The details page after issue" style="zoom:50%;" />
 
-<img src=".\images\download_options_ss.png" alt="Download Options" style="zoom: 67%;" />
+For a DN request, click **Download PKCS#12** in the banner to download the certificate with its private key there and then. Other formats (and the chain) are under **Download**
 
-From here you can download other formats  
+Note that the PKCS#12, JKS and PEM options will only work whilst the key data is retained. This period is defined in the [settings](settings.html) as the *Private Key Retention Period*
 
-Note that the PKCS#12, JKS and PEM options will only function whilst the key data is retained. This period is defined in the [settings](settings.html) as the *Private Key Retention Period*  
-
-If this is set to 0 (zero), key data will not be retained, though you will still be able to download the PKCS#12 file immediately following issuance
+If this is set to 0 (zero), key data will not be retained, though you can still download the PKCS#12 file from the banner immediately following issuance
 
 ### From PowerShell
 

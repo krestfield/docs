@@ -13,7 +13,7 @@ A Certificate Issuer combines a Local CA (Certificate Authority) and a Certifica
 Before creating a CA you must have configured a Key Store. See [here](keystores.html) for instructions on how to create one
 
 ### 1. Create a Local CA Configuration  
-   Select **Local CA** > **CA Configuration** from the menu and click **Add New CA**
+   Select **Issuers & CAs** > **Local CAs** from the menu, open the **Configuration** tab and click **Add New CA** (before version 2.0: **Local CA** > **CA Configuration**)
 
 <img src=".\images\new-local-ca.png" alt="image-20230414135649435" style="zoom:67%;" />
 
@@ -119,7 +119,9 @@ The above options (Extensions and CRL Generation) can be edited later if require
 
 * Check the **Create OCSP Server** box if you would like an OCSP responder to be configured for this CA
 
-* If you check this option, all items required for the operation of an OCSP responder will be created and there will be nothing more to do. However, you can always edit these settings from the OCSP Servers menu. See [here](ocsp.html) for more details
+* If you check this option, all items required for the operation of an OCSP responder will be created and there will be nothing more to do. However, you can always edit these settings from **Issuers & CAs** > **OCSP** (the *OCSP Servers* menu before version 2.0). See [here](ocsp.html) for more details
+
+* From version 2.0, ticking this box fills the **AIA OCSP Locations** from the [System URL](settings.html), switched to http, e.g. ``http://certdog.krestfield.com/certdog/ocsp``
 
 Click **Create**   
 
@@ -127,21 +129,21 @@ If you chose to *Issue From* an **External CA** above, the option will be **Crea
 
 ### 2. Create a Certificate Profile
 
-Select **Local CA** > **Profiles** from the menu and click **Add New Profile**
+Select **Issuers & CAs** > **Local CAs** from the menu, open the **Profiles** tab and click **Add New Profile** (before version 2.0: **Local CA** > **Profiles**)
 
 See [Create a Local Certificate Profile](create_a_local_certificate_profile.html) for details on creating profiles
 
 ### 3. Create a Certificate Issuer
 
-Select **Certificate Issuers** from the menu
+Select **Issuers & CAs** > **Certificate Issuers** from the menu
 
-<img src=".\images\new_ms_issuer.png" alt="image-20210108170849399" style="zoom:67%;" />
+<img src="./images/issuers_list.png" alt="The Certificate Issuers page" style="zoom:50%;" />
 
 Click **Add New Issuer**
 
-<img src=".\images\new_localca_issuer2.png" alt="image-20210108170947087" style="zoom:67%;" />
+<img src="./images/issuer_type_cards.png" alt="Choosing the type of issuer" style="zoom:50%;" />
 
-From the drop down select **Local CA** and click **Next**
+Choose the **Local (Internal) CA** card and click **Next** (before version 2.0, select **Local CA** from the drop down)
 
 <img src=".\images\new_localca_issuer3.png" alt="image-20230217134433584" style="zoom:67%;" />
 
@@ -181,7 +183,7 @@ http://certdog.krestfield.com/certdog/crl/ca1.crl
 
 This would then be your *CRL Distribution Point*, that would be included in certificates so end systems could download the CRL
 
-Note that this URL will default to 127.0.0.1 (e.g. ``http://127.0.0.1/certdog/crl/ca1.crl``)  until the System URL is updated in the Email Settings. Once this has been done the system will recognise the referenced URL and use it to populate items such as the CRL URLs correct.
+Note that this URL will default to 127.0.0.1 (e.g. ``http://127.0.0.1/certdog/crl/ca1.crl``)  until the System URL is set in [Settings](settings.html). Once this has been done certdog uses it (switched to http) to populate items such as the CRL URLs correctly.
 
 **Note**: Some systems fail to recognise the file system correctly, so check that the pre-populated file location is correct e.g. ensure the folder exists and is below the tomcat directory. If this is not the case, the web server will fail to serve the CRL
 

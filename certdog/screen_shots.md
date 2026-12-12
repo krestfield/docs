@@ -60,9 +60,9 @@ Select a certificate to see its details, chain and history in a side pane withou
 
 ### Certificate Search
 
-A wide range of search options and the ability to save specific searches
+Filters, saved searches, and conditions on any certificate field, such as extended key usage and key size
 
-<img src=".\images\cert_search_ss.png" alt="image-20210319174314375" style="zoom:67%;" />
+<img src="./images/searching_certs_conditions.png" alt="Searching with conditions" style="zoom:67%;" />
 
 ### Certificate Details
 
@@ -75,19 +75,31 @@ history, and notes and alerts. Renew or download it from the same page
 
 Request a certificate by providing a Distinguished Name
 
-<img src=".\images\dn_request_ss.png" alt="image-20210319174524532" style="zoom:67%;" />
+<img src="./images/request_from_dn.png" alt="Requesting a certificate from a DN" style="zoom:50%;" />
 
 ### Request a Certificate from a CSR
 
 Request a certificate from a Certificate Signing Request
 
-<img src=".\images\cert_req_csr_ss.png" alt="image-20210222091553114" style="zoom:67%;" />
+<img src="./images/request_from_csr.png" alt="Requesting a certificate from a CSR" style="zoom:50%;" />
 
 ### Download Options
 
 If the system generates the keys (as when requesting using a DN), the certificate and keys are available in several formats, including JKS and PKCS#12
 
 <img src=".\images\download_options_ss.png" alt="image-20210222091304432" style="zoom:67%;" />
+
+### Notifications
+
+Send notifications to everyone, teams or users, shown under the bell and optionally emailed
+
+<img src="./images/notifications_send.png" alt="Sending a notification" style="zoom:67%;" />
+
+### Logs
+
+Live log monitoring
+
+<img src="./images/logs1.png" alt="View Logs" style="zoom:67%;" />
 
 ### Teams
 
@@ -99,9 +111,9 @@ Permissions on specific Certificate Issuers are managed via Teams
 
 ### Certificate Issuers
 
-Support for multiple issuers from the same system, including Microsoft ADCS and PrimeKey EJBCA
+Support for multiple issuers from the same system, including Microsoft ADCS, Keyfactor EJBCA, HashiCorp Vault and other certdog servers
 
-<img src=".\images\cert_issuers_ss.png" alt="image-20210222151503850" style="zoom:67%;" />
+<img src="./images/issuers_list.png" alt="Certificate Issuers" style="zoom:50%;" />
 
 ### Email Settings
 

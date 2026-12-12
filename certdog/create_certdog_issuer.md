@@ -96,11 +96,11 @@ See [API Tokens](users.html#api-tokens) for more details
 
 ### 4. Create the Certdog Issuer
 
-Log in to the **RA** certdog as an administrator. Select **Certificate Issuers** from the menu and click **Add New Issuer**  
+Log in to the **RA** certdog as an administrator. Select **Issuers & CAs** > **Certificate Issuers** from the menu and click **Add New Issuer**  
 
-Select **Certdog Issuer** as the **CA Type** and click **Next**
+Choose the **Certdog Issuer** card and click **Next**
 
-<img src="./images/certdog-issuer-type.png" alt="CA Type: Certdog Issuer" style="zoom: 50%;" />
+<img src="./images/issuer_type_cards.png" alt="Choosing the Certdog Issuer card" style="zoom:50%;" />
 
 **Connection**
 

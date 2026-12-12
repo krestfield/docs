@@ -25,6 +25,7 @@ For details on finding certificates in either view, refer to [Searching Certific
 
 * On the left are your **Saved searches** and the **Filters**. Click the filter button (to the left of the search box) to hide or show them
 * At the top is the search box. Type the start of a certificate's name, a SAN, its serial number or thumbprint, and the list updates as you type
+* Below the search box is the **Conditions** bar. Click **Add condition** to search on any field held for a certificate, such as key size or extended key usage (see [Searching Any Field with Conditions](searching_certificates.html#searching-any-field-with-conditions))
 * Below the search box is the number of certificates found
 * The table lists the certificates found. Click a certificate to open the [Details Pane](#the-details-pane)
 
@@ -39,7 +40,7 @@ The buttons to the right of the search box are:
 
 ### Status
 
-The **Status** column shows whether the certificate is **Active**, **Expired**, **Revoked** or **Renewed**. An active certificate that expires within 30 days is shown as **Expiring**
+The **Status** column shows whether the certificate is **Active**, **Expired**, **Revoked** or **Renewed**. An active certificate that expires within 30 days is shown as **Expiring** (in orange). From certdog 2.0 the number of days can be changed by an administrator with *Mark Certificates as Expiring* in [Settings](settings.html)
 
 The **Expires** column shows the expiry date and how many days are left
 
@@ -114,11 +115,13 @@ Click **Full details** in the details pane to open the certificate details page.
 
 <img src="./images/viewing_certs_details.png" alt="The certificate details page" style="zoom:67%;" />
 
-At the top is the certificate's name, its status and its issuer. Click the issuer's name to view the issuer's certificate
+The page uses the full width of the window. At the top is the certificate's name, its status and its issuer. Click the issuer's name to view the issuer's certificate
 
 The bar below shows how much of the certificate's lifetime has passed and how many days are left
 
 If the certificate has been revoked or renewed, this is shown under the bar. A renewed certificate includes a link to the replacement
+
+After you request or renew a certificate, certdog opens its details page straight away. A banner says that it was issued and, for a DN request, offers **Download PKCS#12**: download the certificate with its private key there and then, as certdog may not keep the key (see *Private Key Retention Period* in [Settings](settings.html))
 
 ### Actions
 
@@ -131,6 +134,7 @@ If the certificate has been revoked or renewed, this is shown under the bar. A r
   * **Monitor expiry** / **Stop monitoring expiry** - whether reminder emails are sent as the certificate nears expiry
   * **Change owner** - assign the certificate to another user
   * **Move to another team** - associate the certificate with another team
+  * **Trust on my computer...** - for a CA certificate, global administrators only. Downloads a script that makes the computer you are using trust the CA. See [Trusting CA Certificates](trusting_ca_certificates.html)
   * **Revoke...** - revoke the certificate. Select the reason and confirm. If the issuer requires approval for revocation, the request is sent for approval
   * **Delete...** - remove the certificate from certdog. Note that this will not revoke the certificate. If CRL or OCSP is in use, revoke the certificate before deleting it
 
@@ -138,8 +142,8 @@ If the certificate has been revoked or renewed, this is shown under the bar. A r
 
 ### Tabs
 
-* **Overview** - the certificate's details, grouped into Identity, Ownership and monitoring, Key and signature, and Identifiers. Administrators can click the owner or team to view that user or team. Values that can be copied show a copy icon when you hover over them
-* **Extensions**, **Chain** and **History** - as described in [The Details Pane](#the-details-pane). Clicking a CA certificate in the chain opens its details page
+* **Overview** - the certificate's details, grouped into Identity, Ownership and monitoring, Key and signature, and Identifiers. Administrators can click the owner or team to view that user or team. Values that can be copied (including every *Key and signature* value) show a copy icon when you hover over them. Click to copy
+* **Extensions**, **Chain** and **History** - as described in [The Details Pane](#the-details-pane). Each CRL distribution point and Authority Information Access URL can be copied by clicking it. Clicking a CA certificate in the chain opens its details page
 * **Notes and alerts** - add notes about the certificate (for example, where it is installed or a change reference), and extra email addresses that are sent expiry and delivery notifications as well as the owner
 
 <img src="./images/viewing_certs_notes.png" alt="Notes and alerts" style="zoom:67%;" />

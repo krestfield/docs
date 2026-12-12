@@ -6,7 +6,7 @@ grand_parent: Certdog
 ---
 # Certdog Settings
 
-The settings can be viewed by selecting the **Settings > Settings** option on the menu
+The settings can be viewed by selecting **Settings** then **General** (under **Management**) from the menu. Before version 2.0 this was **Settings > Settings**
 
 ![image-20260826141226879](./images/image-20260826141226879.png)
 
@@ -34,6 +34,15 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
 
     https://pki.krestfield.local/certdog
 
+  * certdog never sets or enforces the System URL itself, as a load balancer or rewrite rule may be in front of it. From version 2.0 it helps you choose one:
+    * Click **Suggest** to list addresses for this certdog: the address your browser is using now (with the path certdog is installed at), and the server's host name, fully qualified name, reverse DNS names and IP addresses. Each shows whether it was confirmed to reach this certdog from your browser. Click **Use** to copy one into the System URL. A loopback address (127.0.0.1, localhost) is never suggested
+    * When the System URL is entered, certdog checks from your browser that it reaches this certdog installation, and warns if it does not (for example, the name is not in DNS, the server's certificate is not trusted by the browser, or it reaches a different certdog). Click **Check again** to repeat the check. This is only a warning and never stops the settings being saved
+
+    <img src="./images/settings_system_url_suggest.png" alt="System URL suggestions" style="zoom:50%;" />
+
+  * The check uses ``GET /systemurl/probe``, which needs no sign-in: certdog answers a random challenge with a code only this installation can produce, so the administrator's sign-in token is never sent to the address being checked
+  * The System URL is also used for the default OCSP and CRL addresses of a new Local CA (switched to http, e.g. ``http://pki.krestfield.local/certdog/ocsp``). See [Create a Local Certificate Issuer](create_local_certificate_issuer.html)
+
 * Private Key Retention Period
 
   * If a user generates a certificate using the *Request DN* option, then certdog also generates the keys and CSR. This period defines for how long this data will be retained by the system
@@ -41,6 +50,11 @@ The settings can be viewed by selecting the **Settings > Settings** option on th
   * Whilst the key data is retained the owner of the certificate can return to the system and download the certificate as a PKCS#12, JKS or PEM file. Once this period has expired, this data will be purged from the system and will no longer be available
 
   * From version 2.0, this must be more than 0 for DN requests that have to wait before they are issued: requests held at a Microsoft CA for CA manager approval (see [here](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests waiting for approval at an upstream certdog (see [here](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). If it is 0, the key is not kept and the certificate issued will have no usable private key
+
+* Mark Certificates as Expiring
+
+  * From version 2.0. Active certificates are shown as *Expiring*, and coloured orange, in the certificates view and on the certificate details page when they are this many days or fewer from their expiry date. The default is 30, and it can be from 1 to 3650 days
+  * This only changes how certificates are shown. The dashboard's 30 day tiles and the days [expiry reminder](certificate_expiry_reminders.html) emails are sent on are set separately
 
 * Users can see
 

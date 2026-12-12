@@ -17,7 +17,9 @@ Users may also be sent emails on certificate issuance and reminders when certifi
 
 ---
 ### Creating a User Account
-As an administrator (or a user whose role permits managing users e.g. *User Manager*), select **Users** from the menu  
+As an administrator (or a user whose role permits managing users e.g. *User Manager*), select **Users & Access** > **Users** from the menu. Each user is listed with their type (such as *Local*), their teams and when they last logged in. Type in the search box to find a user by name, email or team  
+
+<img src="./images/users_list.png" alt="The Users page" style="zoom:50%;" />
 
 Click **Add New User**  
 

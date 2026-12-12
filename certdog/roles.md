@@ -71,7 +71,7 @@ Some things do not need to be included in a role as all logged in users can acce
 
 ### View Roles
 
-Select **Roles** from the menu (under *Administration*)  
+Select **Roles** from the menu (under *Administration*, **Users & Access**)  
 
 <img src="./images/roles_list.png" alt="Roles" style="zoom:80%;" />
 
@@ -173,7 +173,7 @@ If an operation is refused, a message is displayed explaining why
 
 Roles are combined across teams (see below), so a user who is a member of two teams could have Identity & Access permissions from one team and other permissions from another. By default this is permitted  
 
-To prevent this, select **Settings > Settings** from the menu and switch on **Enforce Role Separation**
+To prevent this, select **Settings > General** from the menu and switch on **Enforce Role Separation**
 
 <img src="./images/settings_role_separation.png" alt="Enforce Role Separation" style="zoom:80%;" />
 
@@ -246,11 +246,15 @@ Global Admin permits access to everything, including any end points added in fut
 
 Where possible, give users roles that permit only what they need (e.g. CA Manager or User Manager) instead  
 
+Some end points are for Global Admins only and are never offered in the role editor, so they cannot be given to anyone else through a role. These are the *Trust on my computer* scripts (``/admin/trustscript/...``, see [Trusting CA Certificates](trusting_ca_certificates.html#from-certdog-trust-on-my-computer)). Even if a saved role lists one of them, certdog refuses it for anyone who is not a Global Admin
+
+Agent registration (``POST /agent/v1/register``) is not offered in the role editor either: it needs no sign-in, as the agent proves itself with a registration code and a signature (see [ADCS Agent](adcsagent.html))
+
 ---
 
 ### What Users See
 
-The menu only shows the items that a user's roles permit. For example, a member of a team with only the *CA Manager* role will see the *Dashboards*, *Certificate Issuers*, *Local CAs* and other CA configuration items, but not *Certificates*, *Users* or *Teams*  
+The menu only shows the items that a user's roles permit. For example, a member of a team with only the *CA Manager* role will see the *Dashboards* and the *Issuers & CAs* items (*Certificate Issuers*, *Local CAs* and so on), but not *Certificates*, *Users* or *Teams*  
 
 If a user attempts to call an end point (via the API) that their roles do not permit, a ``403 Forbidden`` response is returned  
 

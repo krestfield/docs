@@ -46,7 +46,7 @@ Other Info
   * The maximum time (in milliseconds) to wait for a query or search to return
   * If your connection is very slow and you experience timeouts, consider increasing this value
 
-To configure these settings, from the left hand menu, click **Settings** then **Active Directory Settings**
+To configure these settings, from the left hand menu, click **Settings** then **Active Directory** (under **Management**; **Active Directory Settings** before version 2.0)
 
 <img src=".\images\ad_settings.png" alt="image-Active Directory Settings" style="zoom:80%;" />
 

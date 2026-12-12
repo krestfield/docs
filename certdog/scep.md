@@ -20,69 +20,77 @@ Only RSA issuers are supported currently.
 
 From the menu, select **Interfaces** and then choose **SCEP**
 
-Click **Add New SCEP Service**:
+Click **Add New SCEP Service**. From version 2.0 the form is in titled sections. The recommended settings are already chosen, and settings that depend on another are indented and only shown when they apply
 
-<img src="./images/image-20260130144300954-1769784186105-1.png" alt="image-20260130144300954" style="zoom:67%;" />
+<img src="./images/scep_new_service_1.png" alt="New SCEP service: Service, Certificates and RA Certificate" style="zoom:50%;" />
 
-* **Service Name**.  Enter a name. This can be anything to identify the service to the administrators. End users will not see this value
-* **Enabled**. This enables the service.  If this is un-checked clients will receive an error indicating that the service is disabled
-* **Base URL**. This will be pre-populated using the servers [System URL](post-Installation.html#set-the-system-url). If that value has not been set or you need to alter this value (e.g. if the URL that clients will access uses a DNS address or goes via some load-balancer etc.), then update it here. Click **Use system URL** to revert back to the internally stored system URL
-* **Alias**. This is what will define the specific URL for this service, that clients will target for SCEP calls. It is simply appended to the URL to make it unique. It should not contain spaces
-* **Service URL**. This is value will be calculated from the Base URL and Alias. This is the value should be provided to clients
+#### Service
 
-<img src="./images/image-20260130144838939.png" alt="image-20260130144838939" style="zoom:67%;" />
+* **Service Name**. A name to identify the service to administrators. End users will not see this value
+* **Enabled**. When disabled, the service refuses all requests
+* **Alias**. The name of this service in the SCEP URL, which makes the URL unique. Letters and numbers only
+* **Base URL**. The address where the SCEP service is hosted. This is pre-populated from the [System URL](settings.html). If clients reach the service through another DNS name or a load-balancer, update it here. Click **Use system URL** to go back to the System URL
+* **SCEP URL**. Worked out from the Base URL and Alias. Give this URL to devices (e.g. as the SCEP server in an MDM profile). Click it to copy it
 
-* **Bypass Issuer Check**. If this is checked, Certdog will reject the configuration if the two issuers (certificate and RA) are not connected to the same certificate authority
-* **Certificate Issuer**. Choose from the drop down, the issuer from where certificates targeting this service should be issued  from
-* **Additional Certificate Information**. Any information entered here will be included as extra information in the generated certificates
-* **RA Issuer**. The certificate issuer that will generate the RA certificate
-* **RA CSR Generator**. Choose the CSR generator that will be used to create the CSR for the RA certificate
-* **RA DN**. Specify the DN for the RA certificate
-* **Auto Renew RA Certificate**. If you want certdog to automatically renew the RA certificate, check this box
-* **Renew At**. If the above option is checked, set the percentage of life remaining to renew the RA certificate
+#### Certificates
 
-<img src="./images/image-20260130145038108.png" alt="image-20260130145038108" style="zoom:67%;" />
+* **Certificate Issuer**. The issuer that certificates requested from this service are issued from
+* **Additional Certificate Information**. Optional. Recorded in certdog against each certificate this service issues
+* **Next CA Certificate**. Optional. The certificate of the CA that will replace the current one. Devices that ask for it (GetNextCACert) can then trust the new CA before the changeover
 
-* **Certdog API URL**: This will be pre-populated but should be the URL to the certdog API that will provide the certificates. If certdog is clustered then this may be different to what is automatically populated and should be updated manually
+#### RA Certificate
 
-* **Auto Generate Credentials**. If this is checked (the default), then a new user and team will be created, dedicated for this SCEP service. All certificates issued from the service will be associated with this user and team. If this is unchecked then the Certdog Team ID and Certdog User ID fields will be made available and you can enter the values for an existing user and team. The created team is given the built-in *SCEP Service* role. If you use an existing team, it must have a role that permits the calls the SCEP server makes (e.g. the *SCEP Service* role). See [Service Roles](roles.html#service-roles)
+* **RA Issuer**. The certificate issuer that issues the RA certificate
+* **Allow a Different CA**. The certificate issuer and the RA issuer must normally be backed by the same CA. Turn this on to skip that check
+* **RA CSR Generator**. The CSR generator used to create the RA certificate's key and CSR
+* **RA DN**. The subject name of the RA certificate
+* **Renew Automatically**. Have certdog renew the RA certificate. **Renew At (%)** sets the percentage of its life remaining at which it is renewed
+* **Renew Now** (when editing). Issue a new RA certificate when you update
 
-<img src="./images/image-20260130145128414.png" alt="image-20260130145128414" style="zoom:67%;" />
+#### How Devices Are Authorised
 
-* **Enforce use of POST for PKIOperations**. If enabled, the SCEP service will reject PKIOperation (used when requesting certificates) requests not using POST
+<img src="./images/scep_new_service_2.png" alt="New SCEP service: How Devices Are Authorised and Device Compatibility" style="zoom:50%;" />
 
-* **Enforce Correct Key Usage**. If enabled, the SCEP service will reject requests where the client certificate is missing the digitalSignature key usage
+* **Use Global Shared Secret**. Accept one shared secret, set here (**Global Shared Secret**), as the challenge password for every device
+* **Use Long Life Shared Secrets**. Allow a secret to be used again by the device that first used it. When off, each secret can be used once
+* **Microsoft Intune Validation**. From version 2.0. Use this SCEP service as the third-party CA for Intune SCEP profiles: challenge passwords are validated by Intune, and Intune is told of each certificate issued or failure. See [Microsoft Intune](#microsoft-intune) below
+* **Allow Authorisation by Certificate**. Allow a device to authorise a request by signing it with a certificate it already holds, as devices do to renew. When on:
+  * **Issue to Trusted Certificates**. Issue to a request signed with a certificate trusted by certdog (see [Trusted Certificates](#trusted-certificates)), without a shared secret
+  * **Issue to Past Certificates**. Issue to a request signed with a certificate this service issued before. Most devices renew this way, with a new enrolment request signed by the current certificate
+* **Allow Unauthorised Requests**. Accept requests that are not authorised. They are held for approval in certdog and the device polls for the result. When on:
+  * **Create Approval Workflow**. Create the workflow that catches unauthorised requests (see [Handling Unauthorised Requests](#handling-unauthorised-requests))
+  * **Max Poll Count**. How many times a device may ask for the result of a request that is waiting for approval. After this, it receives a failure response
+  * **Min Poll Interval (seconds)**. The shortest time a device must wait between asking. A device that polls more often receives a failure response with the time left to wait
 
-* **Respect Key Usage**. If enabled, the SCEP service will attempt to encrypt responses with the shared secret if the keyEncipherment key usage is not present on the client certificate
+#### Device Compatibility
 
-* **Enforce Matching Cert And P10**. If enabled, the SCEP service will reject requests where the subject name and public key in a self-signed client certificate do not match those found in the PKCS#10 request
+* **Require POST for PKI Operations**. Reject PKI operations (certificate requests) sent with GET. Leave this off unless every device uses POST: several clients, including Cisco IOS and certmonger, only use GET. From version 2.0, new services accept GET by default
+* **Enforce Correct Content Type**. Reject requests that are not sent as ``application/x-pki-message``. Many devices send another content type, or none
+* **Enforce Correct Key Usage**. Reject requests signed with a certificate that is not allowed to sign (without the *digitalSignature* key usage)
+* **Respect Key Usage**. Encrypt the response to the device's certificate only if it allows key encipherment, otherwise encrypt with the challenge password
+* **Enforce Matching Certificate and Request**. Require a self-signed certificate that signs a request to have the same subject name as the request
+* **Return Issued Certificate Only**. From version 2.0. Return only the issued certificate, without the CA certificates. Needed by some clients, such as Jamf and Juniper devices
+* **Cisco IOS Compatibility**. From version 2.0. Always accept GET for PKI operations and return only the issued certificate, as Cisco IOS and IOS-XE need. Older IOS versions also need the *Legacy* algorithms (below)
 
-* **Enforce Correct Content Type**. If enabled, the SCEP service will reject requests using a non-standard content type
+#### Algorithms
 
-* **Use Global Shared Secret**. If enabled, the SCEP service will only authorise any requests using the configured global shared secret
+<img src="./images/scep_new_service_3.png" alt="New SCEP service: Algorithms and Certdog Connection" style="zoom:50%;" />
 
-* **Use Long Life Shared Secret**. If enabled, the SCEP service will allow shared secrets to be reused forever (or until revoked) by the sender that originally used the secret
+Only RSA is supported for signatures, so there is nothing to choose for the signature algorithm
 
-* **Allow Unauthorised Requests**. If enabled, the SCEP service will trigger the configured workflow instead of rejecting unauthorised requests, allowing them to be manually approved
+* **Accepted Digest Algorithms**. The digests devices may sign their requests with. Type to search
+* **Accepted Encryption Algorithms**. The ciphers devices may encrypt their requests with
+* **Signing Digest**. The digest the service signs its responses with (with the RA certificate's key)
+* **Encryption Algorithm**. Used to encrypt responses when the device's own choice cannot be used
+* **Key Wrap Algorithm**. Used to wrap the encryption key when a response is protected with the challenge password
 
-* **Auto Create Workflow**. If enabled, the workflow to capture unauthorised requests will be automatically created
+**SHA1** and **DES3** are listed as *(legacy)*. They are never chosen by default, and are never used for the service's own responses. Add them only for old devices that need them (for example, older Cisco IOS versions)
 
-* **Max Poll Count**. Set the maximum number of times that a client may poll for an update on the certificate issuance status. Once this number is exceeded the client will receive a failure response
+#### Certdog Connection
 
-* **Min Poll Interval**. This is the minimum time in seconds between polls. If a client polls more frequently than this period they will receive a failure response with the remaining wait time in the error message
-
-* **Allow Auth Via Certs**. If enabled, requests can be authorised by a trusted certificate, without requiring a shared secret. This only applies to renewal requests by default, unless **Allow Issue With Past Certs** is also enabled
-
-* **Allow Issue With Past Certs**. If enabled alongside **Allow Auth Via Certs**, clients are allowed to request *new* certificates using a trusted certificate without a shared secret, instead of just being able to renew certificates
-
-<img src="./images/image-20260130145147652.png" alt="image-20260130145147652" style="zoom:67%;" />
-
-* **Supported Signature Algorithms**. Signing algorithms that must be used by the client
-* **Supported Digest Algorithms**. Digest algorithms that must be used by the client
-* **Supported Encryption Algorithms**. Encryption algorithms that must be used by the client
-* **Digest Algorithm**. The digest algorithm used by the server for responses
-* **Encryption Algorithm**. The encryption algorithm used by the server for responses encrypted with certificates
-* **KEK Encryption Algorithm**. The encryption algorithm used by the server for responses encrypted with the challenge password
+* **Certdog API URL**. The URL the SCEP service uses to call the certdog API (usually on the same server). If certdog is clustered this may be different to what is pre-populated, and should be updated
+* **Create Team and User**. If on (the default), a new user and team are created, dedicated to this SCEP service. All certificates issued from the service belong to this user and team. The created team is given the built-in *SCEP Service* role. If off, enter the **Team ID** and **User ID** of an existing team and user: the team must have a role that permits the calls the SCEP service makes (e.g. the *SCEP Service* role). See [Service Roles](roles.html#service-roles)
+* **Issue a New API Token** (when editing). Give the service's user a new API token
 
 Click **Add**
 
@@ -92,7 +100,7 @@ To edit a service, click the service and choose **View/Edit**:
 
 <img src="./images/image-20260130145852529.png" alt="image-20260130145852529" style="zoom:67%;" />
 
-The information previously entered will be displayed and can be edited. Note that if *Auto Generate Credentials* option was previously set, the created *Team* and *User* IDs will now be displayed and can be viewed:
+The information previously entered will be displayed and can be edited. Note that if *Create Team and User* (*Auto Generate Credentials* before version 2.0) was previously set, the created *Team* and *User* IDs will now be displayed and can be viewed:
 
 <img src=".\images\image-20260130093928572.png" alt="image-20260130093928572" style="zoom:67%;" />
 
@@ -111,6 +119,23 @@ If a client makes a request when the service is disabled all requests will be re
 From the SCEP menu, select the service and choose **Delete**
 
 Click **Yes** to confirm
+
+## Microsoft Intune
+
+> This feature is available from certdog 2.0
+
+A SCEP service can act as the third-party CA for Microsoft Intune SCEP certificate profiles. Intune creates a challenge password for each device; when the device sends its request, the SCEP service asks Intune to validate the challenge, and tells Intune of each certificate issued or each failure
+
+**In Microsoft Entra ID**, register an application for certdog. Give it the Intune API permission **scep_challenge_provider** and the Microsoft Graph permission **Application.Read.All**, both as *application* permissions, and grant admin consent. Create a client secret for it
+
+**In certdog**, edit the SCEP service and turn on **Microsoft Intune Validation**, then enter:
+
+* **Intune Tenant**. The Entra ID tenant, e.g. *contoso.onmicrosoft.com* or the tenant ID
+* **Intune App ID**. The application (client) ID of the app registration
+* **Intune App Secret**. The client secret. It is encrypted when saved and is never shown again: when editing, leave it blank to keep the current secret
+* **Advanced: endpoints for national clouds**. Only for national clouds (e.g. US Government): the Entra ID authority URL, the Microsoft Graph URL and the Intune resource URL. Leave empty for the public cloud
+
+**In Intune**, create a SCEP certificate profile with the service's **SCEP URL** as the SCEP server, and a trusted certificate profile with the issuing CA's root certificate
 
 ## Handling Unauthorised Requests
 

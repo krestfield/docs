@@ -26,7 +26,7 @@ into the Local Machines' **Trusted Root Certification Authorities** store. This 
 ### Create a New SSL Certificate
 
 1. Ensure you have a **Certificate Issuer** configured which includes either an ADCS Template or Local CA Profile that supports SSL/TLS. If one has not yet been configured, refer to the [Create a Local Certificate Issuer](create_local_certificate_issuer.html) or [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html) guides
-2. **Choose Request > DN Request** from the menu
+2. **Choose Request** from the menu, then **From DN** (before version 2.0: **Request > DN Request**)
 
 <img src=".\images\ssl_cert_req.png" alt="image-20210116155244109" style="zoom:67%;" />
 

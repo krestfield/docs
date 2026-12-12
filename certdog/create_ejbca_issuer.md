@@ -138,9 +138,9 @@ Click **Add**
 
 ### Configure the EJBCA Issuer
 
-From the certdog menu, select **Certificate Issuers** and select **Add New Issuer**
+From the certdog menu, select **Issuers & CAs** > **Certificate Issuers** and select **Add New Issuer**
 
-For the *CA Type*, select **Keyfactor EJBCA** and click **Next**
+Choose the **Keyfactor EJBCA** card and click **Next**
 
 Enter the details as follows:
 

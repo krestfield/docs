@@ -8,6 +8,14 @@ grand_parent: Certdog
 
 # Add Database Indexes
 
+> **From version 2.0, certdog creates all of its database indexes itself.** Each time it starts, it checks the indexes it needs and builds any that are missing, in the background, smallest collections first. Nothing needs to be run, and the steps on this page are only for versions before 2.0
+>
+> * An index that already exists with the same keys (for example one created by an earlier installer or by these steps) is kept
+> * A few indexes that are no longer used are removed
+> * If an index cannot be created (for example, the database user does not have permission), this is written to the [logs](logs.html) as an error and certdog carries on with the others
+>
+> certdog does not wait for the indexes before it starts. On a large database, searches may be slower for a while after the first start of a new version, until any new indexes are built. The installer no longer creates indexes
+
 From certdog version 1.6, the required indexes are applied to the database at install  
 
 However, if you are running a previous version of certdog (or have upgraded from a previous version), your database will not have the latest indexes configured  

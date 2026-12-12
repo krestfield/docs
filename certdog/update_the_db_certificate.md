@@ -499,7 +499,7 @@ Service started OK
 Then check that:
 
 - The **Krestfield Adcs Driver** service shows as **Running** in the Services snapin
-- In certdog, under **Administration > Agents**, the agent for this server is listed and approved. If it shows as un-approved, approve it and re-select it as a *Permitted Agent* on each Microsoft CA Certificate Issuer, as described in [Registering the Service](adcsdriver.html#registering-the-service)
+- In certdog, under **Issuers & CAs > Agents**, the agent for this server is listed and approved. If it shows as un-approved, approve it and re-select it as a *Permitted Agent* on each Microsoft CA Certificate Issuer, as described in [Registering the Service](adcsdriver.html#registering-the-service)
 - A test certificate can be issued from a Microsoft CA
 
 See [ADCS Driver](adcsdriver.html#registering-the-service) for more details on this script.
@@ -605,6 +605,6 @@ cd [certdog install]\install
 .\configure-adcs-service.ps1
 ```
 
-This also starts the Krestfield Adcs Driver service. Check the service is running, the agent is approved under **Administration > Agents** and that a test certificate can be issued from a Microsoft CA. If the driver cannot connect, check that the CA certificates were imported into the Windows stores (step 1 above) and see the [ADCS Driver](#log-entries-to-look-for) log checks above.
+This also starts the Krestfield Adcs Driver service. Check the service is running, the agent is approved under **Issuers & CAs > Agents** and that a test certificate can be issued from a Microsoft CA. If the driver cannot connect, check that the CA certificates were imported into the Windows stores (step 1 above) and see the [ADCS Driver](#log-entries-to-look-for) log checks above.
 
 To avoid the database certificate expiring unexpectedly in future, note its expiry date. You may also want to choose a longer validity period for the new certificate.

@@ -19,13 +19,13 @@ The OCSP signing certificate can be obtained automatically from a CA that certdo
 
 ### Configuration for an Internal CA  
 
-From the Local CA (**Local CAs, CA Configuration** menu), simply check the **Create OCSP Server** option:
+From the Local CA (**Issuers & CAs** > **Local CAs**, **Configuration** tab), simply check the **Create OCSP Server** option:
 
 <img src=".\images\enable_ocsp.png" alt="image-20230217154109764"  />
 
 Once **Add** (or **Update**) is clicked for the Local CA, the following will then be automatically generated:
 
-* An OCSP Server. You can view configured servers from the *OCSP Servers* menu item
+* An OCSP Server. You can view configured servers from **Issuers & CAs** > **OCSP** (the *OCSP Servers* menu item before version 2.0)
 * A Certificate Profile. This profile will be configured to issue OCSP signing certificates
 * A Certificate Issuer. This will combine the profile above with the local CA - so that the CA is able to issue OCSP signing certificates
 * A User and a Team. The user will be a member of the team and the team will only have permissions to request certificates from the Certificate Issuer mentioned above. The user account will be used by the OCSP server to authenticate to certdog and request a signing certificate. The team is given the built-in *OCSP Service* role, which only permits requesting and renewing certificates. See [Service Roles](roles.html#service-roles)
@@ -34,11 +34,11 @@ With the above items in place an OCSP server will automatically obtain a signing
 
 Certificate status will be obtained from the internal database meaning this information will be up to date  
 
-You may edit the OCSP settings my clicking on the **OCSP Servers** menu then selecting the OCSP server (see [OCSP Server Settings](#ocsp-server-settings) for the specific settings)
+You may edit the OCSP settings by selecting **Issuers & CAs** > **OCSP** from the menu (the **OCSP Servers** menu before version 2.0) then selecting the OCSP server (see [OCSP Server Settings](#ocsp-server-settings) for the specific settings)
 
 ### Configuration for an External CA 
 
-For external CAs (e.g. a Microsoft AD CS instance) an OCSP server must be manually created. to do this from the OCSP Servers menu, click **Add New OCSP Server** then complete following the [OCSP Server Settings](#ocsp-server-settings) section below  
+For external CAs (e.g. a Microsoft AD CS instance) an OCSP server must be manually created. to do this from **Issuers & CAs** > **OCSP**, click **Add New OCSP Server** then complete following the [OCSP Server Settings](#ocsp-server-settings) section below  
 
 The OCSP signing certificate can be obtained in one of two ways:
 

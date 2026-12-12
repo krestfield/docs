@@ -26,16 +26,34 @@ Web: [https://www.krestfield.com](https://www.krestfield.com)
 * Revocation monitoring of OCSP responders and CRLs, with alerts by email and certdog notifications.
 * Dashboards. A choice of dashboards, including renewal readiness, and dashboards shared by administrators.
 * EST service and the API for configuring EST services and their devices.
-* Notifications in the console, including when an approval is needed, approved or rejected.
+* Notifications in the console, including when an approval is needed, approved or rejected. Administrators can send their own notifications to everyone, teams or users from the new Notifications page, and optionally email them.
 * New certificates view, with saved searches and filters at the side, paging, chosen columns and a details panel. Search is fast at any number of certificates. The classic view is still available.
-* A global admin can add a CA certificate to the trust store of the certdog server.
-* Installation and upgrade. The Windows and Linux installers check and summarise what they do, and certdog upgrades itself in place, keeping a backup to go back to.
+* Search any certificate field (such as key size, extended key usage or policy) with conditions, matching all or any. Conditions are kept in saved searches, and All certificates can be the default search.
+* New certificate details page. After a certificate is issued or renewed, its details page opens straight away.
+* How many days before expiry a certificate is shown as Expiring can be set (Mark Certificates as Expiring, default 30).
+* HashiCorp Vault issuer. Request and revoke certificates through a role in Vault's PKI secrets engine, logging in with AppRole or a token, and sync the certificates Vault has issued.
+* EJBCA issuers can use EJBCA's REST API as well as its web service, with a connection test, lists of profiles and CAs to choose from, and certificate sync (REST API).
+* Certificate Issuers page redesigned: each issuer shows its issuing CA, what it connects to and its sync state, and a new issuer's type is chosen from cards. My Issuers shows each issuer with buttons to request from it.
+* One Request page for requests from a CSR or a DN, in numbered parts with a summary.
+* The menu is grouped by job (Issuers & CAs, Automation, Interfaces, Users & Access, and Management), and the Local CA pages are tabs of one page.
+* Approvals: a user can withdraw their own request while it waits for approval.
+* Logs: View Logs is live by default, and Search Logs has time ranges, level choices, plain text message search and CSV download.
+* System URL: Settings suggests addresses and checks that the one entered reaches this certdog. New Local CAs take their OCSP and CRL addresses from it.
+* SCEP: Microsoft Intune validation, Cisco IOS compatibility, an option to return only the issued certificate, and a clearer form.
+* Dashboards are faster on large certificate stores.
+* certdog creates all of its database indexes itself, in the background when it starts.
+* A global admin can download a script that makes their own computer (Windows, macOS or Linux) trust a CA.
+* Installation and upgrade. The Windows and Linux installers check and summarise what they do, and certdog upgrades itself in place, keeping a backup to go back to. Offline installs are supported with the certdog-fat packages.
+* Each installation makes its own TLS certificates, and the manage-certs script shows and replaces them and changes what certdog trusts.
+* Health check. A daily Scheduled Task checks certdog's own certificates, logs and disk space, and writes the results to the event log.
+* Revocation monitor checks are also written to certdogrevmon.log, for tools such as Splunk.
 
 **Security Updates**
 
 * Findings from the 2.0 security review resolved.
 * Workflow DN regular expressions are limited in how long they can run, and slow ones are rejected when saved.
 * OCSP "return for not issued" now defaults to revoked.
+* On Windows, only administrators and SYSTEM can open the files that hold secrets.
 
 ---
 

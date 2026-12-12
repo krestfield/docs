@@ -60,9 +60,9 @@ Select a certificate to see its details, chain and history in a side pane withou
 
 ### Certificate Search
 
-A wide range of search options and the ability to save specific searches
+Filters, saved searches, and conditions on any certificate field, such as extended key usage and key size
 
-<img src=".\images\cert_search_ss.png" alt="image-20210319174314375" style="zoom:67%;" />
+<img src="./images/searching_certs_conditions.png" alt="Searching with conditions" style="zoom:67%;" />
 
 ### Certificate Details
 
@@ -88,6 +88,18 @@ Request a certificate from a Certificate Signing Request
 If the system generates the keys (as when requesting using a DN), the certificate and keys are available in several formats, including JKS and PKCS#12
 
 <img src=".\images\download_options_ss.png" alt="image-20210222091304432" style="zoom:67%;" />
+
+### Notifications
+
+Send notifications to everyone, teams or users, shown under the bell and optionally emailed
+
+<img src="./images/notifications_send.png" alt="Sending a notification" style="zoom:67%;" />
+
+### Logs
+
+Live log monitoring
+
+<img src="./images/logs1.png" alt="View Logs" style="zoom:67%;" />
 
 ### Teams
 

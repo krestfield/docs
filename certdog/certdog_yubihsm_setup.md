@@ -124,7 +124,7 @@ Stored Authentication key 0x0002
 
 ## Certdog KeyStore Setup
 
-From Certdog, under *Local CAs*, select **Key Stores**. Click **Add New Key Store**
+From Certdog, select **Issuers & CAs** > **Local CAs** and open the **Key Stores** tab. Click **Add New Key Store**
 
 Enter a **name** and select **PKCS#11** as the *Type*
 

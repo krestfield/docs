@@ -55,7 +55,7 @@ Actions can be any of the following:
 
 ## Configuration
 
-Click the **Workflows** menu under the **ADMINISTRATION** section and click **Add New Workflow**:
+Click **Automation** > **Workflows** in the menu, under the **ADMINISTRATION** section, and click **Add New Workflow**:
 
 <img src="./images/image-20260528142004509.png" alt="image-20260528142004509" style="zoom:80%;" />
 
@@ -303,6 +303,18 @@ If the request is denied, the status will show *Denied* and the request will sho
 **Requests waiting at a CA or an upstream certdog**
 
 From version 2.0, *My Requests* also lists requests that were sent to a CA but are waiting there before being issued, with a status of *Pending CA Approval*. These are requests held at a Microsoft CA for CA manager approval (see [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests sent to a [Certdog Issuer](create_certdog_issuer.html) that are waiting for approval at the upstream certdog (see [Requests Waiting for Approval Upstream](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). They are approved at the CA or the upstream certdog, not here
+
+#### Withdrawing a Request
+
+From version 2.0, a request that is still waiting for approval can be withdrawn by the user who made it. From **Approvals**, under **My Requests**, click **Withdraw** beside the request and confirm
+
+Nothing is issued (or, for a revocation request, revoked). The approvers' notification is removed and the request is kept, shown as *Withdrawn* with who withdrew it and when. A withdrawn revocation request is also recorded in the certificate's history. If an approver has just approved or rejected the request, it cannot also be withdrawn
+
+The API call is ``POST /approval/{id}/withdraw``. The *Certificate Requestor* and *Request Approver* default roles include it
+
+#### Older Requests
+
+From version 2.0, *My Requests* lists every request still waiting plus your **20 most recent** finished requests. Older requests are recorded in the [Logs](logs.html). (With the API, ``GET /approval/myrequests?recent=20`` does the same)
 
 ### Approvers
 

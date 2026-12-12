@@ -29,7 +29,7 @@ When a CA is revoked, the following occurs:
 
 To revoke a CA perform the following steps:
 
-1. From the menu, choose **Local CAs** then **CA Configuration**
+1. From the menu, choose **Issuers & CAs** > **Local CAs**, then the **Configuration** tab
 2. Right click the **CA to be revoked** and click **View/Edit**
    1. Note that this must be a Subordinate CA as Root CAs cannot be revoked
 3. Scroll to the bottom of the page and click the **Revoke CA** button

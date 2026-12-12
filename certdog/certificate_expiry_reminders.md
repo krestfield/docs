@@ -10,7 +10,7 @@ keywords: ["expiry", "expiration", "expiring certificates", "renewal reminder", 
 
 A reminder email can be sent to the certificate owner informing them of upcoming expiry of their certificate  
 
-This is configured in the **Settings > Email Settings** section  
+This is configured in the **Settings > Email** section (**Settings > Email Settings** before version 2.0)  
 
 Refer to [Email Settings](email_settings.html) for more information on configuring the emails  
 

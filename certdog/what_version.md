@@ -14,7 +14,7 @@ From the main user interface, when logged in you will see the version displayed 
 
 <img src=".\images\footer.png" alt="image-20210111165711454" style="zoom: 80%;" />
 
-To obtain further details, select **Management > Settings** from the menu. System Information will be displayed as follows:
+To obtain further details, select **Settings > General** (under **Management**) from the menu. System Information will be displayed as follows:
 
 <img src=".\images\system_info.png" alt="image-20210111165904651" style="zoom:80%;" />
 

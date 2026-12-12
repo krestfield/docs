@@ -94,7 +94,9 @@ When the certificate to check is chosen, certdog also:
 
 * **Type**. Choose **CRL distribution point**
 * **Name** and **Description**. As above
-* **CRL location**. The URL of the CRL. ``http://``, ``https://`` and ``ldap://`` URLs are supported. LDAP URLs must include the server name e.g. ``ldap://dc1.example.com/CN=Issuing CA,CN=CDP,...?certificateRevocationList?base``
+* **CRL location**. The URL of the CRL. ``http://``, ``https://``, ``ldap://`` and ``ldaps://`` URLs are supported e.g. ``ldap://dc1.example.com/CN=Issuing CA,CN=CDP,...?certificateRevocationList?base``
+  * LDAP URLs without a server name, such as the default Microsoft CA location ``ldap:///CN=Issuing CA,CN=host,CN=CDP,CN=Public Key Services,...``, are read from the Active Directory server configured in certdog's **Active Directory** settings, using the account configured there. The account must be able to read the CDP container (domain users can, by default)
+  * LDAP URLs that name the Active Directory server also use that account, with signing where the Active Directory requires it. Other LDAP servers are read anonymously
 * **CRL issuer**. The CA certificate that signs the CRL. This can also be chosen **From certdog**
 * **Verify the CRL signature**. Checks that the CRL is signed by this issuer and names it as the issuer. This is recommended
 * **Check a certificate is on the CRL**. Optional. Choose the certificate to look for and whether it should be **Revoked (listed)** or **Good (not listed)**. For example, a test certificate revoked on purpose proves the CRL is current
@@ -198,7 +200,7 @@ When the CA is created, a CRL monitor is added for each of its CRL distribution 
 
 ### For an Existing CA
 
-From **Local CAs**, choose **CA Configuration**, select the CA and choose **Edit**. The **Revocation monitoring** section shows the monitors that already watch the CA's CRL and OCSP URLs:
+From **Issuers & CAs** > **Local CAs**, open the **Configuration** tab, select the CA and choose **Edit**. The **Revocation monitoring** section shows the monitors that already watch the CA's CRL and OCSP URLs:
 
 <img src="./images/revmon_localca.png" alt="Revocation monitoring for a Local CA" style="zoom:67%;" />
 

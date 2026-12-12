@@ -13,7 +13,9 @@ different way. Choose one from the **Dashboard** list at the top of the page.
 
 Every dashboard only counts the certificates you may see in the certificate list. The **All certificates**,
 **My teams** and **Mine** buttons narrow it further: to the certificates of the teams you belong to, or to those you
-own. **Refresh** fetches the figures again.
+own. **Refresh** counts the figures again.
+
+From version 2.0, to keep the dashboards fast with very many certificates, certdog keeps each figure it counts for a short time (60 seconds by default). A figure up to 15 minutes old is shown straight away and counted again in the background, so a figure may be a few minutes behind. Click **Refresh** to count again and wait for the up-to-date figures
 
 Most numbers, bars and rows are links: click one to open the certificate list showing those certificates.
 

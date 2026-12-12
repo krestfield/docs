@@ -7,7 +7,7 @@ keywords: ["SMTP", "mail server", "email notifications"]
 ---
 # Email Settings
 
-The settings can be viewed by selecting the **Settings > Email Settings** option on the menu  
+The settings can be viewed by selecting **Settings** then **Email** (under **Management**) from the menu. Before version 2.0 this was **Settings > Email Settings**  
 
 <img src=".\images\email_settings.png" alt="image-20210122142648429" style="zoom:67%;" />
 

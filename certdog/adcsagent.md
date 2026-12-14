@@ -381,7 +381,7 @@ On the certdog server the same can be run from the ``.\certdog\install`` directo
 .\configure-adcs-agent.ps1 -Status
 ```
 
-``configure-adcs-agent.ps1`` runs the agent's configure script with the options given, so any of the options below can be used with it. (``configure-adcs-service.ps1``, also in that directory, is for the legacy ADCS Driver)
+``configure-adcs-agent.ps1`` runs the agent's configure script with the options given, so any of the options below can be used with it. (In an installation upgraded from an earlier version that still has the legacy ADCS Driver installed, ``configure-adcs-service.ps1`` in that directory is the driver's)
 
 Which will display something like the following:
 

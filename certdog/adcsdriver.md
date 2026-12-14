@@ -10,7 +10,7 @@ keywords: ["ADCS", "AD CS", "Microsoft CA", "Active Directory Certificate Servic
 
 > **This is the legacy ADCS Driver.**  
 > From version 2.0 it is replaced by the [ADCS Agent](adcsagent.html) and you should migrate to the agent. The agent does not need access to the certdog database, is simpler to install on other servers, and adds support for requests that require CA manager approval and for synchronising certificates from the CA.  
-> The driver continues to work and existing installations are not changed by an upgrade, but it will be removed in a later release. See [Migrating to the ADCS Agent](#migrating-to-the-adcs-agent) at the end of this page
+> New installations from version 2.0 do not include the driver. Where it is already installed it continues to work: an upgrade keeps it, and keeps its files in the ``install`` directory (``configure-adcs-service.ps1`` and ``bin\AdcsDriverInstaller.msi``). An upgrade removes those files from an installation that does not have the driver installed. The driver will be removed in a later release. See [Migrating to the ADCS Agent](#migrating-to-the-adcs-agent) at the end of this page
 
 This component is the interface to ADCS (Active Directory Certificate Services)  
 

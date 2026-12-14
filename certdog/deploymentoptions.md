@@ -23,35 +23,39 @@ However, the ADCS agent (the interface to the Microsoft CA) can only be deployed
 
 There are several options available when deploying certdog, the simplest is to install all components on the same Windows server:
 
-<img src=".\images\deployment1.png" alt="image-20210226152239356" style="zoom:67%;" />
+<img src="./images/deployment-single-server.png" alt="certdog, its database and the ADCS Agent on a single Windows server" style="width: 100%;" />
 
-This is the default installation and if the host is in the same domain as your Microsoft CA, then the ADCS Agent will be able to access it. Other CAs (e.g. PrimeKey EJBCA) will also be accessible as long as network rules allow  
+This is the default installation. The ADCS Agent runs on the same server and connects to certdog over HTTPS, just as it would from another server. If the host is in the same domain as your Microsoft CA, then the agent will be able to access it. Other CAs (e.g. EJBCA) will also be accessible as long as network rules allow  
+
+In the diagrams on this page, each arrow points from the component that opens the connection  
 
 ### Single Server - Multiple ADCS Instances
 
 The host does not need to be in the same domain (or any domain), nor on the same operating system as the Microsoft CA.  It can access CAs in other and multiple Microsoft domains, as shown below:
 
-<img src=".\images\deployment2.png" alt="image-20210226154741211" style="zoom:67%;" />
+<img src="./images/deployment-multiple-domains.png" alt="certdog on a Linux host with ADCS Agents in two separate domains connecting out to it" style="width: 100%;" />
 
-In this example, the host could be a Linux machine.  Domains 1 and 2 would be two separate active directory domains, that may or may not have a trust relationship
+In this example, the host is a Linux machine.  Domains 1 and 2 would be two separate active directory domains, that may or may not have a trust relationship
 
-For each domain, an [ADCS agent](adcsagent.html) would be deployed onto a server that is in the same domain as the CA i.e. Server 1 and Server 2 in this example 
+For each domain, an [ADCS Agent](adcsagent.html) is deployed onto a server that is in the same domain as the CA. This can be a separate server (Server 1 in Domain 1) or the CA server itself (CA Server 2 in Domain 2)  
 
-From version 2.0 the ADCS Agent connects out to certdog over HTTPS. The servers (Server 1 and Server 2) therefore only need to be able to reach the certdog host on its HTTPS port (443 by default). No inbound ports need to be opened on those servers and the agents do not need access to the database  
+From version 2.0 the ADCS Agent connects out to certdog over HTTPS. The servers the agents run on therefore only need to be able to reach the certdog host on its HTTPS port (443 by default). No inbound ports need to be opened on those servers and the agents do not need access to the database  
 
-If you are using the legacy [ADCS Driver](adcsdriver.html) instead, it connects directly to the database, so outgoing ports (by default these are 27017,27018 and 27019) from the servers (Server 1 and Server 2) would need to be opened to the Linux host
+If you are using the legacy [ADCS Driver](adcsdriver.html) instead, it connects directly to the database, so outgoing ports (by default these are 27017, 27018 and 27019) from the servers it runs on would need to be opened to the Linux host. New installations should use the agent  
 
 ### Multi Server Load Balanced
 
 The main components can all easily be split across several servers for load-balancing and redundancy
 
-![image-20210226160951017](./images/deployment3.png)
+<img src="./images/deployment-load-balanced.png" alt="Several certdog servers behind a load balancer, a dedicated integration server and a MongoDB replica set" style="width: 100%;" />
 
-The API can be placed in several different locations - as long as it can access the database (or an instance in the cluster)
+Users reach certdog through a load balancer (or DNS) that shares requests between the certdog servers (Server 1 and Server 2). More servers can be added as needed, as long as each can access the database  
 
-In the example above, there is a dedicated server hosting the API (Server 2). You may wish to do this if you were to dedicate that instance to integration API calls e.g. from your own applications or scripts
+In the example above, there is also a server dedicated to integration API calls (Server 3), e.g. from your own applications, PowerShell or shell scripts, so that heavy API use does not slow down the users  
 
-The database can be clustered and hosted across multiple servers...or in the cloud
+The ADCS Agent connects to the address of the load balancer, so that it can reach whichever certdog server is available. More than one agent can be installed and selected for a Certificate Issuer, so that the loss of one agent does not stop requests to the Microsoft CA  
+
+The database can be clustered as a MongoDB replica set and hosted across multiple servers...or in the cloud
 
 For steps to configure a setup such as this, see [here](certdog_ha_config.html)
 
@@ -59,13 +63,13 @@ For steps to configure a setup such as this, see [here](certdog_ha_config.html)
 
 The examples given above can be applied to cloud as well as on-premises and other hosted services, for example:
 
-<img src=".\images\deployment4.png" alt="image-20210226171252202" style="zoom: 50%;" />
+<img src="./images/deployment-cloud-and-on-premises.png" alt="certdog in Azure, its database in MongoDB Atlas on AWS, an ADCS Agent on premises and a hosted EJBCA" style="width: 100%;" />
 
-In this example you have the database located in AWS. Mongo offer the Atlas service, which allows for clustering, monitoring and access controls
+In this example you have the database located in AWS. MongoDB offer the Atlas service, which allows for clustering, monitoring and access controls
 
-You could run other services in AWS  including the API or UI or, as shown above, in Azure  
+certdog itself could also run in AWS or, as shown above, in Azure  
 
-This could connect back to your on-premises CAs, via the ADCS agent and you could use other hosted services such as those offered by PrimeKey for EJBCA
+Your on-premises Microsoft CAs are reached through the ADCS Agent. As the agent connects out to certdog, no inbound firewall rules are needed on the on-premises network. You can also use hosted CA services, such as a hosted EJBCA
 
 ### Central certdog with RA certdogs
 

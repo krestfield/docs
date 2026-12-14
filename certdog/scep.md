@@ -98,11 +98,11 @@ Click **Add**
 
 To edit a service, click the service and choose **View/Edit**:
 
-<img src="./images/image-20260130145852529.png" alt="image-20260130145852529" style="zoom:67%;" />
+<img src="./images/scep_services_actions.png" alt="SCEP Services: a service selected, showing View/Edit, Delete, Manage Secrets and Manage Trusted Certs" style="zoom:50%;" />
 
 The information previously entered will be displayed and can be edited. Note that if *Create Team and User* (*Auto Generate Credentials* before version 2.0) was previously set, the created *Team* and *User* IDs will now be displayed and can be viewed:
 
-<img src=".\images\image-20260130093928572.png" alt="image-20260130093928572" style="zoom:67%;" />
+<img src="./images/scep_team_user_ids.png" alt="Editing a SCEP service: Team ID and User ID with View buttons" style="zoom:50%;" />
 
 Click **Update** to save the new settings
 
@@ -168,11 +168,11 @@ Note if **Use Global Shared Secret** is enabled, all secrets supplied will be te
 
 Too add a secret, select the SCEP service:
 
-<img src="./images/image-20260130150201770.png" alt="image-20260130150201770" style="zoom:67%;" />
+<img src="./images/scep_services_actions.png" alt="SCEP Services: a service selected, showing View/Edit, Delete, Manage Secrets and Manage Trusted Certs" style="zoom:50%;" />
 
  and choose **Manage Secrets**:
 
-<img src="./images/image-20260130150301781.png" alt="image-20260130150301781" style="zoom:67%;" />
+<img src="./images/scep_secrets_new.png" alt="SCEP Secrets: a generated secret ready to add" style="zoom:50%;" />
 
 Either enter a secret value, or click **Generate Random Secret** (generating a secret value on your behalf). Click the button to the right of the New Secret text box to copy the value
 
@@ -184,7 +184,7 @@ Once copied, click **Add Secret**
 
 Select the SCEP service and choose **Manage Secrets**:
 
-<img src="./images/image-20260130150717907.png" alt="image-20260130150717907" style="zoom:67%;" />
+<img src="./images/scep_secrets_delete.png" alt="SCEP Secrets: a secret selected, showing Delete" style="zoom:50%;" />
 
 Select the secret to delete and click **Delete**
 
@@ -202,19 +202,19 @@ Note because a trusted certificate can be used multiple times to request a new c
 
 Select the SCEP service:
 
-<img src="./images/image-20260130150957631.png" alt="image-20260130150957631" style="zoom:67%;" />
+<img src="./images/scep_services_actions.png" alt="SCEP Services: a service selected, showing View/Edit, Delete, Manage Secrets and Manage Trusted Certs" style="zoom:50%;" />
 
  and choose **Manage Trusted Certs**:
 
-<img src="./images/image-20260130151150083.png" alt="image-20260130151150083" style="zoom:67%;" />
+<img src="./images/scep_trusted_certs_new.png" alt="SCEP Trusted Certificates: a certificate uploaded, ready to add" style="zoom:50%;" />
 
-Click Upload and navigate to a PEM formatted certificate, then click Add Trusted Certificate
+Click **Upload** and choose a PEM formatted certificate. Its subject is shown, and **Add Trusted Certificate** becomes available: click it to add the certificate
 
 ### Delete a Trusted Certificate
 
 Select the SCEP service and choose **Manage Trusted Certs**:
 
-<img src="./images/image-20260130151440919.png" alt="image-20260130151440919" style="zoom:67%;" />
+<img src="./images/scep_trusted_certs_delete.png" alt="SCEP Trusted Certificates: a certificate selected, showing Delete" style="zoom:50%;" />
 
 Select the certificate to be deleted and click **Delete**
 

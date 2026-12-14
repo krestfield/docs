@@ -76,7 +76,7 @@ To test Certdog's ACME server, you can optionally install cert-manager.
 You can enable Gateway API support too to issue certificates for Gateway resources.
 
 ```bash
-install cert-manager oci://quay.io/jetstack/charts/cert-manager \
+helm install cert-manager oci://quay.io/jetstack/charts/cert-manager \
     --namespace cert-manager --create-namespace \
     --set config.apiVersion="controller.config.cert-manager.io/v1alpha1" \
     --set config.kind="ControllerConfiguration" \

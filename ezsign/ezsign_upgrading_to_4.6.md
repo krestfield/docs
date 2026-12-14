@@ -11,11 +11,9 @@ keywords: ["upgrade", "update", "4.6.0"]
 
 Version 4.6.0 makes signature verification and revocation checking follow the standards (RFC 5280 for certificates, RFC 6960 for OCSP) more closely. As a result, some signatures, certificates, CRLs or OCSP responses that were accepted before may now be refused. This page lists the issues you are most likely to see after upgrading, the error you will see, and what to do
 
-Each new check can be switched off with a setting in the server properties file. Before switching a check off, consider why it failed: the check is there because accepting the certificate or response carries a risk. Switching a check off is a decision for your organisation. The risks of each are described in [Certificate Path Checking](ezsign_server.html#the-risks-of-relaxing-these-checks)
+Each new check can be switched off with a setting in the server properties file. Before switching a check off, consider why it failed: the check is there because accepting the certificate or response carries a risk. Switching a check off is a decision for your organisation. The risks of each are described in [Risks of Relaxing these Checks](ezsign_server.html#the-risks-of-relaxing-these-checks)
 
-In the settings below, replace ``channel.1`` with the number of your channel
-
-This page will be updated as more is learnt from upgrades
+In the settings below, replace ``channel.1`` with the number of your channel  
 
 ## Before upgrading
 
@@ -160,7 +158,14 @@ Without a next update time there is no way to tell a CRL is out of date, so it i
 CRL obtained was not valid.  It expired on ... Allow expired CRLs is true but the CRL expired outside of the allowed N days
 ```
 
-Before 4.6.0, when ``allowExpiredCrl=true`` was set, **any** expired CRL was accepted, however long ago it expired, because of a bug in the check. ``allowExpiredCrlForDays`` is now applied correctly. If you see this error, the CRL has been out of date for longer than you allowed: fix the CRL publication, or (temporarily) increase the number of days
+The following settings should be adjusted, increasing the value for ``allowExpiredCrlForDays``:
+
+```
+allowExpiredCrl=true
+allowExpiredCrlForDays=10
+```
+
+Note that ``allowExpiredCrl`` should only be set to true in exceptional circumstances and the risk of processing an expired CRL understood
 
 ## OCSP problems
 
@@ -170,7 +175,7 @@ Before 4.6.0, when ``allowExpiredCrl=true`` was set, **any** expired CRL was acc
 The OCSP response has no nextUpdate and its thisUpdate (...) is more than 60 minutes in the past. To change this set maxAgeWithoutNextUpdateMins
 ```
 
-A response without a next update time was accepted at any age, so an old response could be replayed. It is now only accepted for 60 minutes after its ``thisUpdate`` time. If your OCSP responder returns cached responses without a next update time, increase the limit (or set 0 to accept any age, as before):
+A response without a next update time was accepted. It is now only accepted for 60 minutes after its ``thisUpdate`` time. If your OCSP responder returns cached responses without a next update time, increase the limit (or set 0 to accept any age, as before):
 
 ```
 channel.1.revocationChecker.ocsp.maxAgeWithoutNextUpdateMins=240
@@ -178,7 +183,7 @@ channel.1.revocationChecker.ocsp.maxAgeWithoutNextUpdateMins=240
 
 **OCSP responses signed directly by the issuing CA are now accepted**
 
-Before 4.6.0, a response signed by the CA that issued the certificate being checked (rather than by a separate OCSP responder certificate) was refused because of a bug in the comparison, unless ``relaxSigningPath=true`` was set. These responses are now accepted, as RFC 6960 allows. No action is needed. If you set ``relaxSigningPath=true`` only to work around this, you can now remove it
+Before 4.6.0, a response signed by the CA that issued the certificate being checked (rather than by a separate OCSP responder certificate) was refused unless ``relaxSigningPath=true`` was set. These responses are now accepted, as RFC 6960 allows. No action is needed. If you set ``relaxSigningPath=true`` only to work around this, you can now remove it
 
 **OCSP responders must have the OCSP Signing purpose**
 
@@ -186,7 +191,7 @@ Before 4.6.0, a response signed by the CA that issued the certificate being chec
 The OCSP response was signed by ..., which is not the issuing CA and does not have the 'OCSP Signing' extended key usage, so it is not authorised to sign OCSP responses (RFC 6960). To accept it, set the checkOcspSigningCertUsage property to 'false'
 ```
 
-A response signed by a certificate other than the issuing CA (a delegated responder, or one accepted with ``relaxSigningPath=true``) was accepted whatever its purpose, so any certificate the CA had issued could sign responses for the CA's other certificates. RFC 6960 requires the responder's certificate to have the OCSP Signing extended key usage (id-kp-OCSPSigning), and this is now checked by default. Responses signed by the issuing CA itself are not affected. Delegated OCSP responders that follow RFC 6960 have this purpose, so no action is normally needed. If a responder you rely on does not, the best fix is to have its certificate reissued. Otherwise:
+A response signed by a certificate other than the issuing CA (a delegated responder, or one accepted with ``relaxSigningPath=true``) was accepted. RFC 6960 requires the responder's certificate to have the OCSP Signing extended key usage (id-kp-OCSPSigning), and this is now checked by default. Responses signed by the issuing CA itself are not affected. Delegated OCSP responders that follow RFC 6960 have this purpose, so no action is normally needed. If a responder you rely on does not, the best fix is to have its certificate reissued. Otherwise:
 
 ```
 channel.1.revocationChecker.ocsp.checkOcspSigningCertUsage=false
@@ -196,7 +201,7 @@ Before 4.6.0, setting ``checkOcspSigningCertUsage=true`` also refused responses 
 
 **ignoreSSLErrors now only applies to that channel**
 
-Before 4.6.0, ``ignoreSSLErrors=true`` on an OCSP or CRL checker changed the TLS settings for the whole Java process, so it also (silently) applied to every other HTTPS connection, including other channels. It now only applies to that checker's own connections. If another channel's OCSP or CRL downloads start failing with TLS certificate errors after the upgrade, they were relying on this side effect: set ``ignoreSSLErrors`` on that channel too, or better, trust the server's certificate
+Before 4.6.0, ``ignoreSSLErrors=true`` on an OCSP or CRL checker changed the TLS settings for all channels. It now only applies to that checker's own connections. If another channel's OCSP or CRL downloads start failing with TLS certificate errors after the upgrade, they were relying on this side effect: set ``ignoreSSLErrors`` on that channel too, or better, trust the server's certificate
 
 ## Signatures that are now refused
 
@@ -206,7 +211,7 @@ Before 4.6.0, ``ignoreSSLErrors=true`` on an OCSP or CRL checker changed the TLS
 ... is weak and has therefore been rejected.  To permit this algorithm set the denyWeakSignatureHash property to false
 ```
 
-The hash used in raw RSA signatures was not checked before. It is now checked as for PKCS#7 signatures. To accept SHA-1 or MD5 signatures:
+To accept SHA-1 or MD5 signatures:
 
 ```
 channel.1.verify.denyWeakSignatureHash=false
@@ -216,7 +221,7 @@ channel.1.verify.denyWeakSignatureHash=false
 
 These do not need any action, but may be noticed:
 
-* **Messages are no longer logged by default** - ``server.logMessages`` now defaults to false (it was true). Set it to true if you relied on the messages being in the log. They can contain the data being signed or decrypted
+* **Messages are no longer logged by default** - ``server.logMessages`` now defaults to false (it was true). Set it to true if you relied on the messages being in the log
 * **Large messages are refused** - messages longer than ``server.maxMessageSize`` (64M characters, about 48MB of data) are refused with an error. Increase the setting if you send larger data
 * **An empty allowed address list now allows every client** - if ``server.allowedSourceIpAddresses`` is present but empty, every client can connect (as when it is omitted). Before 4.6.0 an empty value refused every client. IPv6 addresses in the list now also work
 * **Clients receive error replies** - some errors (e.g. a request that could not be parsed) used to close the connection without a reply. The client now receives the error. Existing clients handle this without changes

@@ -128,7 +128,7 @@ First, store the client key store's password as a credential. Credentials are pa
 
 From the certdog menu, select **Credentials** and select **Add New Credential**
 
-<img src=".\images\ejbca_cred.png" alt="image-20210205164409660" style="zoom:67%;" />
+<img src="./images/ejbca_cred.png" alt="Adding a Password credential for the client key store" style="zoom:50%;" />
 
 For *Credential Type*, select **Password**
 
@@ -141,6 +141,8 @@ Click **Add**
 From the certdog menu, select **Issuers & CAs** > **Certificate Issuers** and select **Add New Issuer**
 
 Choose the **Keyfactor EJBCA** card and click **Next**
+
+<img src="./images/ejbca_issuer_type.png" alt="Choosing the Keyfactor EJBCA card" style="zoom:50%;" />
 
 Enter the details as follows:
 
@@ -155,7 +157,19 @@ Enter the details as follows:
   * **From certdog**: choose a CA certificate certdog already holds
 * **End entity username**: The EJBCA end entity certdog requests every certificate as, e.g. certdog
 
+<img src="./images/ejbca_issuer_connection.png" alt="The connection settings of an EJBCA issuer, using the REST API" style="zoom:50%;" />
+
+To add a trusted certificate, click **Add certificates**, choose how to add it, then click **Add** and **Done**. The example below pastes the ManagementCA certificate:
+
+<img src="./images/ejbca_issuer_trusted_paste.png" alt="Pasting the ManagementCA certificate into Trusted certificates" style="zoom:50%;" />
+
 Click **Test Connection**. certdog opens the client key store, connects to EJBCA, and checks it is accepted as an EJBCA administrator. Each check is listed, with a warning or error saying what to change if one fails
+
+<img src="./images/ejbca_issuer_test_connection.png" alt="The first Test Connection: the connection works and the lists are filled in" style="zoom:50%;" />
+
+If a check fails, the box is red and says what to change. Here, certdog does not trust EJBCA's TLS certificate, because no trusted certificate was added (see [certdog does not trust the TLS certificate](#certdog-does-not-trust-the-tls-certificate)):
+
+<img src="./images/ejbca_issuer_test_untrusted.png" alt="Test Connection failing because the TLS certificate is not trusted" style="zoom:50%;" />
 
 Then choose:
 
@@ -169,6 +183,8 @@ With the REST API of EJBCA Community Edition, the end entity and certificate pro
 
 Click **Test Connection** again to check the profiles and CA together: that the end entity profile allows the certificate profile and CA, and that the CA's certificate can be read
 
+<img src="./images/ejbca_issuer_profiles_tested.png" alt="The second Test Connection, checking the profiles and issuing CA" style="zoom:50%;" />
+
 Then complete the remaining settings:
 
 * **Allow DN Requests** and **DN Restriction**: If you wish to restrict the DNs from certdog (this can also be done from EJBCA), select the *DN Restriction* here
@@ -176,7 +192,11 @@ Then complete the remaining settings:
 * **Authorise Teams**: Add the Team(s) whose members will have access to this issuer. Type part of a team's name to search, then click it to add it (click the **x** to remove one), or tick **Select All**
 * **Permitted CSR Generators**: Add the CSR Generators that may be used with this issuer for DN requests, in the same way
 
-Click **Add**. certdog reads the issuing CA's certificate chain from EJBCA, and saves the issuer
+<img src="./images/ejbca_issuer_teams.png" alt="Authorising teams for the issuer" style="zoom:50%;" />
+
+Click **Add**. certdog reads the issuing CA's certificate chain from EJBCA, and saves the issuer. It is then listed under **Issuers & CAs** > **Certificate Issuers**, with its issuing CA, interface and address
+
+<img src="./images/ejbca_issuer_list.png" alt="The new EJBCA issuer in the list of certificate issuers" style="zoom:50%;" />
 
 ### Issuers created before version 2.0
 
@@ -203,11 +223,15 @@ To switch it on, edit the issuer and turn on **Sync Certificates**, then set:
 | **Extra Emails** | Optional. Email addresses, separated by commas, that are also sent notifications (such as expiry reminders) for the imported certificates |
 | **Track Expiry** | When on, certdog sends its [expiry reminders](certificate_expiry_reminders.html) for the imported certificates |
 
+<img src="./images/ejbca_issuer_sync.png" alt="The Sync Certificates settings of an EJBCA issuer" style="zoom:50%;" />
+
 With sync on, **Test Connection** also checks that EJBCA's certificate search can be used, and warns if not (for example, if REST Certificate Management V2 is turned off)
 
 On each sync, certdog searches EJBCA for the issuing CA's certificates, 500 at a time, and imports those it does not already hold. Certificates EJBCA has revoked are marked revoked in certdog. The first sync catches up in the background
 
 To see how the sync is going, click **View Sync Status** in the *Sync Certificates* section. From there, **Sync Now** runs a sync straight away, and **Re-sync...** reads all the CA's certificates again, for example after changing **Include** or **Issued After** (which otherwise only apply to certificates issued from then on). See [Synchronising Certificates from AD CS](adcs_certificate_sync.html) for more on the status page, notifications and permissions, which work in the same way
+
+<img src="./images/ejbca_issuer_sync_status.png" alt="The sync status of an EJBCA issuer" style="zoom:50%;" />
 
 ## Errors when setting up the issuer
 

@@ -227,7 +227,7 @@ The upgrade from 1.17 works in the same way. In addition:
 
 This step is only required if you interface with a Microsoft CA  
 
-**If you are using the ADCS Agent** (available from version 2.0), upgrade each agent. On the certdog server, open a PowerShell window as Administrator, navigate to the ``.\install`` directory and run ``.\install-adcs-service.ps1``. For agents on other servers see [Upgrading](adcsagent.html#upgrading). The agent keeps its registration and does not need to be approved again  
+**If you are using the ADCS Agent** (available from version 2.0), upgrade each agent. On the certdog server, open a PowerShell window as Administrator, navigate to the ``.\install`` directory and run ``.\install-adcs-agent.ps1``. For agents on other servers see [Upgrading](adcsagent.html#upgrading). The agent keeps its registration and does not need to be approved again  
 
 **If you are upgrading to version 2.0 from an earlier version**, your Microsoft CA Certificate Issuers continue to use the ADCS Driver and nothing changes until you choose to switch them. Upgrade the driver as described below. You can then move to the new [ADCS Agent](adcsagent.html) when ready. See [Migrating from the ADCS Driver](adcsagent.html#migrating-from-the-adcs-driver)  
 

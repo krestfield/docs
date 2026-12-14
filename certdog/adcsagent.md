@@ -55,7 +55,7 @@ The Certdog ADCS Agent connects certdog to Microsoft CAs (Active Directory Certi
 It is only required if you intend to issue certificates from, or sync with, a Microsoft CA.
 It is not needed for local CAs or EJBCA.
 
-It can also be added later: on this machine by running .\install-adcs-service.ps1, or on another
+It can also be added later: on this machine by running .\install-adcs-agent.ps1, or on another
 server (such as the CA server) by copying the certdog\agents\adcs-agent folder to it.
 Install the Certdog ADCS Agent on this machine (y/n)?
 ```
@@ -65,8 +65,18 @@ Enter **y** to install the agent. The agent will only be installed if you enter 
 If you did not install the agent at that time, or you have upgraded from an earlier version, it can be installed later. Open a PowerShell window as Administrator, navigate to the ``.\certdog\install`` directory and run:
 
 ```powershell
-.\install-adcs-service.ps1
+.\install-adcs-agent.ps1
 ```
+
+The script works on the certdog installation it is part of. If it is run from a new version's package instead (for example the folder an upgrade was run from), it works on the installation the certdog service runs. To choose another installation give ``-installDir``, e.g. ``.\install-adcs-agent.ps1 -installDir C:\certdog``. Before it does anything it shows the installation it is using and the address the agent will connect to:
+
+```
+  certdog installation       C:\certdog (the one the certdog service runs)
+  Agent connects to          https://127.0.0.1/certdog/api
+  (This script is in C:\Users\admin\Downloads\certdog-win-2.0.0\certdog, a package, not an installation)
+```
+
+The address is taken from the installation's ``tomcat\conf\server.xml``: the port of its UI, and its address if it listens on one address only. If the agent on this machine is already registered with a different certdog (another installation on this machine, or one that was here before), the script says so and leaves it registered there. To register it with this installation instead, run ``.\install-adcs-agent.ps1 -reRegister``
 
 When installed this way the agent is registered and approved automatically. There is no registration code to enter and nothing to approve in certdog. This is because the installer has just installed the agent itself, on the same machine  
 
@@ -258,7 +268,7 @@ An agent on another server can not use the temporary certificate, as it is not v
 
 **If the registration has expired**
 
-When the agent is installed on the certdog server, the registration that the installer creates for it can be used for 24 hours. If it takes longer than this to configure certdog's TLS certificate, run ``.\install-adcs-service.ps1`` again from the ``.\certdog\install`` directory once the certificate is in place. This registers the agent again  
+When the agent is installed on the certdog server, the registration that the installer creates for it can be used for 24 hours. If it takes longer than this to configure certdog's TLS certificate, run ``.\install-adcs-agent.ps1`` again from the ``.\certdog\install`` directory once the certificate is in place. This registers the agent again  
 
 For an agent on another server, create a new registration code in certdog (**Agents** > **Add Agent**) and run:
 
@@ -364,6 +374,14 @@ To see what an agent is doing, on the agent's server open a PowerShell window as
 ```powershell
 .\configure-certdog-adcs-agent.ps1 -Status
 ```
+
+On the certdog server the same can be run from the ``.\certdog\install`` directory:
+
+```powershell
+.\configure-adcs-agent.ps1 -Status
+```
+
+``configure-adcs-agent.ps1`` runs the agent's configure script with the options given, so any of the options below can be used with it. (``configure-adcs-service.ps1``, also in that directory, is for the legacy ADCS Driver)
 
 Which will display something like the following:
 
@@ -540,7 +558,7 @@ When certdog is upgraded, upgrade each agent to the same version
 Open a PowerShell window as Administrator, navigate to the ``.\certdog\install`` directory of the new version and run:
 
 ```powershell
-.\install-adcs-service.ps1
+.\install-adcs-agent.ps1
 ```
 
 **Agents on other servers**
@@ -570,7 +588,7 @@ After upgrading to version 2.0, existing Microsoft CA Certificate Issuers contin
 To migrate:
 
 1. **Install the agent**  
-   On the certdog server run ``.\install-adcs-service.ps1`` from the ``.\certdog\install`` directory (see [Installing on the certdog Server](#installing-on-the-certdog-server)). Where the driver is installed on other servers, install the agent on those servers (see [Installing on Another Server](#installing-on-another-server))
+   On the certdog server run ``.\install-adcs-agent.ps1`` from the ``.\certdog\install`` directory (see [Installing on the certdog Server](#installing-on-the-certdog-server)). Where the driver is installed on other servers, install the agent on those servers (see [Installing on Another Server](#installing-on-another-server))
 
 2. **Check the agent is approved and connected**  
    In certdog, select **Agents**. The agent should be listed as *Approved* and *Connected*

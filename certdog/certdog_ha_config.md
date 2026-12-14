@@ -357,7 +357,7 @@ This will leave node1 and node2 as the Certdog instances providing the API and U
 
 If using the AD CS driver with a Microsoft CA you will now have two drivers available. Register them both and allow both to be used by the Certificate Issuer
 
-If using the [ADCS Agent](adcsagent.html), an agent can be installed on each node (run ``.\install-adcs-service.ps1`` on each) and both selected for the Certificate Issuer. Any agent that is connected and free will process each request. Agents installed on other servers should connect to the address of the load balancer, so that they can reach whichever node is available
+If using the [ADCS Agent](adcsagent.html), an agent can be installed on each node (run ``.\install-adcs-agent.ps1`` on each) and both selected for the Certificate Issuer. Any agent that is connected and free will process each request. Agents installed on other servers should connect to the address of the load balancer, so that they can reach whichever node is available
 
 If any other custom setup steps have been performed on node1 (e.g. OAUTH), then ensure those same settings are replicated across to node2
 

@@ -105,9 +105,9 @@ Live log monitoring
 
 Permissions on specific Certificate Issuers are managed via Teams
 
-<img src=".\images\teams_ss.png" alt="image-20210222091845017" style="zoom:67%;" />
+<img src="./images/image-20261214173600246.png" alt="image-20261214173600246" style="zoom:67%;" />
 
-<img src=".\images\teams2_ss.png" alt="image-20210222091923483" style="zoom:67%;" />
+<img src="./images/image-20261214173632399.png" alt="image-20261214173632399" style="zoom:67%;" />
 
 ### Certificate Issuers
 

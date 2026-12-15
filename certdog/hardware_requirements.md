@@ -16,7 +16,7 @@ our tests with 1,000,000 certificates on a 4-core machine, the certificates view
 **1 to 8 milliseconds**. Most of the work is done by indexes in the database, which certdog creates and maintains
 itself, so there is nothing to tune for a typical installation.
 
-This page gives the hardware we recommend for 100, 100,000 and 1,000,000 certificates, the one setting worth
+This page gives the hardware we recommend for 1,000, 100,000 and 1,000,000 certificates, the one setting worth
 knowing about as you grow (the database cache), other tuning options, and how to find the cause if certdog ever
 feels slow.
 
@@ -25,7 +25,7 @@ feels slow.
 These figures are for one server running certdog and its database (the default installation). They include the
 operating system.
 
-| | **Up to 100 certificates** | **Up to 100,000 certificates** | **Up to 1,000,000 certificates** |
+| | **Up to 1,000 certificates** | **Up to 100,000 certificates** | **Up to 1,000,000 certificates** |
 |---|---|---|---|
 | **CPU** | 2 cores | 4 cores | 4 to 8 cores |
 | **Memory (RAM)** | 4 GB (8 GB on Windows Server) | 8 GB | 16 GB |
@@ -62,7 +62,7 @@ Our rule of thumb is:
 
 | Certificates | Database cache needed |
 |---|---|
-| 100 | Under 0.1 GB: the default is plenty |
+| 1,000 | Under 0.1 GB: the default is plenty |
 | 100,000 | About 0.4 GB: the default is plenty |
 | 1,000,000 | About 4 GB |
 | 2,000,000 | About 8 GB |

@@ -34,7 +34,8 @@ Any 64-bit (x86-64 or ARM64) Linux that MongoDB 8 supports, for example:
   only install it: ``configure.sh`` configures and starts it
 * **A user that can use ``sudo``**, to run Certdog (see [A user for Certdog](#2-a-user-for-certdog))
 * **curl or wget**, to download Java (unless you provide Java yourself)
-* **1 GB of free disk space** for the installation, and **2 GB** for the database (``/var/lib/mongodb``)
+* **1 GB of free disk space** for the installation, and **2 GB** for the database (``/var/lib/mongodb``). See
+  [Recommended Hardware](hardware_requirements.html) for the CPU, memory and disk to use for your number of certificates
 * **Free ports** for the three services (you can choose others):
 
 | Service | Default port on Linux | On Windows |

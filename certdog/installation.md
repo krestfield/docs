@@ -31,7 +31,8 @@ Linux see [Linux Installation](linux_installation.html), and for Docker see [Get
 * **.NET Framework 4.8** (used by the Certdog service). It is part of Windows Server 2022 and later
 * **Visual C++ Redistributable 2015-2022 (x64)** (used by the database). If it is missing, the installer tells
   you; it is included in the package as ``install\VC_redist.x64.exe``
-* **2 GB of free disk space** on the drive you install to
+* **2 GB of free disk space** on the drive you install to, plus room for the database as it grows. See
+  [Recommended Hardware](hardware_requirements.html) for the CPU, memory and disk to use for your number of certificates
 * **Free ports** for the three services (you can choose others during the installation):
 
 | Service | Default port |

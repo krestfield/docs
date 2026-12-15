@@ -67,7 +67,7 @@ guides:
     url: /ezsign/hsm_support.html
     product: EzSign
   - title: Errors and Solutions
-    url: /certdog/errors%20v%20solutions.html
+    url: /certdog/errors-v-solutions.html
     product: Certdog
 support:
   title: Can't find what you need?

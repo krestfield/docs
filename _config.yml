@@ -4,6 +4,8 @@ plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
   - jekyll-seo-tag
+  # Old page addresses that redirect to a page's new one (redirect_from in a page's front matter)
+  - jekyll-redirect-from
 title: Krestfield Knowledge
 description: All product guides and documents
 color_scheme: krestfield

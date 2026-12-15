@@ -521,7 +521,7 @@ Select-String -Path "C:\certdog\mongodb\mongod.log" -Pattern '"s":"F"','"s":"E"'
 | ``"msg":"Waiting for connections"`` with ``"ssl":"off"`` | The database started OK without TLS |
 | ``"msg":"Waiting for connections"`` with ``"ssl":"on"`` | The database started OK but TLS is still enabled. Check the ``tls:`` section in ``mongod.cfg`` is fully commented out and that you edited the file used by the service |
 | ``"msg":"The provided SSL certificate is expired or not yet valid."`` | TLS is still enabled and the certificate has expired. The ``tls:`` section has not been commented out (or a different ``mongod.cfg`` is being used) |
-| ``"codeName":"InvalidSSLConfiguration"`` | TLS is enabled but the certificate file cannot be read. See [Database Fails to Start after SSL Configuration](errors%20v%20solutions.html) |
+| ``"codeName":"InvalidSSLConfiguration"`` | TLS is enabled but the certificate file cannot be read. See [Database Fails to Start after SSL Configuration](errors-v-solutions.html#database-fails-to-start-after-ssl-configuration) |
 | No new entries after a failed start | The database stopped before opening its log, usually because of a configuration error. Check that ``clusterAuthMode: x509`` is commented out and that the file has no tabs or indentation errors. Run the database from a console (step 3) to see the error |
 
 <u>Certdog logs: [certdog install]\logs\certdog.log and [certdog install]\tomcat\logs\catalina.YYYY-MM-DD.log</u>

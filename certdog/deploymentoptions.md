@@ -83,6 +83,8 @@ See [Using Certdog in RA Mode](certdog_ra_mode.html)
 
 Deployment of certdog is flexible in order to fit in with any environment, options are not limited to those mentioned above  
 
+For the CPU, memory and disk to give each server, see [Recommended Hardware](hardware_requirements.html)
+
 If you wish to discuss your requirements with us, drop us a line at 
 
 [support@krestfield.com](mailto:support@krestfield.com)

@@ -15,7 +15,9 @@ Every dashboard only counts the certificates you may see in the certificate list
 **My teams** and **Mine** buttons narrow it further: to the certificates of the teams you belong to, or to those you
 own. **Refresh** counts the figures again.
 
-From version 2.0, to keep the dashboards fast with very many certificates, certdog keeps each figure it counts for a short time (60 seconds by default). A figure up to 15 minutes old is shown straight away and counted again in the background, so a figure may be a few minutes behind. Click **Refresh** to count again and wait for the up-to-date figures
+From version 2.0, to keep the dashboards fast with very many certificates, certdog keeps each figure it counts. A figure up to 60 seconds old is shown as it is. One up to a day old is shown straight away and counted again in the background, so the next view has the new figures. Only the first view of a dashboard after certdog starts waits for a count. The "updated" time at the top of each dashboard is when its figures were counted. Click **Refresh** to count again and wait for the up-to-date figures
+
+Administrators can change these times in `application.properties`: `dashboard.cache.seconds` (default 60) and `dashboard.cache.stale-seconds` (default 86400, a day; 0 never shows a figure older than `dashboard.cache.seconds`)
 
 Most numbers, bars and rows are links: click one to open the certificate list showing those certificates.
 

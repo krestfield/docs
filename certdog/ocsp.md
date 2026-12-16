@@ -237,7 +237,7 @@ Note the following:
 
 2. Set **Signing Certificate From** to **External CA (Generate a CSR)**
 
-3. Enter the **CSR Subject DN**. This is the subject that will be requested for the signing certificate e.g. ``CN=Partner OCSP Signer,O=Example Partner,C=GB``. If it is left empty, ``CN=[Server Name]`` is used
+3. Enter the **CSR Subject DN**. This is the subject that will be requested for the signing certificate e.g. ``CN=Partner OCSP Signer,O=Example Partner,C=GB``. If it is left empty, ``CN=[Server Name]`` is used. Note that CAs such as AD CS may ignore this and issue based on Active Directory (server) details.
 
    <img src=".\images\ocsp_external_details.png" alt="External CA signing certificate details" style="zoom:80%;" />
 

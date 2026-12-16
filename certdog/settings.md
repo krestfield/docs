@@ -51,6 +51,8 @@ The settings can be viewed by selecting **Settings** then **General** (under **M
 
   * From version 2.0, this must be more than 0 for DN requests that have to wait before they are issued: requests held at a Microsoft CA for CA manager approval (see [here](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests waiting for approval at an upstream certdog (see [here](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). If it is 0, the key is not kept and the certificate issued will have no usable private key
 
+  * The same applies to DN requests held by an approval [Workflow](workflows.html): if this is 0 when the request is approved, the certificate is issued without a private key the user can download. See [Approved DN Requests With No Private Key](workflows.html#approved-dn-requests-with-no-private-key)
+
 * Mark Certificates as Expiring
 
   * From version 2.0. Active certificates are shown as *Expiring*, and coloured orange, in the certificates view and on the certificate details page when they are this many days or fewer from their expiry date. The default is 30, and it can be from 1 to 3650 days

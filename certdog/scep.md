@@ -66,7 +66,7 @@ Click **Add New SCEP Service**. From version 2.0 the form is in titled sections.
 
 * **Require POST for PKI Operations**. Reject PKI operations (certificate requests) sent with GET. Leave this off unless every device uses POST: several clients, including Cisco IOS and certmonger, only use GET. From version 2.0, new services accept GET by default
 * **Enforce Correct Content Type**. Reject requests that are not sent as ``application/x-pki-message``. Many devices send another content type, or none
-* **Enforce Correct Key Usage**. Reject requests signed with a certificate that is not allowed to sign (without the *digitalSignature* key usage)
+* **Enforce Correct Key Usage**. Reject requests signed with a certificate that is not allowed to sign (without the *digitalSignature* key usage). Leave this off for clients such as sscep, which sign their first request with a self-signed certificate that has no key usage extension. From version 2.0, new services have this off by default
 * **Respect Key Usage**. Encrypt the response to the device's certificate only if it allows key encipherment, otherwise encrypt with the challenge password
 * **Enforce Matching Certificate and Request**. Require a self-signed certificate that signs a request to have the same subject name as the request
 * **Return Issued Certificate Only**. From version 2.0. Return only the issued certificate, without the CA certificates. Needed by some clients, such as Jamf and Juniper devices

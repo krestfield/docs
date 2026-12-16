@@ -300,6 +300,18 @@ When this request is approved the Approval Status will change to *Approved* and 
 
 If the request is denied, the status will show *Denied* and the request will show relevant details.
 
+#### Approved DN Requests With No Private Key
+
+When a user requests a certificate with a DN (rather than a CSR), certdog generates the key pair for them. Without approval, the certificate and its key are offered for download (as a PKCS#12, JKS or PEM file) as soon as the certificate is issued. A request caught by a workflow is only issued when it is approved, by which time the user has left the request page, so the key can only be downloaded later, from the certificate's details. certdog keeps the key for this only for the **Private Key Retention Period** set in [Settings](settings.html)
+
+The default *Private Key Retention Period* is 0, meaning keys are never kept. If it is 0 when a DN request is approved, the certificate is issued but its private key is discarded: the user sees the certificate but there is no PKCS#12, JKS or PEM download, and the key cannot be recovered
+
+To fix this:
+
+* Set the **Private Key Retention Period** in [Settings](settings.html) to more than 0. The period starts when the certificate is issued (when the request is approved), so allow enough time for the user to download it after they are told it has been approved, e.g. 1440 minutes (1 day). Once the period has passed, the key is deleted
+* Ask the user to request the certificate again. A certificate issued without its key cannot be given one, so revoke it if it is not needed
+* Alternatively, where users can generate their own keys, have them request with a CSR. They keep their private key and only need the certificate, which is always available
+
 **Requests waiting at a CA or an upstream certdog**
 
 From version 2.0, *My Requests* also lists requests that were sent to a CA but are waiting there before being issued, with a status of *Pending CA Approval*. These are requests held at a Microsoft CA for CA manager approval (see [Create an ADCS Certificate Issuer](create_adcs_certificate_issuer.html#requests-that-require-ca-manager-approval)) and requests sent to a [Certdog Issuer](create_certdog_issuer.html) that are waiting for approval at the upstream certdog (see [Requests Waiting for Approval Upstream](create_certdog_issuer.html#requests-waiting-for-approval-upstream)). They are approved at the CA or the upstream certdog, not here

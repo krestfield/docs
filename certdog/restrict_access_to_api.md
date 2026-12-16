@@ -2,6 +2,7 @@
 layout: default
 title: Restrict Access to the API
 parent: Users & Security
+nav_order: 80
 grand_parent: Certdog
 ---
 

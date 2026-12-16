@@ -20,12 +20,12 @@ From the menu, select **Interfaces** and then choose **ACME**
 
 Click **Add New ACME Service**:
 
-![image-20261104125800398](./images/image-20261104125800398.png)
+<img src="./images/acme_add_service.png" alt="Create a New ACME Service" style="zoom:40%;" />
 
 * **Service Name**.  Enter a name. This can be anything to identify the service to the administrators. End users will not see this value
 * **Enabled**. This enables the service.  If this is un-checked clients will receive an error indicating that the service is disabled
 * **Base URL**. This will be pre-populated using the servers [System URL](post-Installation.html#set-the-system-url). If that value has not been set or you need to alter this value (e.g. if the URL that clients will access uses a DNS address or goes via some load-balancer etc.), then update it here
-* **Alias**. This is what will define the specific Directory URL for this service, that clients will initially target. It is simply appended to the URL to make it unique. It should not contain spaces
+* **Alias**. This is what will define the specific Directory URL for this service, that clients will initially target. It is simply appended to the URL to make it unique. It may contain only letters and numbers (no spaces, hyphens or other characters)
 * **Directory URL**. This is value will be calculated from the Base URL and Alias. This is the value should be provided to clients
 * **Local Certificate Issuer**. Choose from the drop down, the issuer from where certificates targeting this service should be issued  from
 * **API URL**. This will be pre-populated but should be the URL to the certdog API that will provide the certificates. If certdog is clustered then this may be different to what is automatically populated and should be updated manually
@@ -68,11 +68,11 @@ If all has been created correctly, you should be able to open a Browser and navi
 
 To edit a service, click the service and choose **View/Edit**:
 
-<img src=".\images\image-20260130093711174.png" alt="image-20260130093711174" style="zoom:67%;" />
+<img src="./images/acme_service_actions.png" alt="The ACME service actions" style="zoom:40%;" />
 
 The information previously entered will be displayed and can be edited. Note that if *Auto Generate Credentials* option was previously set, the created *Team* and *User* IDs will now be displayed and can be viewed:
 
-<img src=".\images\image-20260130093928572.png" alt="image-20260130093928572" style="zoom:67%;" />
+<img src="./images/acme_edit_service.png" alt="Editing an ACME Service" style="zoom:40%;" />
 
 Click **Update** to save the new settings
 
@@ -94,11 +94,13 @@ Click **Yes** to confirm
 
 To view the ACME accounts that have been created for the service, from the ACME menu, select the service and choose **Manage Accounts**:
 
-<img src=".\images\image-20260130105054907.png" alt="image-20260130105054907" style="zoom:67%;" />
+<img src="./images/acme_service_actions.png" alt="The ACME service actions" style="zoom:40%;" />
 
 All accounts will be displayed:
 
-<img src=".\images\image-20260130112207104.png" alt="image-20260130112207104" style="zoom:67%;" />
+<img src="./images/acme_accounts.png" alt="The ACME accounts of a service" style="zoom:40%;" />
+
+To revoke an account, select it and click **Revoke**
 
 The IP Address indicates the client IP address. The contact details are provided by the user when running the client. If EAB is used, the contact details are extract from the user that the initial EAB key are associated with (see External Account Binding below)
 
@@ -114,19 +116,19 @@ To enforce, from the ACME menu, select the service you wish to enforce EAB on, a
 
 Check the **External Account Binding Required** option and click **Update**
 
-<img src=".\images\image-20260130133023329.png" alt="image-20260130133023329" style="zoom:67%;" />
+<img src="./images/acme_eab_required.png" alt="External Account Binding Required" style="zoom:40%;" />
 
 Back on the ACME Services page, click on the same service and choose **Manage EABs**:
 
-<img src=".\images\image-20260130133619207.png" alt="image-20260130133619207" style="zoom:67%;" />
+<img src="./images/acme_service_actions.png" alt="The ACME service actions" style="zoom:40%;" />
 
 To add a new EAB, click **Add...**
 
-<img src=".\images\image-20260130133741622.png" alt="image-20260130133741622" style="zoom:67%;" />
+<img src="./images/acme_eab_add.png" alt="Choose the user for a new EAB key" style="zoom:40%;" />
 
-Search for and select the user this key is to be associated with and click **Create Key for User**:
+Search for and select the user this key is to be associated with and click **Create Key for User**, then **OK**:
 
-<img src=".\images\image-20260130134459512.png" alt="image-20260130134459512" style="zoom:67%;" />
+<img src="./images/acme_eab_created.png" alt="The new EAB MAC Key and KID" style="zoom:40%;" />
 
 The *EAB MAC Key* and *KID* will be displayed. Click to copy the values and securely transport to the user. Note: the EAB MAC Key can not be displayed again. If it is lost then the existing EAB must be deleted and the a new one created
 
@@ -136,9 +138,9 @@ The client will need to supply the *EAB MAC Key* and *KID* to their ACME client.
 
 From the ACME Services page, click on the service and choose **Manage EABs**:
 
-<img src=".\images\image-20260130133619207.png" alt="image-20260130133619207" style="zoom:67%;" />
+<img src="./images/acme_service_actions.png" alt="The ACME service actions" style="zoom:40%;" />
 
-Select the *KID* to delete and click **Delete**
+Select the key to delete and click **Delete**
 
 ## Troubleshooting
 

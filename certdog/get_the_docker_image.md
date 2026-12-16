@@ -5,6 +5,8 @@ parent: Containers & Kubernetes
 nav_order: 10
 grand_parent: Certdog
 keywords: ["docker", "container", "volume", "upgrade"]
+redirect_from:
+  - "/certdog/running_on_a_different_container.html"
 ---
 # Get the Docker Image
 

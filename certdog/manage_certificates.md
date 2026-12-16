@@ -2,6 +2,7 @@
 layout: default
 title: Managing Certdog's Own Certificates
 parent: Users & Security
+nav_order: 30
 grand_parent: Certdog
 keywords: ["manage-certs", "TLS certificate", "SSL certificate", "tomcatssl.p12", "dbssl.pem", "truststore.p12", "dbssltrust.jks", "trust store", "PKIX path building failed", "rollback"]
 ---

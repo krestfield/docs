@@ -18,6 +18,26 @@ To obtain further details, select **Settings > General** (under **Management**) 
 
 <img src=".\images\system_info.png" alt="image-20210111165904651" style="zoom:80%;" />
 
+### The VERSION File
+
+From version 2.0, each installation has a file called ``VERSION`` in its installation folder (e.g. ``C:\certdog\VERSION`` on Windows or ``/opt/certdog/VERSION`` on Linux). It holds the version of certdog installed, for example:
+
+```
+2.0.0
+```
+
+This can be read without logging in or starting certdog, for example by scripts and monitoring tools:
+
+```powershell
+Get-Content C:\certdog\VERSION
+```
+
+```bash
+cat /opt/certdog/VERSION
+```
+
+The installer and the upgrade script keep it up to date. On Windows, the version is also displayed in *Apps & features* (**Krestfield Certdog**). Installations of version 1.17 and earlier do not have this file
+
 ### Database Version
 
 Open a PowerShell window as Administrator and navigate to your installation folder  

@@ -26,20 +26,34 @@ Although a certificate cannot be altered. The information that Certdog associate
   * If the certificate is no longer required or created in error it may be deleted
   * Note that this will not revoke the certificate! It will only remove it from the local store. If CRL or OCSP is in use, revoke the certificate BEFORE deleting
 
-These options are available from the *Certificate Details* view (From **Certificates** in the left hand menu, click a **Certificate** then choose **More**)
+These options are available from the certificate's details page. From **Certificates** in the menu, click a certificate, then click **Full details** in the panel that opens (before version 2.0: click a **Certificate** then choose **More**)
 
-<img src=".\images\change_cert_details1.png" alt="Certificate Details" style="zoom:80%;" />
+<img src="./images/cert_details_page.png" alt="The certificate details page" style="zoom:40%;" />
 
-Click **Actions** to view the available options
+The **Ownership and monitoring** section shows the current owner, team and whether expiry is monitored
 
-If **Change Owner** or **Change Team** are selected you may select the new value from a drop down:
+### Owner, Team and Expiry Monitoring
 
-<img src=".\images\change_cert_details3.png" alt="Change Owner" style="zoom:80%;" />
+Click the **...** (more actions) button at the top right to view the available options:
+
+<img src="./images/cert_details_more_menu.png" alt="The more actions menu" style="zoom:50%;" />
+
+* **Stop monitoring expiry** (or **Monitor expiry**). Whether reminder emails are sent as this certificate nears expiry
+* **Change owner**. Choose the new owner
+* **Move to another team**. Choose the new team
+* **Revoke...** See [Revoking a Certificate](revoking_a_certificate.html)
+* **Delete...** Removes the certificate from certdog. This does not revoke it
+
+If **Change owner** or **Move to another team** are selected you may select the new value from a drop down, then click **Save**:
+
+<img src="./images/cert_details_change_owner.png" alt="Change owner" style="zoom:50%;" />
 
 Note that, if not an admin, you are restricted to selecting your team membership and only assigning to users in those teams 
 
-To update *Extra Information* or *Additional Emails*, as you begin typing in these fields a *Click to Update* button will appear. Click when the updates are complete. The changes will be saved
+### Notes and Extra Notification Emails
 
-<img src=".\images\extra_info_and_emails.png" alt="Extra Info" style="zoom:80%;" />
+To update the *Extra Information* (shown as **Notes**) or *Additional Emails* (shown as **Extra notification emails**), click the **Notes and alerts** tab. Make the changes, then click **Save notes** or **Save emails**
+
+<img src="./images/cert_details_notes.png" alt="Notes and alerts" style="zoom:40%;" />
 
 Remember to separate additional emails with commas. E.g. user1@krestfield.com,user2@krestfield.com

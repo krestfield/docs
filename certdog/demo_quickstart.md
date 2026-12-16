@@ -13,7 +13,7 @@ grand_parent: Certdog
 ## Pre-Requisites
 
 * An internet connection (as additional components may be downloaded)
-* .NET v4.8 runtime
+* .NET Framework 4.8 or later (needed by the certdog Windows service. It is included in Windows 11 and Windows Server 2022/2025; Windows Server 2019 needs it installing)
 * Administrator privileges  
 * Windows Server 2019/2022/2025
 * Windows 11
@@ -26,9 +26,7 @@ grand_parent: Certdog
 
 3. Unzip to a location on your drive e.g. if you unzip to ``C:\`` you will end up with a directory **C:\certdogfree** (but you can place this anywhere on your system)
 
-For RedHat install instructions, see the steps [here](https://krestfield.github.io/docs/certdog/redhat_install.html)
-
-For Debian install instructions, see the steps [here](https://krestfield.github.io/docs/certdog/debian_install.html)
+For Linux install instructions, see [Linux Installation](linux_installation.html)
 
 ## Installation
 
@@ -40,7 +38,7 @@ Open a PowerShell as **Administrator**, navigate to the **certdogfree\install** 
 
 Login with the *username* and *password* that will be displayed at the end of the installation
 
-Note that a default TLS certificate is configured for 127.0.0.1. You can issue a new TLS certificate to replace this or temporarily install the root from here: ``.\certdogfree\config\sslcerts\dbssl_root.cer`` 
+Note that the installation makes its own TLS certificate, issued by a root CA made for this installation, which your browser will not trust. You can replace it with a certificate from your own CA (see [Managing Certdog's Own Certificates](manage_certificates.html)) or, for a demo, trust the root from here: ``.\certdogfree\config\sslcerts\tls_root.cer`` (before version 2.0: ``dbssl_root.cer``, issued for 127.0.0.1)
 
 If you hit any issues, see the troubleshooting guide [here](install_troubleshooting.html)
 

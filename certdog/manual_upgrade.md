@@ -8,6 +8,11 @@ grand_parent: Certdog
 
 # Manually Upgrading Certdog
 
+> **For upgrades to versions before 2.0 only.** To upgrade to 2.0 or later, use the upgrade script: see
+> [Upgrading Certdog](upgrading.html). Copying the files below is not enough for 2.0, which also needs a newer Java,
+> new settings in ``application.properties`` and ``server.xml``, and a renamed trust store. The upgrade script
+> makes these changes for you
+
 To upgrade to a new version of Certdog you may 
 
 * Simply uninstall the old and install the new version

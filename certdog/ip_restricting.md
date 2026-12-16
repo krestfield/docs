@@ -2,6 +2,7 @@
 layout: default
 title: IP Restricting
 parent: Users & Security
+nav_order: 50
 grand_parent: Certdog
 ---
 

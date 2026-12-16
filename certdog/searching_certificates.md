@@ -107,10 +107,12 @@ The fields are grouped as follows:
 | Usage and policy | Key usage, Extended key usage, Certificate policy, Template |
 | Identifiers | Serial number, Thumbprint, Subject key identifier |
 | Dates | Issued (valid from), Expires (valid to), Import date, Revocation date, Last changed |
-| Status | Revocation reason, Revoked, Renewed, CA certificate, Root CA certificate, Private key held by certdog, Imported (not issued by certdog), Expiry tracked |
+| Status | Revocation reason, Revoked, Renewed, CA certificate, Root CA certificate, Private key held by certdog, Imported (not issued by certdog), Expiry tracked, Issued via |
 | Ownership | Owner, Extra info, Extra email address |
 
 For fields with only a few different values (such as Key algorithm, Extended key usage or Template), the values held in certdog are offered in a drop-down
+
+**Issued via** is how a certificate came into certdog, chosen from a drop-down: *ACME*, *EST*, *SCEP*, *API token*, *Signed-in user (UI or script)*, *certdog itself*, *Synced from a CA* or *Imported*. It is recorded for certificates stored from version 2.0, so older certificates have none: *is not equal to* finds those as well. It has no index, so it checks every certificate (see [Slow Conditions](#slow-conditions)); with many certificates, add a filter such as an issuer to narrow it down
 
 #### Operators
 

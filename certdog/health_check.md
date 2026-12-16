@@ -3,11 +3,11 @@ layout: default
 title: Health Check
 parent: Administration
 grand_parent: Certdog
-keywords: ["health check", "Test-CertdogHealth", "event log", "Certdog Health", "1002", "scheduled task", "certificate expiry", "disk space"]
+keywords: ["health check", "Test-CertdogHealth", "check-health.sh", "event log", "Certdog Health", "1002", "scheduled task", "syslog", "journalctl", "certdog-health", "Linux", "certificate expiry", "disk space"]
 ---
 # Health Check
 
-> From version: 2.0.0 (Windows)
+> From version: 2.0.0 (Windows and Linux)
 
 Certdog warns about the certificates it manages, but it cannot warn about the certificates it depends on itself.
 If its UI/API certificate or its database certificate expires, or the disk fills with logs, certdog may not start,
@@ -18,7 +18,7 @@ It checks:
 | | What is checked |
 |---|---|
 | **The database certificate** | The key file (from ``mongod.cfg``) exists and holds a certificate and its key, it is in date, it chains to its CA, and it is valid for the host name certdog connects to |
-| **The trust store** | ``config\sslcerts\truststore.p12`` opens and holds a certificate from the database certificate's chain, so that certdog trusts its database |
+| **The trust store** | ``config/sslcerts/truststore.p12`` opens and holds a certificate from the database certificate's chain, so that certdog trusts its database |
 | **The UI and API certificate** | For each TLS connector in Tomcat's ``server.xml``: the key store opens with its password, holds a key, and its certificates are in date |
 | **The running services** | The certificates the database and Tomcat are presenting, and whether they match the ones on disk (if not, a restart is needed to load the new one). Not checked at startup |
 | **Logs and disk** | The size of the database, certdog and Tomcat logs, and the free disk space |
@@ -26,10 +26,12 @@ It checks:
 A certificate that expires within 30 days is a **warning**, and within 7 days (or already expired) is **critical**.
 The result says how to replace it with [manage-certs](manage_certificates.html).
 
+On Linux, the health check runs each time certdog starts. See [On Linux](#on-linux).
+
 * TOC
 {:toc}
 
-## When it runs
+## When it runs (Windows)
 
 The health check runs by itself:
 
@@ -87,3 +89,61 @@ Every check is listed with its result: OK, INFO, WARNING or CRITICAL. Some usefu
 The exit code is 0 if everything is OK, 1 if there are warnings and 2 if anything is critical.
 
 ``Get-Help .\Test-CertdogHealth.ps1 -Full`` describes every option.
+
+## On Linux
+
+### When it runs
+
+The health check runs **each time certdog is started** with ``bin/start-certdog.sh``, just before certdog starts.
+That includes at boot, if certdog is started by a systemd service as described in
+[Linux Installation](linux_installation.html#starting-certdog-at-boot), and in a container. It checks the files: the database certificate, the trust store, the UI and
+API certificate, the logs and the free disk space. It never stops certdog from starting.
+
+A daily check is not set up on Linux yet.
+
+### The results: the system log
+
+Problems are shown when certdog is started, and written to ``logs/start.log`` and to the system log, with the tag
+**certdog-health**:
+
+| Priority | Meaning |
+|---|---|
+| info | Everything is OK |
+| warning | Something needs attention soon, e.g. a certificate expires within 30 days |
+| err | Something may stop certdog working, e.g. a certificate has expired or expires within 7 days |
+
+The first entry of each run is a summary (e.g. ``certdog health check: CRITICAL (certdog startup (start-certdog.sh)) -
+1 critical, 0 warning(s)``), followed by one entry for each problem, with the file it is about. To see them:
+
+```bash
+journalctl -t certdog-health
+```
+
+(or ``grep certdog-health /var/log/syslog`` where the system log is written to a file). To be told about problems,
+point your monitoring tool at entries with the tag ``certdog-health`` and the priority ``err`` (and ``warning`` if
+wanted).
+
+MongoDB's copy of the database key (in ``/etc/mongodb-certdog``) can usually only be read by root. The check never
+asks for a password, so it checks certdog's own copy, ``config/sslcerts/dbssl.pem``, instead (``manage-certs.sh``
+keeps the two the same).
+
+To start certdog without the check, set ``CERTDOG_SKIP_HEALTH_CHECK=1``.
+
+### Running it yourself
+
+Run ``bin/check-health.sh`` as the user certdog runs as, e.g. before an upgrade or when certdog will not start:
+
+```bash
+/opt/certdog/bin/check-health.sh
+```
+
+Every check is listed with its result: OK, INFO, WARNING or CRITICAL. Some useful options:
+
+| Option | |
+|---|---|
+| ``--problems-only`` | Show only the warnings and critical results |
+| ``--warning-days 60`` | Warn about certificates expiring within 60 days (default 30). ``--critical-days`` sets the other limit (default 7) |
+| ``--syslog`` | Also write the result to the system log |
+
+The exit code is 0 if everything is OK, 1 if there are warnings, 2 if anything is critical and 3 if the check could
+not be run. ``check-health.sh --help`` describes every option.

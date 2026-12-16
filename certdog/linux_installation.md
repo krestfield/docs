@@ -288,6 +288,8 @@ To see which ports are in use: ``sudo ss -tulpn``.
   log out. It will not start a second Certdog while one is running
 * ``shutdown-certdog.sh`` waits up to 25 seconds for Certdog to stop (or the number of seconds given, e.g.
   ``shutdown-certdog.sh 60``), then ends it and says so
+* Before starting Certdog, ``start-certdog.sh`` runs the [Health Check](health_check.html#on-linux), which reports
+  problems such as an expired certificate, or a disk filling up with logs. It never stops Certdog from starting
 
 The database, ``mongod``, is a system service, enabled to start at boot.
 

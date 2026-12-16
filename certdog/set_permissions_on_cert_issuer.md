@@ -13,7 +13,7 @@ A user that has permissions on an issuer is able to request and revoke certifica
 
 You must be an Administrator (or have a role that permits managing teams e.g. *User Manager*) to perform this step. If you are not then you must request that an Administrator update your account with the required permissions, as detailed below
 
-Permissions on Certificate Issuers are granted via Teams. There are two options to gain the required permissions:
+Permissions on Certificate Issuers are granted via Teams. There are three options to gain the required permissions:
 
 1. Add the user to a Team that already has the required *Certificate Issuer* configured
 
@@ -25,14 +25,14 @@ Permissions on Certificate Issuers are granted via Teams. There are two options 
 
 3. Update an existing Team to include the Certificate Issuer, then add the user to this team. Details on this are below:
 
-Click **Teams** from the menu
+From the menu select **Users & Access**, then **Teams** (before version 2.0: **Teams**)
 
-<img src=".\images\teams3.png" alt="image-20210223091633663" style="zoom:67%;" />
+Click on the *team* you wish to update and click **View/Edit**
 
-Click on the *team* you wish to update and click **Edit**
+<img src="./images/teams_list_actions.png" alt="The Teams list" style="zoom:40%;" />
 
-<img src=".\images\teams4.png" alt="image-20210223091803503" style="zoom:67%;" />
+Select the required **Certificate Issuers** in the *Permitted Certificate Issuers* section and click **Update**
 
-Select the required **Certificate Issuers** from the *Permitted Certificate Issuers* section and click **Update**
+<img src="./images/teams_edit_issuers.png" alt="Permitted Certificate Issuers when editing a team" style="zoom:40%;" />
 
-Now any members of this team will be able to manage certificates for the certificate issuers chosen. What they can do with those certificates (e.g. request, renew or revoke) is determined by the team's [Roles](roles.html)  
+Now any members of this team will be able to manage certificates for the certificate issuers chosen. What they can do with those certificates (e.g. request, renew or revoke) is determined by the team's [Roles](roles.html). The *Effective permissions* panel shows what the team's roles allow

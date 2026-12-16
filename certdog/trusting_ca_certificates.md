@@ -39,6 +39,8 @@ A **global administrator** can download a script that makes the computer they ar
 * **Certificate Issuers**: choose the issuer, then **Trust on my computer**. This trusts the issuer's CA certificates
 * **A CA certificate's details**: open the **...** (more actions) menu, then **Trust on my computer...**
 
+<img src="./images/trust_on_my_computer_button.png" alt="Trust on my computer on the Certificate Issuers page" style="zoom:40%;" />
+
 certdog never changes any computer's trusted certificates itself, including the server it runs on. It only provides the script, which you run yourself
 
 <img src="./images/trust_on_my_computer_dialog.png" alt="The Trust on my computer dialog" style="zoom:80%;" />

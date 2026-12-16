@@ -56,6 +56,10 @@ The following settings are available for each OCSP Server
 * Enabled
   * If not enabled the OCSP server will not process any OCSP requests. Unauthorized will be returned
 
+While a required setting has not been given, the **Add** (or **Update**) button is disabled and the missing settings are listed next to it, for example:
+
+<img src=".\images\ocsp_still_required.png" alt="Still required" style="zoom:80%;" />
+
 <u>Status Source Location</u>
 
 This is where the information about the certificate status (good or revoked) will be obtained. Options are to retrieve from the internal database (for local CAs) or from CRL files
@@ -86,16 +90,18 @@ If you choose this option you must then set the following options
 
 * CRL Filename
 
-  The full path to the CRL file. The file that must be located on the server hosting certdog (not your local machine)
+  The full path to the CRL file e.g. ``C:\CRLs\issuingca.crl``. The file must be located on the server hosting certdog (not your local machine). It is read again every refresh period, so it can be kept up to date by copying the latest CRL over it
+
+  Click **Check** to check the file on the certdog server. The CRL's issuer, This Update and Next Update times and the number of revoked certificates are shown. Problems are reported, such as a file that does not exist or is not a CRL (PEM or DER), or a CRL that has expired. If the **CA Certificate** has been chosen, the CRL is also checked to have been signed by that CA
+
+  <img src=".\images\ocsp_crl_check.png" alt="Checking the CRL file" style="zoom:80%;" />
 
 * Refresh Every
 
   The period at which to re-read the file to get up to date information. Note, the OCSP server will also automatically re-read the CRL when it expires
 * CA Certificate
 
-  The certificate of the CA that this OCSP server is providing information for
-
-  Click Browse.. to navigate to this certificate. This file can be uploaded from your local machine and does not need to reside on the certdog server
+  The certificate of the CA that this OCSP server is providing information for (the CA that issued the CRL). See [CA Certificate](#ca-certificate) below
 
 **CRL URL**
 
@@ -113,9 +119,23 @@ If you choose this option you must then set the following options
 
 * CA Certificate
 
-  The certificate of the CA that this OCSP server is providing information for
+  The certificate of the CA that this OCSP server is providing information for (the CA that issued the CRL). See [CA Certificate](#ca-certificate) below
 
-  Click Browse.. to navigate to this certificate. This file can be uploaded from your local machine and does not need to reside on the certdog server
+#### CA Certificate
+
+The CA Certificate is required when the status comes from a CRL (**Local CRL File** or **CRL URL**), whether the signing certificate is from a Managed or External CA. The OCSP server only answers requests for certificates issued by this CA. While it has not been chosen, this is shown under it:
+
+<img src=".\images\ocsp_ca_certificate_required.png" alt="CA Certificate required" style="zoom:80%;" />
+
+Click **Choose CA Certificate** and then either:
+
+* **Paste PEM** - paste the certificate (PEM) and click **Add**
+* **Upload file** - choose a PEM or DER certificate file from your local machine. It does not need to reside on the certdog server
+* **From certdog** - choose a CA certificate that certdog already holds
+
+<img src=".\images\ocsp_ca_certificate_chooser.png" alt="Choosing the CA Certificate" style="zoom:80%;" />
+
+Once chosen, the certificate's subject, issuer and expiry are shown. Click **Download** to save it, or **Remove** to choose a different one
 
 <u>Signing Certificate Details</u>
 
@@ -211,7 +231,7 @@ Note the following:
 
 <u>Generating the CSR</u>
 
-1. Add a new OCSP server (or edit an existing one) and set the **Status Source Location** to **Local CRL File** or **CRL URL**, and upload the **CA Certificate**
+1. Add a new OCSP server (or edit an existing one) and set the **Status Source Location** to **Local CRL File** or **CRL URL**, and choose the **CA Certificate** (see [CA Certificate](#ca-certificate))
 
    <img src=".\images\ocsp_external_status.png" alt="Status source for an External CA" style="zoom:80%;" />
 
@@ -221,7 +241,7 @@ Note the following:
 
    <img src=".\images\ocsp_external_details.png" alt="External CA signing certificate details" style="zoom:80%;" />
 
-4. Click **Generate CSR**. The OCSP server settings are saved (for a new server, the server is added), a key is generated in the Key Store and the CSR is displayed
+4. Click **Generate CSR**. The OCSP server settings are saved (for a new server, the server is added), a key is generated in the Key Store and the CSR is displayed. **Generate CSR** is disabled until the required settings have been given, which are listed under it
 
    <img src=".\images\ocsp_external_csr.png" alt="Generated CSR" style="zoom:80%;" />
 
@@ -241,7 +261,7 @@ The CSR remains on the OCSP server's page until a certificate is accepted, so yo
    * The certificate on its own, or
    * A PKCS#7 (``.p7b``) containing the certificate and its chain
 
-   PEM (base64) and DER (binary) encodings are both accepted
+   PEM (base64) and DER (binary) encodings are both accepted, as is a file holding the certificate's base64 without the ``-----BEGIN CERTIFICATE-----`` lines. Certificates issued by ML-DSA CAs are supported
 
 2. The certificate is checked and its details shown. It must be for the key generated with the CSR, and must not have expired
 

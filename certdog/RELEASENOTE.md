@@ -47,6 +47,17 @@ Web: [https://www.krestfield.com](https://www.krestfield.com)
 * Each installation makes its own TLS certificates, and the manage-certs script shows and replaces them and changes what certdog trusts.
 * Health check. A daily Scheduled Task checks certdog's own certificates, logs and disk space, and writes the results to the event log.
 * Revocation monitor checks are also written to certdogrevmon.log, for tools such as Splunk.
+* Faster searching. More database indexes, so searches (including key algorithm, key size, curve and CA certificate conditions) stay fast at a million certificates.
+* Certificate expiry reminders also appear under the notification bell: one summary per owner each day, linking to their expiring certificates. Users can switch these off on their Profile, and administrators in Settings. An optional daily summary email can replace one email per certificate.
+* A daily expiry check missed while certdog was stopped (for example, a server switched off overnight) is run when certdog starts again.
+* Search by how a certificate came into certdog (Issued via: ACME, EST, SCEP, API token, signed-in user, synced from a CA or imported).
+* OCSP: check a Local CRL File status source, choose the CA certificate from a list, and ML-DSA CAs are supported.
+* SCEP: Enforce Correct Key Usage is off for new services, for compatibility with sscep. Existing services are unchanged.
+* Improved single sign-on (OAuth) setup script. configure-oauth.ps1 writes the UI and API settings, checks the identity provider, and can check or disable an existing setup. Linux has the same in configure-oauth.sh.
+* Credential drop-downs have a shortcut to add a new credential.
+* Many console improvements: lists in one style, buttons of equal size and clearer forms throughout.
+* New installations no longer include the legacy ADCS Driver. Upgrades keep it where it is installed.
+* API: a request that is invalid or refused now returns a 4xx status (400, 404, 409 or 422) instead of 206.
 
 **Security Updates**
 

@@ -2,6 +2,7 @@
 layout: default
 title: Updating the Database SSL Certificate
 parent: Users & Security
+nav_order: 110
 grand_parent: Certdog
 ---
 

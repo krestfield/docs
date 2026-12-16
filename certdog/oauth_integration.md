@@ -2,6 +2,7 @@
 layout: default
 title: OAuth 2.0 and OIDC Integration
 parent: Users & Security
+nav_order: 70
 grand_parent: Certdog
 keywords: ["SSO", "single sign-on", "OpenID Connect"]
 ---

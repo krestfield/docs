@@ -3,7 +3,7 @@ layout: default
 title: Key Stores
 parent: Certificate Issuers
 grand_parent: Certdog
-keywords: ["HSM", "Hardware Security Module", "PKCS11", "Entrust nShield"]
+keywords: ["HSM", "Hardware Security Module", "PKCS11", "Entrust nShield", "YubiHSM", "Crypto4A"]
 ---
 # Key Stores
 
@@ -22,6 +22,8 @@ Key Stores can be one of the following types:
     * nCipher
     * Utimaco
     * AWS Cloud HSM
+    * YubiHSM 2 (see [YubiHSM 2 Configuration](certdog_yubihsm_setup.html))
+    * Crypto4A
 * [Google KMS](#google-kms)
   * A key ring in Google Cloud may be used for key storage. Again, Certdog enforces HSM protection for these keys
 

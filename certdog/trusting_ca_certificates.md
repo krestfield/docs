@@ -41,6 +41,8 @@ A **global administrator** can download a script that makes the computer they ar
 
 certdog never changes any computer's trusted certificates itself, including the server it runs on. It only provides the script, which you run yourself
 
+<img src="./images/trust_on_my_computer_dialog.png" alt="The Trust on my computer dialog" style="zoom:80%;" />
+
 In the dialog, choose your computer's system: **Windows**, **macOS** or **Linux**. certdog picks the one your browser runs on where it can tell, and you can choose another if the script is for a different computer. The dialog says how to run the script on that system. Click **Download script** and save it
 
 * **Windows**: run it from a PowerShell started with **Run as administrator**:

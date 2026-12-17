@@ -171,7 +171,7 @@ scripts.allowed.processors.shell=sh,bash,/bin/sh,/bin/bash,/usr/bin/sh,/usr/bin/
 scripts.allowed.paths=
 ```
 
-When these are not set, the defaults shown above are used: the usual PowerShell and shell interpreters, by name and in their standard locations, and only certdog's own *scripts* folder (which holds the default *scripts/work*). A folder inside an allowed folder is allowed too. A relative folder is relative to the certdog folder. In ``application.properties``, a backslash must be written as two (``C:\\tools``). Restart certdog after changing them
+These, and the settings below, can only be changed in ``application.properties``. When these are not set, the defaults shown above are used: the usual PowerShell and shell interpreters, by name and in their standard locations, and only certdog's own *scripts* folder (which holds the default *scripts/work*). A folder inside an allowed folder is allowed too. A relative folder is relative to the certdog folder. In ``application.properties``, a backslash must be written as two (``C:\\tools``). Restart certdog after changing them
 
 * On the Settings page, the processors are chosen from a list of the allowed interpreters, and the folders that scripts may be written to are shown under *Script Path*. A value that is not allowed is refused when the settings are saved
 * The limits are also checked every time a script is written or run. A processor or folder that is not allowed (e.g. one set before upgrading to version 2.0) is never used: the script does not run, and an error is logged saying how to fix it. certdog also logs a warning when it starts if the saved settings are not allowed
@@ -180,6 +180,116 @@ When these are not set, the defaults shown above are used: the usual PowerShell 
 <img src="./images/settings_script_processors.png" alt="A PowerShell processor that is not allowed" style="zoom:40%;" />
 
 A change to the processors or the script path is logged, and sent as a notification to the users who manage scripts
+
+### Turning Scripts Off
+
+If scripts are not used, they can be turned off completely in ``application.properties``:
+
+```
+scripts.enabled=false
+```
+
+Restart certdog after changing it. While scripts are off:
+
+* No script runs, from a workflow or a scheduled task. Each script that would have run is logged as not run
+* A workflow that uses a script as an approval (*Use as Approval*) **rejects** the requests it matches, as the script cannot approve them
+* Scripts cannot be added, changed or restored to a version. They can still be viewed and deleted, and their history seen
+* The Scripts pages say that scripts are turned off, and **Add New Script** is disabled:
+
+<img src="./images/scripts_disabled.png" alt="Scripts turned off" style="zoom:40%;" />
+
+The default is ``true`` (scripts on). New installations, and upgrades to version 2.0, add ``scripts.enabled=true`` to ``application.properties`` so it is easy to find
+
+### Signed Scripts
+
+Scripts can be required to be signed, so that only scripts signed by someone you trust run, whoever uploads them:
+
+```
+scripts.signing.required=true
+scripts.signing.trustedcerts=config/script-signers.pem
+```
+
+``scripts.signing.trustedcerts`` is a file of the certificates scripts may be signed with, or of the CAs that issue them, in PEM format. A relative path is relative to the certdog folder; ``config/script-signers.pem`` is used if it is not set. Restart certdog after changing ``scripts.signing.required`` (a change to the trusted signers file is picked up without a restart). The default for ``scripts.signing.required`` is ``false``. New installations, and upgrades to version 2.0, add ``scripts.signing.required=false`` to ``application.properties``, and list ``scripts.signing.trustedcerts`` commented out
+
+#### Which certificate to sign with
+
+The signing certificate must be trusted **by certdog**, through the trusted signers file, not by the Windows or Linux certificate store of the server. This is because:
+
+* certdog checks the signature itself, before a script is saved and every time it runs, for PowerShell and Shell scripts alike, on Windows and Linux. The operating system's trust (e.g. PowerShell's execution policy) does not cover Shell scripts or Linux, and would trust every certificate the server trusts for any purpose
+* The file is on the server, so only someone with access to the server can change who may sign scripts. It is not kept in the database or set in the console, so a certdog administrator (or someone who can change the database) cannot add a signer of their own
+
+The signing certificate must:
+
+* Be one of the certificates in the trusted signers file, or be issued (directly, or through intermediate CAs) by one of them. Intermediate CA certificates can be in the file, or included in the signature
+* Have the *Code Signing* extended key usage (and, if it has a key usage extension, *Digital Signature*)
+* Be valid when the script is uploaded. After that, the script keeps running when the certificate expires (as signed code usually does), but stops running if the certificate, or its CA, is removed from the trusted signers file
+
+Revocation of the signing certificate is not checked. To stop the scripts signed by a certificate running, remove it (or its CA) from the trusted signers file. A code signing certificate can be issued by a certdog issuer, for example from a dedicated *Script Signing* CA whose certificate is put in the trusted signers file
+
+#### How to sign a script
+
+A script is signed with a **detached CMS (PKCS#7) signature** of the script file, in PEM (or Base64). Sign the file exactly as it will be uploaded. A signature made over the same text with Windows (CRLF) or Unix (LF) line endings, with or without a UTF-8 byte order mark, is accepted too, as these can change between signing and uploading
+
+With OpenSSL:
+
+```
+openssl cms -sign -binary -in notify.ps1 -signer signer.pem -inkey signer.key -outform PEM -out notify.ps1.p7s
+```
+
+With PowerShell (Windows PowerShell 5.1 or PowerShell 7), using a code signing certificate in the Windows certificate store (it can be on a smart card):
+
+```powershell
+# Signs a script for certdog: a detached CMS (PKCS#7) signature of the file, saved as notify.ps1.p7s
+Add-Type -AssemblyName System.Security
+$file = "C:\scripts\notify.ps1"
+$cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Select-Object -First 1
+$content = New-Object System.Security.Cryptography.Pkcs.ContentInfo (,[System.IO.File]::ReadAllBytes($file))
+$cms = New-Object System.Security.Cryptography.Pkcs.SignedCms $content, $true
+$signer = New-Object System.Security.Cryptography.Pkcs.CmsSigner $cert
+$signer.IncludeOption = [System.Security.Cryptography.X509Certificates.X509IncludeOption]::EndCertOnly
+$null = $signer.SignedAttributes.Add((New-Object System.Security.Cryptography.Pkcs.Pkcs9SigningTime))
+$cms.ComputeSignature($signer)
+$pem = "-----BEGIN CMS-----`n" + [Convert]::ToBase64String($cms.Encode(), 'InsertLineBreaks') + "`n-----END CMS-----"
+Set-Content -Path "$file.p7s" -Value $pem
+```
+
+Choose the signing certificate with ``Get-ChildItem Cert:\CurrentUser\My\<thumbprint>`` if there is more than one. Use ``X509IncludeOption.WholeChain`` instead of ``EndCertOnly`` to include the intermediate CA certificates in the signature
+
+#### Uploading a signed script
+
+When adding or editing a script, choose the script and then its signature with **Signature**. The signature is checked when the script is saved: if it is not accepted the script is not saved, and the reason is shown (e.g. the script was changed after it was signed, or the signer is not trusted). When it is accepted, who signed it is shown:
+
+<img src="./images/scripts_signing_edit.png" alt="A signed script" style="zoom:40%;" />
+
+* **Changing a signed script** needs a signature of the new content. Upload it with the change. A change without one is refused while signatures are required (when they are not, the old signature is removed, as it no longer matches)
+* **Renaming** a script, or changing its description, keeps its signature
+* **Restoring** a version restores its signature too. An unsigned version cannot be restored while signatures are required
+* A signature can be uploaded while signatures are not required. It is checked if there are trusted signers (and refused if it is not accepted); otherwise it is kept unchecked
+
+The Scripts list shows which scripts are signed. While signatures are required it also shows which are not (they will not run), and says who scripts must be signed by:
+
+<img src="./images/scripts_signing_list.png" alt="Signed and unsigned scripts" style="zoom:40%;" />
+
+#### When scripts run
+
+While ``scripts.signing.required=true``, the signature of a script is checked again every time it runs. A script does not run (and an error is logged saying why) if:
+
+* It is not signed, e.g. it was added before signatures were required. Upload a signature for it
+* Its content no longer matches its signature (e.g. it was changed in the database)
+* Its signer, or the signer's CA, is no longer in the trusted signers file
+* The trusted signers file cannot be read. certdog also logs an error when it starts in this case, and a warning saying how many scripts are not signed
+
+As when scripts are off, a workflow that uses a script that does not run as an approval rejects the requests it matches
+
+#### Turning on signatures for existing scripts
+
+1. Create the trusted signers file (e.g. ``config/script-signers.pem``) with the certificates (or CA certificates) scripts will be signed with
+2. While ``scripts.signing.required`` is still ``false``, sign each script and upload its signature (edit the script and choose the signature). The Scripts list shows each as *Signed* once its signature is accepted
+3. Set ``scripts.signing.required=true`` and restart certdog. Any script that is not signed is shown as *Unsigned* and will not run
+
+### The API Token Given to Scripts
+
+When a workflow or task passes ``[APITOKEN]`` to a script, certdog creates an API token for the run and puts it in the script's arguments. The token only lasts as long as the script can run, is revoked as soon as the script ends, and is replaced by ``[APITOKEN]`` wherever certdog logs the command or the script's output. Because it is an argument, it can be seen in the server's process list while the script runs (and by process auditing that records command lines). Moving it elsewhere would mean changing every script that takes it as a parameter, so it is unchanged in this version
 
 ### Notes on Developing Scripts
 

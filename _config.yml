@@ -30,3 +30,6 @@ gh_edit_branch: "gh-pages"
 
 # Code blocks get a copy button
 enable_copy_code_button: true
+
+# GoatCounter analytics (no cookies): dashboard at https://krestfield-docs.goatcounter.com
+goatcounter: krestfield-docs

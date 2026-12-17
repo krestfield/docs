@@ -39,7 +39,7 @@ The following information must then be entered:
 
 * **Description**. Enter a description (optional)
 
-* **Script Type**. Choose either Shell or PowerShell. This determines what the script will be run with. In the [Settings](settings.html) menu, there are entries for *PowerShell Processor* and *Shell Processor* which are set to *powershell.exe* and *sh* by default, but these can be updated if required
+* **Script Type**. Choose either Shell or PowerShell. This determines what the script will be run with. In the [Settings](settings.html) menu, there are entries for *PowerShell Processor* and *Shell Processor* which are set to *powershell.exe* and *sh* by default, but these can be updated if required. From version 2.0 they can only be set to the interpreters allowed in application.properties (see [Script Security](#script-security))
 
 * **Upload Script**. If the script resides on disk, click **Choose file** to navigate to this script, alternatively the script can be typed/pasted in to the *Script* section
 
@@ -50,6 +50,8 @@ The following information must then be entered:
 Click **Add**
 
 The script will now be available as an optional script in [Workflows](workflows.html) and [Tasks](tasks.html)
+
+From version 2.0, adding a script is recorded as version 1 of its [history](#script-history), written to the logs, and the users who manage scripts are notified
 
 ### Logging
 
@@ -72,11 +74,21 @@ Would result in the following log entries in the text logs:
 ------------------------------------------------
 ```
 
-The log entries available via the UI (and API) contain fewer details (not the script output), to avoid clutter. E.g.
+The log entries available via the UI (and API) contain fewer details (not the script output), to avoid clutter
+
+From version 2.0, every run of a script is also logged at INFO level, so it can be found in [Search Logs](logs.html) at the default log level. Each run gives the script, its version and the SHA-256 hash of its content (to match the run to a version in its [history](#script-history)), what started it, and the user an API token was given for (if any). How the run ended is logged too: at INFO if the script exited with 0, otherwise at WARN (including when it timed out). E.g.
 
 ```
-2026-07-02 10:03:00 Running Task 'Import from ADCS'.
-2026-07-02 10:03:00 Running script 'Import from ADCS'. Command: powershell.exe -File C:\certdog\scripts\57892009024066169511.ps1 -apiToken [APITOKEN] -apiUrl https://cd.cromer.org/certdog/api/
+2026-12-17 10:03:00 Running script 'Import from ADCS' (ID 6762a0c1e4b0a1f2c3d4e5f6, version 3, content SHA-256 Q2xkZ2Z5ZW5qa2xtbm9wcXJzdHV2d3h5ejEyMzQ1Ng==) for scheduled task 'Import from ADCS'. An API token was given for user 'svc-import'
+2026-12-17 10:03:00 Script 'Import from ADCS' (ID 6762a0c1e4b0a1f2c3d4e5f6) for scheduled task 'Import from ADCS' exited with code 0 after 0.3 seconds
+```
+
+The script's output is still only written to the text log, as it can be long and may hold information that should not be shown in the console. The API token given to the script is removed from the output before it is logged
+
+Each change to a script (added, changed, restored or deleted) is logged at INFO level too, with who made it and the hash of the content before and after. E.g.
+
+```
+2026-12-17 09:41:12 Script 'Notify Owner' (ID 6762a0c1e4b0a1f2c3d4e5f7) was changed by user 'rpatel'. Now version 3. Changed: Content. Content SHA-256 was YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXo=, now Q2xkZ2Z5ZW5qa2xtbm9wcXJzdHV2d3h5ejEyMzQ1Ng==
 ```
 
 ### Editing/Deleting Scripts
@@ -96,6 +108,78 @@ To delete, click **Delete**. To edit click **View/Edit**:
 The script may be edited directly in the *Script* section or a new script uploaded.
 
 When done, click **Update**
+
+From version 2.0 the page shows the script's current version (e.g. *Version 3*), and **View History** opens its [history](#script-history). Each update that changes something is recorded as a new version, logged, and notified to the users who manage scripts. A deleted script's history is kept, and can be seen from **Deleted Scripts** on the Scripts page
+
+## Script History
+
+> This feature is available from Certdog 2.0
+
+Scripts run code on the certdog server, so certdog keeps a record of every change to them. Each time a script is added, changed (its content, type, name or description), restored to an earlier version or deleted, a new version is kept in the script's history, with who made the change and when. Versions are never changed or removed, so the history stays after a script is deleted
+
+Scripts that were added before version 2.0 are given a version 1, holding their content at the time of the upgrade, when certdog first starts. Their earlier history is not known
+
+To see a script's history, select **Scripts** from the menu, click the script and choose **History**:
+
+<img src="./images/scripts_list_history.png" alt="The History option of a script" style="zoom:40%;" />
+
+The Scripts list also shows each script's current version and the start of the hash of its content
+
+The versions are listed, newest first. Each shows what happened (*Added*, *Changed*, *Restored*, *Deleted* or *Recorded* for a script that existed before version 2.0), what changed, who made the change and when, and the start of the hash of its content. The current version is marked *Current*. Click a version to see its details and options:
+
+<img src="./images/scripts_history.png" alt="A script's history" style="zoom:40%;" />
+
+* **View**. Shows the content of that version
+* **Compare**. Shows what changed in the content since the version before it, line by line. Lines added are shown in green and lines removed in red:
+
+  <img src="./images/scripts_history_compare.png" alt="Comparing two versions of a script" style="zoom:40%;" />
+
+* **Restore**. Sets the content (and type) of the script back to that of this version. The script's name and description are not changed. This is a change like any other: it is recorded as a new version (*Restored*, saying which version was restored), logged, and the users who manage scripts are notified:
+
+  <img src="./images/scripts_history_restore.png" alt="Restoring a version of a script" style="zoom:40%;" />
+
+  *Restore* is not offered for the version the script already has, or for a deleted script
+
+### Deleted Scripts
+
+When a script is deleted, its history is kept, including the content it had when it was deleted. To see deleted scripts, click **Deleted Scripts** on the Scripts page. Click a script to see its history:
+
+<img src="./images/scripts_deleted.png" alt="Deleted scripts" style="zoom:40%;" />
+
+A deleted script cannot be restored to a version. To use it again, view a version and add its content as a new script
+
+### Notifications
+
+Each change to a script (and to the script settings, see [Script Security](#script-security)) is sent as a notification (the bell at the top of the console) to the users who can manage scripts: Global Admins, and any user whose roles allow adding, changing, deleting or restoring scripts. The user who made the change is told too, so if their account was misused they see it. Changes to a script's content are shown as warnings; changes to only its name or description as information. Clicking the notification opens the script's history
+
+### Who Can See the History
+
+Seeing a script's history needs ``GET /admin/script/{id}/versions`` (and ``GET /admin/script/{id}/versions/{version}``), restoring a version needs ``POST /admin/script/{id}/versions/{version}/restore``, and listing the deleted scripts needs ``GET /admin/script/deleted``. Global Admins and the *Automation Manager* common role have these. A role of your own that was created from *Automation Manager* before version 2.0 does not have them until they are added (see [Roles](roles.html))
+
+## Script Security
+
+> This feature is available from Certdog 2.0
+
+The *PowerShell Processor*, *Shell Processor* and *Script Path* [settings](settings.html) decide which program runs scripts, and where certdog writes script files. As a user who can change the Settings could otherwise set these to any program or folder, from version 2.0 they can only be set to what is allowed in ``application.properties``, which only someone with access to the certdog server can change:
+
+```
+# The interpreters allowed for PowerShell scripts, and for Shell scripts (comma separated)
+scripts.allowed.processors.powershell=powershell.exe,powershell,pwsh,pwsh.exe,C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe,C:\\Program Files\\PowerShell\\7\\pwsh.exe,/usr/bin/pwsh,/usr/local/bin/pwsh,/opt/microsoft/powershell/7/pwsh
+scripts.allowed.processors.shell=sh,bash,/bin/sh,/bin/bash,/usr/bin/sh,/usr/bin/bash
+
+# Other folders scripts may be written to (comma separated). certdog's own scripts folder is always allowed
+scripts.allowed.paths=
+```
+
+When these are not set, the defaults shown above are used: the usual PowerShell and shell interpreters, by name and in their standard locations, and only certdog's own *scripts* folder (which holds the default *scripts/work*). A folder inside an allowed folder is allowed too. A relative folder is relative to the certdog folder. In ``application.properties``, a backslash must be written as two (``C:\\tools``). Restart certdog after changing them
+
+* On the Settings page, the processors are chosen from a list of the allowed interpreters, and the folders that scripts may be written to are shown under *Script Path*. A value that is not allowed is refused when the settings are saved
+* The limits are also checked every time a script is written or run. A processor or folder that is not allowed (e.g. one set before upgrading to version 2.0) is never used: the script does not run, and an error is logged saying how to fix it. certdog also logs a warning when it starts if the saved settings are not allowed
+* If a processor set before the upgrade is not allowed, it is shown on the Settings page marked *(not allowed)*. Choose an allowed one, or add it to ``application.properties`` and restart certdog:
+
+<img src="./images/settings_script_processors.png" alt="A PowerShell processor that is not allowed" style="zoom:40%;" />
+
+A change to the processors or the script path is logged, and sent as a notification to the users who manage scripts
 
 ### Notes on Developing Scripts
 

@@ -54,6 +54,7 @@ Web: [https://www.krestfield.com](https://www.krestfield.com)
 * OCSP: check a Local CRL File status source, choose the CA certificate from a list, and ML-DSA CAs are supported.
 * SCEP: Enforce Correct Key Usage is off for new services, for compatibility with sscep. Existing services are unchanged.
 * ACME: certificates requested through an account created with an EAB key record the user the key was created for (Requested on behalf of), in their details, history and the logs. The certificate is still owned by the ACME service's account. The EAB keys page shows a new key once, with click to copy and a CSV download, and the service form has Use system URL buttons.
+* Scripts: every version of a script is kept (also after it is deleted) and can be viewed, compared and restored. Each change and each run is logged, and the users who manage scripts are notified of changes. The script interpreters and folder can only be set to those allowed in application.properties.
 * Improved single sign-on (OAuth) setup script. configure-oauth.ps1 writes the UI and API settings, checks the identity provider, and can check or disable an existing setup. Linux has the same in configure-oauth.sh.
 * Credential drop-downs have a shortcut to add a new credential.
 * Many console improvements: lists in one style, buttons of equal size and clearer forms throughout.

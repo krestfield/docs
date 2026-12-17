@@ -186,6 +186,10 @@ Click the key to delete. Its details are shown, with a **Delete** button:
 
 Click **Delete** and confirm. The key can then no longer be used to create new ACME accounts. ACME accounts already created with the key are not affected and can still be used (revoke them from **Manage Accounts** if needed), but their certificates will no longer record the user
 
+## Letting a Department Manage Its Certificates
+
+Certificates issued through an ACME service belong to the service's team and are owned by the service's user, so by default only administrators can see and revoke them. To let the people the service was set up for (e.g. a department) find and revoke these certificates themselves, in the console or with the REST API or PowerShell, without changing the global settings, see [Managing Certificates Issued Through EST, SCEP and ACME](managing_interface_certificates.html)
+
 ## Troubleshooting
 
 When using ACME clients such as certbot and win-acme they require that the server end point (the certdog ACME server) is protected with TLS and this certificate is trusted by the client application

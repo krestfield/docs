@@ -236,7 +236,11 @@ base64 renew.csr > renew.b64
 curl --cacert cacerts.pem --cert router.pem --key router.key -H "Content-Type: application/pkcs10" --data-binary @renew.b64 https://certdog.example.com:8443/.well-known/est/routers/simplereenroll | base64 -d > renewed.p7
 ```
 
-The issued certificates can be found in certdog under the service's team
+The issued certificates can be found in certdog under the service's team (see [Letting a Department Manage Its Certificates](#letting-a-department-manage-its-certificates))
+
+## Letting a Department Manage Its Certificates
+
+Certificates issued through an EST service belong to the service's team and are owned by the service's user, so by default only administrators can see and revoke them. To let the people the service was set up for (e.g. a department) find and revoke their devices' certificates themselves, in the console or with the REST API or PowerShell, without changing the global settings, see [Managing Certificates Issued Through EST, SCEP and ACME](managing_interface_certificates.html)
 
 ## REST API
 

@@ -218,6 +218,10 @@ Select the SCEP service and choose **Manage Trusted Certs**:
 
 Select the certificate to be deleted and click **Delete**
 
+## Letting a Department Manage Its Certificates
+
+Certificates issued through a SCEP service belong to the service's team and are owned by the service's user, so by default only administrators can see and revoke them. To let the people the service was set up for (e.g. a department) find and revoke their devices' certificates themselves, in the console or with the REST API or PowerShell, without changing the global settings, see [Managing Certificates Issued Through EST, SCEP and ACME](managing_interface_certificates.html)
+
 ## Troubleshooting
 
 Some common issue(s) are listed below to help if you are having problems with your SCEP server.

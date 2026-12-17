@@ -101,7 +101,7 @@ An account may only name another user in a request if one of its roles has **Act
 This account may not make requests on behalf of other users. Give it a role that allows this, such as Certdog RA Service, or leave out onBehalfOf
 ```
 
-The *Certdog RA Service* role has it switched on. Only switch it on in your own roles for accounts used by an RA certdog or a similar trusted service  
+The *Certdog RA Service* role has it switched on, as does the *ACME Service* role from certdog 2.0 (which uses it to record the user an [EAB key](acme.html#certificates-requested-on-behalf-of-the-eab-user) was created for). Only switch it on in your own roles for accounts used by an RA certdog or a similar trusted service  
 
 ### Both certdogs' rules apply
 

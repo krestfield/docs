@@ -55,11 +55,14 @@ Login with:
 login -username [username] -password [password]
 ```
 
-Or just type ``login`` to be prompted. From version 2.0 a PSCredential can be given instead:
+Or just type ``login`` to be prompted. From version 2.0 you can give ``-credential`` instead. Give it a username and you are asked for the password, or give it a PSCredential:
 
 ```powershell
-login -credential (Get-Credential)
+login -credential admin
+login -credential (Get-Credential -Message "certdog login")
 ```
+
+Use ``Get-Credential -Message`` rather than a bare ``Get-Credential``. In Windows PowerShell 5.1, a bare ``Get-Credential`` can show a ``Credential:`` prompt in the console that expects a username. If you press Enter there without typing one, the command fails.
 
 Alternatively, provide an API token:
 
@@ -72,7 +75,7 @@ See [here](https://krestfield.github.io/docs/certdog/users.html#api-tokens) for 
 From version 2.0, ``Connect-Certdog`` sets the address and logs in with one command. Unlike ``login``, it stops a script if the login fails:
 
 ```powershell
-Connect-Certdog -url https://certdog.example.com/certdog/api -credential (Get-Credential)
+Connect-Certdog -url https://certdog.example.com/certdog/api -credential admin
 Connect-Certdog -url https://certdog.example.com/certdog/api -apiToken $token
 ```
 

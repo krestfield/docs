@@ -130,7 +130,7 @@ These permissions are not tied to a single end point:
 * **Users Can See**. Which certificates members can see: *Own Certificates Only*, *Teams Certificates* or *All Certificates*. Choose **Use global setting** to use the *Users can see* value from [Settings](settings.html)
 * **Can Revoke Others**. Whether members can revoke certificates that they can see but do not own. Choose **Use global setting** to use the *Can Revoke Others* value from [Settings](settings.html)
 * **Bypass Interruptible Workflows**. Members can bypass interruptible [workflows](workflows.html) when calling the API (e.g. a service that has already authorised a request). Users that had *Can Bypass Interruptible Workflows* set on their account before roles were introduced keep this permission
-* **Act On Behalf Of Others**. Members may name another user that a request is for (the ``onBehalfOf`` field of a request). This is for the account used by another certdog acting as a Registration Authority, which names the user on that certdog who made the request. The user named is recorded in the certificate's history, its details and the logs for the audit trail only: it gives no access. Requests that name a user from accounts without this permission are refused. The built-in *Certdog RA Service* role has this switched on. See [Using Certdog in RA Mode](certdog_ra_mode.html#on-behalf-of)
+* **Act On Behalf Of Others**. Members may name another user that a request is for (the ``onBehalfOf`` field of a request). This is for the account used by another certdog acting as a Registration Authority, which names the user on that certdog who made the request. It is also used by the ACME service, which names the user an account's EAB key was created for. The user named is recorded in the certificate's history, its details and the logs for the audit trail only: it gives no access. Requests that name a user from accounts without this permission are refused. The built-in *Certdog RA Service* and *ACME Service* (from certdog 2.0) roles have this switched on. See [Using Certdog in RA Mode](certdog_ra_mode.html#on-behalf-of) and [ACME](acme.html#certificates-requested-on-behalf-of-the-eab-user)
 
 Note that members can only download keys associated with certificates that they own, regardless of what they can see  
 
@@ -204,7 +204,7 @@ The ACME, SCEP, EST and OCSP services, and other certdogs acting as a Registrati
 
 | Role | End points |
 | --- | --- |
-| ACME Service | ``POST /certs/requestp10``, ``GET /certs/{id}/issuer``, ``POST /certs/revoke`` |
+| ACME Service | ``POST /certs/requestp10``, ``GET /certs/{id}/issuer``, ``POST /certs/revoke``. From certdog 2.0, also has **Act On Behalf Of Others** switched on (to record the [EAB user](acme.html#certificates-requested-on-behalf-of-the-eab-user)) |
 | SCEP Service | ``POST /certs/requestp10``, ``POST /certs/{id}/renew``, ``GET /certs/{id}``, ``GET /approval/{id}``, ``GET /admin/ca/crl/{id}``, ``POST /scep/{id}/secrets/validate``, ``POST /scep/{id}/secrets/mark``, ``POST /scep/{id}/trustedCerts/isTrusted`` |
 | EST Service | ``POST /certs/requestp10``, ``POST /certs/request``, ``GET /certs/{id}``, ``POST /certs/{id}/renew``, ``GET /approval/{id}`` |
 | OCSP Service | ``POST /certs/requestp10``, ``POST /certs/{id}/renew`` |

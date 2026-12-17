@@ -79,11 +79,15 @@ The settings can be viewed by selecting **Settings** then **General** (under **M
   * See [Roles](roles.html#identity--access) for more details
 
 * PowerShell Processor
-  * When PowerShell scripts are executed by Workflows, this is the command that will be used to run those scripts. Usually powershell.exe will be available on Windows systems but if this is not in the path available to Certdog, or installed somewhere else, you may provide the exact location here e.g. ``C:\modules\powershell.exe``
+  * When PowerShell scripts are executed by Workflows, this is the command that will be used to run those scripts. Usually powershell.exe will be available on Windows systems but if this is not in the path available to Certdog, or installed somewhere else, you may provide the exact location here e.g. ``C:\Program Files\PowerShell\7\pwsh.exe``
+  * From version 2.0 this is chosen from the interpreters allowed by ``scripts.allowed.processors.powershell`` in application.properties. See [Script Security](scripts.html#script-security)
 * Shell Processor
   * When Certdog is running on a Linux based OS, this is the shell processor that will be used to run the shell scripts. This could be changed to another shell e.g. bash if preferred
+  * From version 2.0 this is chosen from the interpreters allowed by ``scripts.allowed.processors.shell`` in application.properties
 * Script Path
   * The location on the file system, relative to the installation where the scripts will temporarily be written to when being executed
+  * From version 2.0 this must be certdog's own *scripts* folder (or a folder inside it), or a folder allowed by ``scripts.allowed.paths`` in application.properties. The allowed folders are shown under the box
+  * A change to these three settings is logged and sent as a notification to the users who manage scripts
   * If Certdog is running on a read-only file system (e.g. in a kubernetes setup), you may need to update this to point to another mounted volume
 * Approval Limit
   * The number of seconds a script is allowed to block for when it is used as an approval. After this limit, the API will create an *approval* to be approved or rejected by the script when it is finished instead of processing the request immediately

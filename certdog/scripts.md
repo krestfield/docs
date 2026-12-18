@@ -207,41 +207,66 @@ Scripts can be required to be signed, so that only scripts signed by someone you
 ```
 scripts.signing.required=true
 scripts.signing.trustedcerts=config/script-signers.pem
+scripts.signing.trustedtimestampcerts=config/script-timestamp-signers.pem
 ```
 
-``scripts.signing.trustedcerts`` is a file of the certificates scripts may be signed with, or of the CAs that issue them, in PEM format. A relative path is relative to the certdog folder; ``config/script-signers.pem`` is used if it is not set. Restart certdog after changing ``scripts.signing.required`` (a change to the trusted signers file is picked up without a restart). The default for ``scripts.signing.required`` is ``false``. New installations, and upgrades to version 2.0, add ``scripts.signing.required=false`` to ``application.properties``, and list ``scripts.signing.trustedcerts`` commented out
+* ``scripts.signing.trustedcerts`` is the **trusted signers** file: the certificates scripts may be signed with, or the CAs that issue them, in PEM format. ``config/script-signers.pem`` is used if it is not set
+* ``scripts.signing.trustedtimestampcerts`` is the **trusted timestamping services** file: the timestamping services (or their CAs) whose timestamps are trusted, in PEM format. It is optional. ``config/script-timestamp-signers.pem`` is used if it is not set (see [Timestamps](#timestamps))
+
+A relative path is relative to the certdog folder. Restart certdog after changing ``scripts.signing.required``; changes to the two files are picked up without a restart. The default for ``scripts.signing.required`` is ``false``. New installations, and upgrades to version 2.0, add ``scripts.signing.required=false`` to ``application.properties``, and list the two files commented out
+
+Two kinds of signature are accepted:
+
+* **Signed PowerShell scripts** (Authenticode), as made by ``Set-AuthenticodeSignature``, ``signtool`` or ``osslsigncode``. The signature is part of the script, in the ``# SIG # Begin signature block`` ... ``# SIG # End signature block`` comment block at its end. Upload the signed script as it is: no separate signature is needed
+* **A separate signature** (a detached CMS/PKCS#7 signature of the script file), for Shell scripts, which have no standard way of carrying a signature, or for scripts signed with OpenSSL
 
 #### Which certificate to sign with
 
 The signing certificate must be trusted **by certdog**, through the trusted signers file, not by the Windows or Linux certificate store of the server. This is because:
 
 * certdog checks the signature itself, before a script is saved and every time it runs, for PowerShell and Shell scripts alike, on Windows and Linux. The operating system's trust (e.g. PowerShell's execution policy) does not cover Shell scripts or Linux, and would trust every certificate the server trusts for any purpose
-* The file is on the server, so only someone with access to the server can change who may sign scripts. It is not kept in the database or set in the console, so a certdog administrator (or someone who can change the database) cannot add a signer of their own
+* The files are on the server, so only someone with access to the server can change who may sign scripts. They are not kept in the database or set in the console, so a certdog administrator (or someone who can change the database) cannot add a signer of their own
 
 The signing certificate must:
 
-* Be one of the certificates in the trusted signers file, or be issued (directly, or through intermediate CAs) by one of them. Intermediate CA certificates can be in the file, or included in the signature
+* Be one of the certificates in the trusted signers file, or be issued (directly, or through intermediate CAs) by one of them. Intermediate CA certificates can be in the file, or included in the signature (Windows includes them)
 * Have the *Code Signing* extended key usage (and, if it has a key usage extension, *Digital Signature*)
-* Be valid when the script is uploaded. After that, the script keeps running when the certificate expires (as signed code usually does), but stops running if the certificate, or its CA, is removed from the trusted signers file
+* Be valid when the script was signed, by a [trusted timestamp](#timestamps), or otherwise when the script is uploaded. After that, the script keeps running when the certificate expires, but stops running if the certificate, or its CA, is removed from the trusted signers file
 
-Revocation of the signing certificate is not checked. To stop the scripts signed by a certificate running, remove it (or its CA) from the trusted signers file. A code signing certificate can be issued by a certdog issuer, for example from a dedicated *Script Signing* CA whose certificate is put in the trusted signers file
+What to put in the trusted signers file depends on where the signing certificate comes from:
 
-#### How to sign a script
+* **From your own CA** (e.g. a certdog issuer, or a dedicated *Script Signing* CA): put the CA's certificate in the file. Every code signing certificate that CA issues can then sign scripts
+* **From a public CA** (e.g. a code signing certificate bought from a commercial CA): put **only your own signing certificate** in the file, not the CA. Otherwise anyone who buys a code signing certificate from that CA could sign scripts that certdog would run. Put the CA's root in the trusted timestamping services file instead, so its timestamps are trusted (see below)
 
-A script is signed with a **detached CMS (PKCS#7) signature** of the script file, in PEM (or Base64). Sign the file exactly as it will be uploaded. A signature made over the same text with Windows (CRLF) or Unix (LF) line endings, with or without a UTF-8 byte order mark, is accepted too, as these can change between signing and uploading
+Revocation of the signing certificate is not checked. To stop the scripts signed by a certificate running, remove it (or its CA) from the trusted signers file
 
-With OpenSSL:
+#### Signing a PowerShell script
 
-```
-openssl cms -sign -binary -in notify.ps1 -signer signer.pem -inkey signer.key -outform PEM -out notify.ps1.p7s
-```
-
-With PowerShell (Windows PowerShell 5.1 or PowerShell 7), using a code signing certificate in the Windows certificate store (it can be on a smart card):
+Sign the script as usual on Windows, e.g. with a code signing certificate in the Windows certificate store (it can be on a smart card), and with a timestamp:
 
 ```powershell
-# Signs a script for certdog: a detached CMS (PKCS#7) signature of the file, saved as notify.ps1.p7s
+$cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Select-Object -First 1
+Set-AuthenticodeSignature -FilePath C:\scripts\notify.ps1 -Certificate $cert -TimestampServer http://time.certum.pl -HashAlgorithm SHA256
+```
+
+Use your CA's timestamping service for ``-TimestampServer``. Choose the certificate with ``Get-ChildItem Cert:\CurrentUser\My\<thumbprint>`` if there is more than one. ``signtool sign /fd SHA256 /tr <timestamp URL> /td SHA256 notify.ps1`` makes the same kind of signature, and so does ``osslsigncode`` on Linux
+
+Then upload the signed ``.ps1`` file. certdog checks the signature as Windows does (the signature is of the script's text, up to its signature block), so the script must not be changed after it is signed. A change of line endings (Windows/Unix) or of the byte order mark does not matter
+
+#### Signing with a separate signature
+
+For Shell scripts (and any script signed with OpenSSL), make a **detached CMS (PKCS#7) signature** of the script file, in PEM (or Base64). Sign the file exactly as it will be uploaded; as for PowerShell scripts, line endings and a byte order mark do not matter. With OpenSSL:
+
+```
+openssl cms -sign -binary -in sync.sh -signer signer.pem -inkey signer.key -outform PEM -out sync.sh.p7s
+```
+
+A separate signature can also be made on Windows with .NET's ``SignedCms``:
+
+```powershell
+# Signs a script for certdog: a detached CMS (PKCS#7) signature of the file, saved as sync.sh.p7s
 Add-Type -AssemblyName System.Security
-$file = "C:\scripts\notify.ps1"
+$file = "C:\scripts\sync.sh"
 $cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Select-Object -First 1
 $content = New-Object System.Security.Cryptography.Pkcs.ContentInfo (,[System.IO.File]::ReadAllBytes($file))
 $cms = New-Object System.Security.Cryptography.Pkcs.SignedCms $content, $true
@@ -253,18 +278,31 @@ $pem = "-----BEGIN CMS-----`n" + [Convert]::ToBase64String($cms.Encode(), 'Inser
 Set-Content -Path "$file.p7s" -Value $pem
 ```
 
-Choose the signing certificate with ``Get-ChildItem Cert:\CurrentUser\My\<thumbprint>`` if there is more than one. Use ``X509IncludeOption.WholeChain`` instead of ``EndCertOnly`` to include the intermediate CA certificates in the signature
+Use ``X509IncludeOption.WholeChain`` instead of ``EndCertOnly`` to include the intermediate CA certificates in the signature
+
+#### Timestamps
+
+A signature made with a timestamp (as ``Set-AuthenticodeSignature -TimestampServer`` or ``signtool /tr`` add) records, from a timestamping service, when it was made. certdog uses that time to check the signing certificate was valid, so a script signed while its certificate was valid is still accepted when uploaded after the certificate has expired, as on Windows. This matters for certificates from public CAs, which are usually only valid for a year or so
+
+A timestamp is only used if it can be trusted: its signature must be valid and cover the script's signature, and the timestamping service's certificate must be for time stamping and chain to the **trusted timestamping services** file (or to the trusted signers file). Put your timestamping service's root (or CA) certificate in ``config/script-timestamp-signers.pem``. A timestamp that cannot be trusted is ignored, and the signing certificate must then be valid when the script is uploaded
+
+The timestamping services are kept in a file of their own so that a public CA's timestamping service can be trusted without trusting every code signing certificate that CA issues: a certificate in the timestamping services file is never used to check who signed a script
+
+For example, for a script signed with a code signing certificate bought from a public CA, with that CA's timestamp:
+
+* ``config/script-signers.pem``: your own code signing certificate only
+* ``config/script-timestamp-signers.pem``: the public CA's root certificate (the one its timestamping service chains to)
 
 #### Uploading a signed script
 
-When adding or editing a script, choose the script and then its signature with **Signature**. The signature is checked when the script is saved: if it is not accepted the script is not saved, and the reason is shown (e.g. the script was changed after it was signed, or the signer is not trusted). When it is accepted, who signed it is shown:
+When adding or editing a script, choose the script file. A signed PowerShell script is recognised by its signature block, and needs nothing else. For any other script, also choose its signature with **Separate Signature**. The signature is checked when the script is saved: if it is not accepted the script is not saved (while signatures are required), and the reason is shown, e.g. the script was changed after it was signed, or the signer is not trusted. When it is accepted, who signed it, and its timestamp, are shown:
 
-<img src="./images/scripts_signing_edit.png" alt="A signed script" style="zoom:40%;" />
+<img src="./images/scripts_signing_edit.png" alt="A signed PowerShell script" style="zoom:40%;" />
 
-* **Changing a signed script** needs a signature of the new content. Upload it with the change. A change without one is refused while signatures are required (when they are not, the old signature is removed, as it no longer matches)
+* **Changing a signed script** needs it signing again. For a signed PowerShell script, sign the changed script and upload it; for a separate signature, upload a signature of the new content with the change. A change that is not signed again is refused while signatures are required (when they are not, a separate signature is removed, and a PowerShell script is no longer shown as signed)
 * **Renaming** a script, or changing its description, keeps its signature
 * **Restoring** a version restores its signature too. An unsigned version cannot be restored while signatures are required
-* A signature can be uploaded while signatures are not required. It is checked if there are trusted signers (and refused if it is not accepted); otherwise it is kept unchecked
+* While signatures are not required, a signed PowerShell script whose signature is not accepted is still saved, but not shown as signed. A separate signature is checked if there are trusted signers (and refused if it is not accepted); otherwise it is kept unchecked
 
 The Scripts list shows which scripts are signed. While signatures are required it also shows which are not (they will not run), and says who scripts must be signed by:
 
@@ -274,17 +312,19 @@ The Scripts list shows which scripts are signed. While signatures are required i
 
 While ``scripts.signing.required=true``, the signature of a script is checked again every time it runs. A script does not run (and an error is logged saying why) if:
 
-* It is not signed, e.g. it was added before signatures were required. Upload a signature for it
+* It is not signed, e.g. it was added before signatures were required. Upload a signed version of it
 * Its content no longer matches its signature (e.g. it was changed in the database)
 * Its signer, or the signer's CA, is no longer in the trusted signers file
 * The trusted signers file cannot be read. certdog also logs an error when it starts in this case, and a warning saying how many scripts are not signed
 
 As when scripts are off, a workflow that uses a script that does not run as an approval rejects the requests it matches
 
+certdog writes a signed PowerShell script to disk as it was uploaded, signature block included, so Windows' own checks (e.g. an *AllSigned* execution policy on the certdog server) still apply as well
+
 #### Turning on signatures for existing scripts
 
-1. Create the trusted signers file (e.g. ``config/script-signers.pem``) with the certificates (or CA certificates) scripts will be signed with
-2. While ``scripts.signing.required`` is still ``false``, sign each script and upload its signature (edit the script and choose the signature). The Scripts list shows each as *Signed* once its signature is accepted
+1. Create the trusted signers file (e.g. ``config/script-signers.pem``) with the certificates (or CA certificates) scripts will be signed with and, if your signatures are timestamped, the trusted timestamping services file
+2. While ``scripts.signing.required`` is still ``false``, sign each script and upload it (for a separate signature, edit the script and choose its signature). The Scripts list shows each as *Signed* once its signature is accepted
 3. Set ``scripts.signing.required=true`` and restart certdog. Any script that is not signed is shown as *Unsigned* and will not run
 
 ### The API Token Given to Scripts

@@ -63,6 +63,34 @@ The summary can use these tags:
 * ``[VIEWALLURL]``: a link that opens all of the expiring certificates in certdog
 * ``[SYSTEMURL]``: the [System URL](settings.html)
 
+### What Is Needed for Reminders to Be Sent
+
+For a certificate's owner to be reminded:
+
+* **Settings > Email**: *Send emails on certificate expiry* is ticked, *Send Notification on Day(s)* has at least one value, and the mail server settings are correct (only needed for the emails; the bell does not need them)
+* The certificate has an **owner** who has an email address. Reminder emails go to the owner, the certificate's extra email addresses and the expiry CC addresses. The bell reminder goes to the owner. A certificate with no owner (for example one imported or synced without one) gets no reminder email or bell reminder until it is given one: it is then reminded at the next check. Expiry workflows do not need an owner
+* The certificate is set to **track expiry** (the default) and is not revoked. A renewed certificate stops tracking expiry: its replacement is tracked instead
+* The certificate's team does not have **Don't send reminder emails** set (this only stops the emails)
+* For the bell: **Expiry Reminder Notifications** is on in **Settings > General** (the default) and the owner has not turned it off on their Profile page
+* The check is not turned off in ``application.properties`` (``certexpirycheck.cron`` is not ``-``)
+
+Certificates without an owner that are due a reminder are listed in the certdog log at each check (as a warning), so they can be given one
+
+### How Reminders Are Worked Out
+
+> From version: 2.0.0
+
+At each check, every certificate that is within a reminder period (for example within 5 days of expiring) and has not yet had that reminder is reminded. certdog records each reminder it sends, so:
+
+* No certificate is reminded twice for the same reminder day
+* A certificate is not missed because certdog was switched off, however long for, or because it was imported, synced or given an owner after it had passed a reminder day. It is reminded at the next check
+* If a certificate has passed more than one reminder day since its last reminder (for example it was imported 3 days before it expires, with reminder days of 30, 15 and 5), it gets one reminder, for the nearest (5 days). A reminder sent late says how many days are actually left
+* Certificates that have already expired are not reminded
+
+Expiry workflows work the same way, separately for each workflow and each of its *Expiring in* days
+
+When a reminder day is added, or a new expiry workflow is created, certificates that had already passed that day are not all reminded at once: it applies to certificates reaching that day from then on. Likewise, upgrading from a version before 2.0 does not repeat the reminders the old version had already sent
+
 ### Check Schedule
 
 By default, certificates are checked for expiry once a day at 2:15am  
@@ -88,9 +116,11 @@ Some knowledge of cron settings is required but as an example to change this to 
 certexpirycheck.cron=0 15 10 * * ?
 ```
 
-> Do not set the cron value to run more than once per day as this will result in multiple emails being sent per day
+> Before version 2.0, do not set the cron value to run more than once per day as this will result in multiple emails being sent per day. From version 2.0 each reminder is only ever sent once, so the check can run more often (reminders then go out during the day, soon after each certificate reaches a reminder day)
 
 > Always double check and verify any changes. Incorrect changes can result in missed reminders or many unwanted emails being sent
+
+Note: where the clocks go forward from 2am to 3am (for example in the US and most of Europe), 2:15am does not exist on that day, so there is no check that day. Nothing is missed: the next day's check sends any reminders that were due
 
 ### If certdog Was Not Running at the Scheduled Time
 
@@ -98,12 +128,12 @@ certexpirycheck.cron=0 15 10 * * ?
 
 If certdog was not running when the check was due (for example, a server that is switched off overnight), the missed check is run two minutes after certdog starts again. certdog also looks for a missed check every hour
 
-The late check finds the same certificates the scheduled check would have found, so no reminders are missed and none are sent twice. Where several certdog servers share one database, only one of them runs it
+The late check sends every reminder that is due and has not been sent (see [How Reminders Are Worked Out](#how-reminders-are-worked-out)), so no reminders are missed and none are sent twice. Where several certdog servers share one database, only one of them runs it
 
-By default, a late check looks back at most 7 days. To change this, or to turn catching up off, set the following in ``application.properties`` (0 turns it off):
+To turn catching up off, so the check only runs at its scheduled time, set the following in ``application.properties``:
 
 ```properties
-certexpirycheck.catchup.maxdays=7
+certexpirycheck.catchup.maxdays=0
 ```
 
 The first check after upgrading to 2.0 only records a starting point: checks missed before the upgrade are not caught up

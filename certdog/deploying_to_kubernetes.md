@@ -4,123 +4,384 @@ title: Deploying to Kubernetes
 parent: Containers & Kubernetes
 nav_order: 30
 grand_parent: Certdog
-keywords: ["k8s", "container"]
+keywords: ["k8s", "container", "helm install", "helm upgrade", "imagePullSecrets", "ImagePullBackOff", "EST", "TLSRoute", "re-enrolment", "426 Upgrade Required", "master password secret"]
 ---
 
 # Deploying Certdog to Kubernetes
 
-> From version: 1.17.0
+> From version: 1.17.0. This page describes version 2.0.0
 
-The following guide contains the required steps to deploy Certdog to an existing
-Kubernetes cluster.
+This guide installs Certdog on a Kubernetes cluster you already have, using Certdog's Helm chart. To try Certdog on a
+cluster on your own computer first, see [Running on Kubernetes Locally](running_kubernetes_locally.html).
 
-## Pre-requisites
+* TOC
+{:toc}
 
-You will need an existing Kubernetes cluster to install Certdog
+## What is installed
 
-Certdog 1.17 has been tested against Kubernetes v1.34 and v1.35, compatibility with other versions can not be guaranteed
+On Windows or Linux, Certdog runs as one application. On Kubernetes each part runs separately, so each can be given
+its own resources or number of copies:
 
-You will also need permissions to access the Certdog images via the private registry in which they are hosted
+| Component | What it does | Address |
+|---|---|---|
+| **ui** | The web console | ``https://<host>/certdog/ui/`` |
+| **api** | The REST API, which everything else uses | ``https://<host>/certdog/api`` |
+| **acme** | ACME | ``https://<host>/certdog/acme`` |
+| **est** | EST (from version 2.0.0) | ``https://<host>/.well-known/est`` |
+| **ocsp** | The OCSP responder | ``http://<host>/certdog/ocsp`` |
+| **scep** | SCEP | ``http://<host>/certdog/scep`` |
+| **crl** | Publishes CRLs | ``http://<host>/certdog/crl`` |
+| **db** | The MongoDB database, if Certdog manages it | Inside the cluster only |
 
-The following tools will be required for the installation:
+A *gateway* receives requests from outside the cluster and passes each one to the right component.
 
-* `kubectl`
-* `helm`, if you use the Helm chart instead of plain manifests
+## Before you start
 
-Check `kubectl` is pointing at the right cluster using `kubectl config get-context`
+You need:
 
-`helm` uses the same configuration as `kubectl`, so updating `kubectl`'s configuration is sufficient to also point `helm` at the correct cluster
+* A Kubernetes cluster. Certdog has been tested with Kubernetes v1.34 and v1.35
+* [``kubectl``](https://kubernetes.io/docs/tasks/tools/) and [``helm``](https://helm.sh/docs/intro/install/) on your computer
+* From [Support](https://www.krestfield.com/support): the address of our image registry, and a username and password for it
 
-## 1. Choose between a managed or external database
+Check that ``kubectl`` is using the right cluster. ``helm`` uses the same one:
 
-Certdog requires a MongoDB database to store data
+```bash
+kubectl config current-context
+kubectl config get-contexts     # every cluster it knows
+```
 
-When deploying to Kubernetes, you can choose to either let Certdog manage an instance of MongoDB Community Server itself (managed), or provide the URI of a database you have created yourself (external)
+Everything below goes in one namespace, here called ``certdog``:
 
-### 1a. Set up a managed database
+```bash
+kubectl create namespace certdog
+```
 
-To use a managed database, you will first need to install the MongoDB Controllers for Kubernetes (MCK) Operator on your cluster
+## 1. Give the cluster access to the Certdog images
 
-Follow the [documentation](https://www.mongodb.com/docs/kubernetes/current/) provided by MongoDB for detailed installation instructions and possible configuration options
+Store the registry's username and password in the cluster, so that it can download the images:
 
-If you have `helm` you can run the following commands to install the MCK Operator:
+```bash
+kubectl create secret docker-registry certdog-registry --namespace certdog \
+  --docker-server=<registry address> \
+  --docker-username=<username> \
+  --docker-password=<password>
+```
+
+Then sign ``helm`` in, so that it can download the chart. It asks for the password:
+
+```bash
+helm registry login <registry address> --username <username>
+```
+
+## 2. Choose the database
+
+Certdog stores everything in a MongoDB database. Either Certdog runs one in the cluster (*managed*), or you provide
+your own (*external*).
+
+### Managed
+
+This is the default. The database is run by MongoDB's own operator, which must be installed first, **in the same
+namespace as Certdog**:
 
 ```bash
 helm repo add mongodb https://mongodb.github.io/helm-charts
 helm repo update
-helm install mongodb-kubernetes-operator mongodb/mongodb-kubernetes
+helm install mongodb-kubernetes-operator mongodb/mongodb-kubernetes --namespace certdog
 ```
 
-Instructions for installation from plain manifests are available in the MongoDB docs linked above
+By default the operator only looks after databases in its own namespace. If it is in another one, the database is
+never created, and the other components wait for it. See
+[MongoDB's documentation](https://www.mongodb.com/docs/kubernetes/current/) for its options.
 
-After the MCK operator is installed, deploy a `MongoDBCommunity` resource to create the database
+The chart then creates a database with three copies, and two database users with passwords it generates. To use
+passwords of your own, create a secret for each user with the password under the key ``password``, and name them in
+your ``values.yaml``:
 
-This can be done with plain manifests provided by Support, or by providing the relevant settings in the
-Helm chart, under `db.managed`
+```yaml
+db:
+  managed:
+    user:                       # the user Certdog connects as
+      passwordSecret:
+        create: false
+        name: my-user-secret
+    admin:                      # the database administrator
+      passwordSecret:
+        create: false
+        name: my-admin-secret
+```
 
-For each database user you will need to provide a secret containing the password for that user
-under `password`
+### External
 
-The Helm chart by default creates a database admin for management, and a database user which the
-components use to access the database
-
-The secrets for these users are by default autogenerated at installation, but this can be disabled by
-setting `db.managed.adminPasswordSecret.create` or `db.managed.userPasswordSecret.create` to false
-
-For preexisting secrets or to change the name of the secrets in which the passwords are generated, you may set `db.managed.adminPasswordSecret.name` and `db.managed.userPasswordSecret.name`
-
-### 1b. Set up an external database
-
-To use an external database, you only need to provide the URI of the database to each component
-
-You should provide this URI through a secret, under a key named `connectionString.standardSrv`
-
-This can, contrary to the name, be either the SRV or standard connection string, but it is recommended to use the SRV format
-
-This URI should include:
-* The user credentials
-* Authentication details such as the auth source
-* The name of the database
-
-E.g. `mongodb+srv://user:password@db.example.com:27017/certdog?authSource=admin` 
-
-If you are using the Helm chart, point Certdog to the secret holding the database URI with `db.external.userUriSecret` in your `values.yaml` file
-
-## 2. Create the master password for components
-
-Most components in Certdog require a master password to protect data. This is provided via a secret, with the master password under `password`
-
-In the Helm chart, this will be autogenerated by default
-
-To override this, you can set `masterPasswordSecret.create` to false, and provide the name of the secret under `masterPasswordSecret.name`
-
-## 3. Deploy the Certdog components to Kubernetes
-
-Before deploying, the components can be customised by either editing the plain manifests provided by Support, or editing a values.yaml file for the Helm chart
-
-To deploy the components with plain manifests, use:
+Create a secret with the database's connection string, under the key ``connectionString.standardSrv``. Despite the
+key's name, it can be either kind of connection string (``mongodb://`` or ``mongodb+srv://``):
 
 ```bash
-kubectl apply -f /path/to/manifests
+kubectl create secret generic certdog-database --namespace certdog \
+  --from-literal=connectionString.standardSrv='mongodb+srv://user:password@db.example.com/certdog?authSource=admin'
 ```
 
-To deploy the components with Helm, use:
+It must include the username and password, the name of the database, and any authentication options such as
+``authSource``. Then name the secret in your ``values.yaml``:
+
+```yaml
+db:
+  external:
+    userUriSecret: certdog-database
+```
+
+## 3. Choose how Certdog is reached
+
+The chart connects Certdog to a gateway you have created with the
+[Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/). It does not create the gateway. Cloud providers have their
+own (for Google, see [Deploying to GKE](deploying_to_gke.html)). On other clusters you install one, such as
+[Envoy Gateway](https://gateway.envoyproxy.io/) or [kgateway](https://kgateway.dev/).
+
+This gateway listens for HTTP and HTTPS. The secret ``certdog-tls`` holds the certificate for its address:
+
+```yaml
+# gateway.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: certdog-gateway
+  namespace: certdog
+spec:
+  gatewayClassName: <your gateway's class>
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+  - name: https
+    protocol: HTTPS
+    port: 443
+    tls:
+      certificateRefs:
+      - name: certdog-tls
+```
 
 ```bash
-helm install -f values.yaml <release-name> <path-or-url-to-chart>
+kubectl create secret tls certdog-tls --namespace certdog --cert=certdog.crt --key=certdog.key
+kubectl apply -f gateway.yaml
 ```
 
-Contact support for more information on where to access the chart and required images
+The console, API, ACME and EST use HTTPS, and requests to them over HTTP are redirected. OCSP, SCEP and CRLs use HTTP.
 
-## 4. Making the cluster production-ready
+If devices will use **EST**, see [EST on Kubernetes](#est-on-kubernetes) before going further. If they will renew their
+certificates with it, the gateway needs one more listener.
 
-For production use, there are extra considerations that have to be made, such as encrypting secrets at rest, access control, and mutual TLS between services in zero-trust environments
+## 4. Install Certdog
 
-See the [Kubernetes documentation](https://kubernetes.io/docs/setup/production-environment/)
+Create a ``values.yaml`` with your choices. For a managed database and the gateway above:
 
-for information on bringing your cluster up to production standards
+```yaml
+# values.yaml
+all:
+  image:
+    repository: <registry address>
+    secrets:
+    - name: certdog-registry
+  gateway:
+    gateways:
+      certdog-gateway: {}       # the name of your gateway
+```
 
-## Next Steps
+Then install:
 
-* [Customising Certdog on Kubernetes with Helm](customising_with_helm.html)
-* [Integrating Certdog on Kubernetes with cert-manager](integration_with_cert_manager.html)
+```bash
+helm install certdog oci://<registry address>/helm/certdog --version 2.0.0 \
+  --namespace certdog -f values.yaml
+```
+
+Keep ``values.yaml``: you need it for every upgrade. See [Customising with Helm](customising_with_helm.html) for what
+else it can set.
+
+The first start takes a few minutes, as the database is created first and the other components wait for it. Watch it
+with:
+
+```bash
+kubectl get pods --namespace certdog --watch
+```
+
+It is ready when every pod is ``Running`` and its ``READY`` column is full, e.g. ``1/1``. The pod that sets up the
+database finishes as ``Completed``.
+
+## 5. Back up the master password
+
+{: .note }
+> Do this straight away. Without the master password, the keys and passwords in your database cannot be recovered,
+> even from a backup
+
+The chart generates a *master password*, which protects the secrets in the database, and keeps it in the secret
+``certdog-master-password``. Read it, and store it somewhere safe outside the cluster:
+
+```bash
+kubectl get secret certdog-master-password --namespace certdog -o jsonpath='{.data.password}' | base64 -d
+```
+
+It is only generated the first time, and is kept if Certdog is uninstalled. To choose your own instead, create a
+secret with it under the key ``password`` before installing, and set:
+
+```yaml
+masterPasswordSecret:
+  create: false
+  name: my-master-password
+```
+
+## 6. Log in
+
+Go to ``https://<host>/certdog/ui/`` and log in as **admin** with the password **password**. You are asked to choose a
+new password straight away.
+
+### The Certdog API address
+
+When you create an ACME, EST, OCSP or SCEP service in the console, it has a setting for the address of the Certdog API.
+The default only works when everything is on one server. On Kubernetes, use the API's address inside the cluster:
+
+```
+http://api-certdog/certdog/api/
+```
+
+This is for a release named ``certdog``, as above. For another name, find the API's service with
+``kubectl get services --namespace certdog``.
+
+## EST on Kubernetes
+
+> From version: 2.0.0
+
+With nothing else set up, devices can use EST through the gateway to **enrol** with a secret or password. They cannot
+**re-enrol** (renew), or log in with a certificate.
+
+This is because a device proves who it is when it renews by presenting its current certificate as it connects. The
+gateway is what it connects to, so EST never sees the certificate.
+
+The answer is to give EST its own host name, and have the gateway pass connections for that name straight to EST
+without opening them. It uses the same gateway and the same port.
+
+1. Choose a name, such as ``est.example.com``, and point it at the gateway in your DNS
+2. Create a secret with a certificate for that name:
+
+   ```bash
+   kubectl create secret tls est-tls --namespace certdog --cert=est.crt --key=est.key
+   ```
+
+3. Add a listener to the gateway:
+
+   ```yaml
+   - name: tls-passthrough
+     protocol: TLS
+     port: 443
+     hostname: est.example.com
+     tls:
+       mode: Passthrough
+   ```
+
+4. Add this to your ``values.yaml``, and install or [upgrade](#upgrading):
+
+   ```yaml
+   est:
+     tls:
+       secretName: est-tls
+       hostnames:
+       - est.example.com
+   ```
+
+5. Set the **Server Address** of each [EST service](est.html) in Certdog to ``https://est.example.com``
+
+EST reads its certificate when it starts. After renewing it, restart EST:
+
+```bash
+kubectl rollout restart deployment/est-certdog --namespace certdog
+```
+
+The gateway must support the Gateway API's ``TLSRoute``. This has been tested with Envoy Gateway. If yours does not
+support it, leave out ``hostnames`` and give EST its own load balancer instead:
+
+```yaml
+est:
+  tls:
+    secretName: est-tls
+  service:
+    type: LoadBalancer
+```
+
+If you do not use EST, turn it off with ``est.enabled: false``.
+
+## Upgrading
+
+Back up the database first. Then upgrade with the same ``values.yaml`` and the new version:
+
+```bash
+helm upgrade certdog oci://<registry address>/helm/certdog --version <new version> \
+  --namespace certdog -f values.yaml
+```
+
+If your ``values.yaml`` sets ``all.image.version``, remove it or change it to the new version. Otherwise the old images
+are used.
+
+**From 1.17 to 2.0.0**: EST is new, and is installed unless you turn it off. If its image cannot be downloaded, ask
+Support to add EST to your registry access.
+
+## Troubleshooting
+
+To find out why a pod is not running, look at its events and then its log:
+
+```bash
+kubectl describe pod <pod name> --namespace certdog
+kubectl logs <pod name> --namespace certdog
+```
+
+| What you see | Likely cause |
+|---|---|
+| ``ImagePullBackOff`` or ``ErrImagePull`` | The cluster cannot download the image. Check the registry secret from step 1, ``all.image.repository`` and ``all.image.secrets``. If it is only one component, ask Support whether your access includes it |
+| Pods stay at ``Init:0/1`` | They are waiting for the database. If there are no ``db-certdog`` pods, the MongoDB operator is not installed, or is in another namespace |
+| The gateway answers 404 | The address is wrong (they all start with ``/certdog/``, except EST), or the gateway's name in ``values.yaml`` is not the same as the gateway's |
+| EST answers ``EST requires HTTPS`` | The device connected over HTTP, or a proxy in front of EST does not send the ``X-Forwarded-Proto`` header |
+| EST answers ``Re-enrollment requires authentication with the current certificate`` | EST cannot see the device's certificate. See [EST on Kubernetes](#est-on-kubernetes) |
+| OCSP requests fail with ``426 Upgrade Required`` | The client uses HTTP/1.0 (``openssl ocsp`` does), which gateways based on Envoy refuse. See below |
+
+### OCSP clients that use HTTP/1.0
+
+With Envoy Gateway, allow HTTP/1.0 on the HTTP listener as follows. Other gateways have their own setting:
+
+```yaml
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: allow-http10
+  namespace: certdog
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: certdog-gateway
+    sectionName: http
+  http1:
+    http10: {}
+```
+
+## Before using it in production
+
+* Back up the database and the master password, and test restoring them
+* Use a certificate your users' computers trust on the gateway
+* Kubernetes does not encrypt secrets by default. [Turn this on](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/), and limit who can read secrets in the ``certdog`` namespace
+* Traffic between the components inside the cluster is not encrypted. If yours must be, use a service mesh
+
+See Kubernetes' own guide to [production clusters](https://kubernetes.io/docs/setup/production-environment/).
+
+## Installing without Helm
+
+If you cannot install with Helm, you can use it to write out plain manifests and apply those instead:
+
+```bash
+helm template certdog oci://<registry address>/helm/certdog --version 2.0.0 \
+  --namespace certdog -f values.yaml > certdog.yaml
+kubectl apply --namespace certdog -f certdog.yaml
+```
+
+Create your own secrets for the master password and both database users first, as above, with ``create: false``.
+Otherwise new passwords are generated each time you run this, and replace the ones in use.
+
+## Next steps
+
+* [Customising with Helm](customising_with_helm.html)
+* [Integration with cert-manager](integration_with_cert_manager.html)

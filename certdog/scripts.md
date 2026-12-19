@@ -213,6 +213,8 @@ scripts.signing.trustedtimestampcerts=config/script-timestamp-signers.pem
 * ``scripts.signing.trustedcerts`` is the **trusted signers** file: the certificates scripts may be signed with, or the CAs that issue them, in PEM format. ``config/script-signers.pem`` is used if it is not set
 * ``scripts.signing.trustedtimestampcerts`` is the **trusted timestamping services** file: the timestamping services (or their CAs) whose timestamps are trusted, in PEM format. It is optional. ``config/script-timestamp-signers.pem`` is used if it is not set (see [Timestamps](#timestamps))
 
+From version 2.0, the [manage-settings](manage_settings.html#trusted-script-signers) script makes these files from your certificate files, and changes these settings.
+
 A relative path is relative to the certdog folder. Restart certdog after changing ``scripts.signing.required``; changes to the two files are picked up without a restart. The default for ``scripts.signing.required`` is ``false``. New installations, and upgrades to version 2.0, add ``scripts.signing.required=false`` to ``application.properties``, and list the two files commented out
 
 Two kinds of signature are accepted:
@@ -323,7 +325,7 @@ certdog writes a signed PowerShell script to disk as it was uploaded, signature 
 
 #### Turning on signatures for existing scripts
 
-1. Create the trusted signers file (e.g. ``config/script-signers.pem``) with the certificates (or CA certificates) scripts will be signed with and, if your signatures are timestamped, the trusted timestamping services file
+1. Create the trusted signers file (e.g. ``config/script-signers.pem``, which [manage-settings](manage_settings.html#trusted-script-signers) makes from the ``.cer`` files you choose) with the certificates (or CA certificates) scripts will be signed with and, if your signatures are timestamped, the trusted timestamping services file
 2. While ``scripts.signing.required`` is still ``false``, sign each script and upload it (for a separate signature, edit the script and choose its signature). The Scripts list shows each as *Signed* once its signature is accepted
 3. Set ``scripts.signing.required=true`` and restart certdog. Any script that is not signed is shown as *Unsigned* and will not run
 

@@ -55,14 +55,13 @@ This includes:
 * Container resources
 * Service type (ClusterIP, NodePort, or LoadBalancer)
 
-Additionally, all Java components (ACME, API, OCSP, SCEP) have common settings which can be customised with values under `[component].config` or `all.config`
+Additionally, all Java components (ACME, API, EST, OCSP, SCEP) have common settings which can be customised with values under `[component].config` or `all.config`
 
 This includes:
 
 * Logging level
 * Log4j configuration
 * Spring configuration via `application.properties`
-* Toggling the prometheus endpoint
 
 These components also use an init container where necessary to wait for the database to start before launching themselves
 This container can be customised by editing the options under `mongoReadiness`, which expose the same container configuration options as those for the main component containers
@@ -112,11 +111,19 @@ gateway-name:
   httpSection: http
   # the name of the section on the gateway to link HTTPS routes to
   httpsSection: https
+  # the name of the section on the gateway that passes connections straight to EST (see below)
+  tlsSection: tls-passthrough
 ```
 
 Most components (such as the API) require HTTPS, and should not be accessed over HTTP. As a result, the chart generates HTTP to HTTPS routes for these components, to prevent HTTP traffic
 
 For testing purposes, you can also enable `[component].gateway.allowHttp` or `all.gateway.allowHttp`, which will create normal HTTP routes instead of redirects
+
+### EST
+
+> From version: 2.0.0
+
+For devices to re-enrol with EST, or authenticate with a certificate, connections must reach EST without the gateway decrypting them. Set `est.tls.secretName` and `est.tls.hostnames`, as described in [EST on Kubernetes](deploying_to_kubernetes.html#est-on-kubernetes)
 
 ## Enabling and Disabling Components
 
@@ -139,14 +146,15 @@ This allows providing any other settings covered by the [MongoDB Controllers for
 db:
   managed:
     additionalConfig:
-      podSpec:
-        persistence:
-          multiple:
-            data:
-              storage: 2G
-              storageClass: standard
       statefulSet:
         spec:
+          volumeClaimTemplates:
+          - metadata:
+              name: data-volume
+            spec:
+              resources:
+                requests:
+                  storage: 2G
           template:
             spec:
               containers:
@@ -179,7 +187,7 @@ Unlike most other settings, `all.image` only applies to some components, and doe
 
 If you need to customise your deployment beyond the offerings of the Helm chart, you have a few options:
 
-* Manually edit the manifests produced by `helm manifest`
+* Manually edit the manifests produced by `helm template`
 * Switch to using plain manifests
 * Use `kustomize` as a Helm post renderer (see [this example](https://github.com/thomastaylor312/advanced-helm-demos/tree/master/post-render))
 

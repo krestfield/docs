@@ -62,8 +62,8 @@ configured for each backend connected to the gateway.
 These are nearly identical to the container health checks in the Certdog deployment, but described
 using `HealthCheckPolicy` resources.
 
-If you have installed Certdog with the Certdog Helm GKE chart, you can enable health checks by setting
-`healthchecks.enabled` to true.
+If you install Certdog with its Helm chart, it creates these health checks for you when you set
+`all.provider.provider` to `gke` and connect it to your gateway (`all.gateway.gateways`).
 Otherwise, you can create health checks for each enabled service using plain manifests.
 
 Once the gateway and corresponding load balancer are running, you should be able to access Certdog

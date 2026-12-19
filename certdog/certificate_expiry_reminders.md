@@ -108,7 +108,7 @@ Within this file, locate the following section:
 certexpirycheck.cron=0 15 2 * * ?
 ```
 
-And update the ``certexpirycheck.cron`` value
+And update the ``certexpirycheck.cron`` value, then restart certdog. From version 2.0 the [manage-settings](manage_settings.html) script does both, and shows when the check will next run
 
 Some knowledge of cron settings is required but as an example to change this to 10:15 am every day you would set the following:  
 

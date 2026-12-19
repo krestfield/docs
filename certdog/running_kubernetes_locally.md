@@ -200,7 +200,7 @@ spec:
 To deploy Certdog itself, simply install the Helm chart, passing any required values,
 such as connecting it to the gateway, through the `values.yaml` file.
 
-Contact support for more information on where to access the chart and required images.
+See step 1 of [Deploying to Kubernetes](deploying_to_kubernetes.html) for access to the chart and images.
 
 ```bash
 helm install -f values.yaml <release-name> <path-or-url-to-chart>
@@ -209,6 +209,12 @@ helm install -f values.yaml <release-name> <path-or-url-to-chart>
 ```yaml
 # values.yaml
 all:
+  image:
+    # the registry, and the secret with its password
+    repository: <registry address>
+    secrets:
+    - name: certdog-registry
+
   gateway:
     gateways:
       certdog-bootstrap-gateway: {}
@@ -227,26 +233,30 @@ all:
       cpu: 200m
       memory: 1G
 
-database:
+db:
   resources:
     requests:
       cpu: 100m
       memory: 100M
-  
+
   managed:
     replicas: 1
     additionalConfig:
-      podSpec:
-        persistence:
-          multiple:
-            data:
-              storage: 2G
-              storageClass: standard
-            logs:
-              storage: 2G
-              storageClass: standard
       statefulSet:
         spec:
+          volumeClaimTemplates:
+            - metadata:
+                name: data-volume
+              spec:
+                resources:
+                  requests:
+                    storage: 2G
+            - metadata:
+                name: logs-volume
+              spec:
+                resources:
+                  requests:
+                    storage: 2G
           template:
             spec:
               initContainers:
@@ -287,11 +297,11 @@ minikube tunnel
 ```
 
 After port forwarding, you should be able to access Certdog via,
-https://your-hostname.example:8443/ui/#/login, having previously set `your-hostname.example` to
+https://your-hostname.example:8443/certdog/ui/, having previously set `your-hostname.example` to
 resolve to the loopback address.
 
 If instead you created a tunnel, you should be able to access Certdog via
-https://your-hostname.example/ui/#/login (no need to change the port this time), having previously
+https://your-hostname.example/certdog/ui/ (no need to change the port this time), having previously
 set `your-hostname.example` to resolve to the external IP assigned to the service.
 You can view this IP address using `kubectl get svc certdog-bootstrap-gateway` and looking for
 the "External Address" column.

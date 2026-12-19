@@ -45,6 +45,7 @@ Web: [https://www.krestfield.com](https://www.krestfield.com)
 * A global admin can download a script that makes their own computer (Windows, macOS or Linux) trust a CA.
 * Installation and upgrade. The Windows and Linux installers check and summarise what they do, and certdog upgrades itself in place, keeping a backup to go back to. Offline installs are supported with the certdog-fat packages.
 * Each installation makes its own TLS certificates, and the manage-certs script shows and replaces them and changes what certdog trusts.
+* Managing settings. The [manage-settings](manage_settings.html) script checks and changes the settings in application.properties, restarts certdog and undoes a change it does not start with. It also manages the trusted script signers and changes the database password.
 * Health check. A daily Scheduled Task checks certdog's own certificates, logs and disk space, and writes the results to the event log.
 * Revocation monitor checks are also written to certdogrevmon.log, for tools such as Splunk.
 * Faster searching. More database indexes, so searches (including key algorithm, key size, curve and CA certificate conditions) stay fast at a million certificates.

@@ -33,6 +33,7 @@ For more information on creating certificate issuers click one of the following 
 * [Create an EJBCA Certificate Issuer](create_ejbca_issuer.html#configure-the-ejbca-issuer)
 * [Create an Upstream Certdog Issuer](create_certdog_issuer.html) (from version 2.0.0). Requests certificates from an issuer on another certdog, with this certdog acting as a Registration Authority. See [Using Certdog in RA Mode](certdog_ra_mode.html)
 * [Create a HashiCorp Vault Issuer](create_vault_issuer.html) (from version 2.0.0). Requests certificates from a role in Vault's PKI secrets engine, and can sync the certificates Vault has issued
+* [Create a Dogtag PKI Issuer](create_dogtag_issuer.html) (from version 2.0.0). Requests certificates from a Dogtag PKI (or Red Hat Certificate System) CA as a Dogtag agent, and can sync the certificates the CA has issued
 
 ## The Certificate Issuers Page
 
@@ -42,10 +43,10 @@ From the menu, select **Issuers & CAs** then **Certificate Issuers**
 
 Each issuer is listed with:
 
-* The icon of its type (Local CA, Microsoft CA, Certdog, EJBCA, HashiCorp Vault...) and its name
+* The icon of its type (Local CA, Microsoft CA, Certdog, EJBCA, HashiCorp Vault, Dogtag...) and its name
 * Its **issuing CA**, and when that CA's certificate expires
-* What it **connects to**: for example the ADCS agent, the address of an EJBCA or Vault server and the role or profile used
-* The state of its **certificate sync**, for issuer types that can sync their CA's certificates (Microsoft CA, Certdog, EJBCA and HashiCorp Vault)
+* What it **connects to**: for example the ADCS agent, the address of an EJBCA, Vault or Dogtag server and the role or profile used
+* The state of its **certificate sync**, for issuer types that can sync their CA's certificates (Microsoft CA, Certdog, EJBCA, HashiCorp Vault and Dogtag PKI)
 
 <img src="./images/issuers_list.png" alt="The Certificate Issuers page" style="zoom:50%;" />
 
@@ -56,7 +57,7 @@ Type in the search box to find an issuer by name, or choose a type to list only 
 Click **Add New Issuer**. Each type of issuer is shown as a card with a one-line summary and tags (such as *Sync* for types that can sync their CA's certificates, or *Templates* for Microsoft CAs), in two groups:
 
 * **Run by certdog**: a *Local (Internal) CA*
-* **Connect to an existing CA**: *Microsoft CA*, *Certdog Issuer*, *Keyfactor EJBCA* and *HashiCorp Vault*
+* **Connect to an existing CA**: *Microsoft CA*, *Certdog Issuer*, *Keyfactor EJBCA*, *HashiCorp Vault* and *Dogtag PKI*
 
 <img src="./images/issuer_type_cards.png" alt="Choosing the type of issuer" style="zoom:50%;" />
 

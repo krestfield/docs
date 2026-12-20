@@ -32,6 +32,7 @@ Web: [https://www.krestfield.com](https://www.krestfield.com)
 * New certificate details page. After a certificate is issued or renewed, its details page opens straight away.
 * How many days before expiry a certificate is shown as Expiring can be set (Mark Certificates as Expiring, default 30).
 * HashiCorp Vault issuer. Request and revoke certificates through a role in Vault's PKI secrets engine, logging in with AppRole or a token, and sync the certificates Vault has issued.
+* Dogtag PKI issuer. Request and revoke certificates through a Dogtag PKI (or Red Hat Certificate System) CA as a Dogtag agent, approving each request in certdog or leaving it for a Dogtag agent, and sync the certificates the CA has issued.
 * EJBCA issuers can use EJBCA's REST API as well as its web service, with a connection test, lists of profiles and CAs to choose from, and certificate sync (REST API).
 * Certificate Issuers page redesigned: each issuer shows its issuing CA, what it connects to and its sync state, and a new issuer's type is chosen from cards. My Issuers shows each issuer with buttons to request from it.
 * One Request page for requests from a CSR or a DN, in numbered parts with a summary.

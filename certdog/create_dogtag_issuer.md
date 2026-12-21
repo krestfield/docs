@@ -192,9 +192,20 @@ certdog logged in, but cannot approve requests or revoke certificates. Add the u
 pki -n caadmin -U https://ca.example.com:8443 ca-group-member-add "Certificate Manager Agents" certdog
 ```
 
-### The TLS connection failed
+### Dogtag refused certdog's client certificate
 
-Add the CA that issued the Dogtag server's TLS certificate to the issuer's **Trusted certificates**, or to certdog's own trust store with ``manage-certs trust add`` (see [Managing Certdog's Own Certificates](manage_certificates.html#trusting-a-ca)). Check that the host name in the **Dogtag CA address** is in the server's TLS certificate, and that the port is the one that accepts client certificates
+Dogtag does not accept the certificate in the client key store: it was not issued by a CA Dogtag trusts. This
+happens when the key store is from another Dogtag CA, or from before the CA was set up again (for example a test CA
+created again: its users' key stores are new). Edit the issuer and upload the current key store with **Choose File**:
+saving without choosing a file keeps the stored one
+
+### certdog does not trust Dogtag's TLS certificate
+
+Add the CA that issued the Dogtag server's TLS certificate to the issuer's **Trusted certificates**, or to certdog's own trust store with ``manage-certs trust add`` (see [Managing Certdog's Own Certificates](manage_certificates.html#trusting-a-ca)). 
+
+### The host name in the address is not in Dogtag's TLS certificate
+
+Use the host name the server's TLS certificate was issued for in the **Dogtag CA address**, and the port that accepts client certificates (usually 8443)
 
 ### The CA has no record of the client certificate
 

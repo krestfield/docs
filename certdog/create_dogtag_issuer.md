@@ -14,7 +14,7 @@ certdog can request certificates from, and revoke them in, a [Dogtag PKI](https:
 
 Most Dogtag profiles hold each request until a Dogtag *agent* approves it. certdog logs in as an agent, so it can approve each request itself as soon as it is made (certdog's own workflows and approvals have already run by then), or leave it for one of your Dogtag agents to approve in Dogtag. certdog can also keep a copy of the certificates the CA has issued, including those requested outside certdog (see [Certificate Sync](#certificate-sync))
 
-Tested with Dogtag 11.10. Red Hat Certificate System is built from Dogtag and has the same API, but has not been tested. Dogtag 12, which is still in development, removes the version of the REST API that certdog uses, so it is not yet supported
+Tested with Dogtag 11.10. Red Hat Certificate System is built from Dogtag and has the same API, but has not been tested
 
 * [Pre-Requisites](#pre-requisites)
 * [Setting up Dogtag](#setting-up-dogtag)
@@ -37,7 +37,7 @@ certdog logs in to Dogtag as a Dogtag user in the **Certificate Manager Agents**
 
 ### 1. A Key and Certificate for certdog
 
-Issue certdog's certificate **through the CA** (not signed some other way). Dogtag looks up the record of the client certificate certdog logs in with before it revokes anything, and refuses revocations if it has no record of it. certdog's **Test Connection** warns if this is the case
+Issue certdog's certificate **through the DogTag CA** (not signed some other way). Dogtag looks up the record of the client certificate certdog logs in with before it revokes anything, and refuses revocations if it has no record of it. certdog's **Test Connection** warns if this is the case
 
 ```shell
 # A client database for certdog's key, trusting the CA

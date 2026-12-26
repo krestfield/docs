@@ -44,7 +44,7 @@ Before starting this guide, you will need the following:
 * Network access from the cluster to the ACME service's **Directory URL** over **HTTPS**. ACME clients, including cert-manager, will not talk to an ACME server over plain HTTP
 * Network access from Certdog to the domains being validated: port 80 for http-01 challenges, or DNS lookups that can see the TXT records for dns-01 challenges
 
-If you want to solve http-01 challenges with the Kubernetes Gateway API, cert-manager must be installed with Gateway API support enabled (for example, with the Helm value `config.enableGatewayAPI=true`). See [Running on Kubernetes Locally](running_kubernetes_locally.html) for an example
+If you want to solve http-01 challenges with the Kubernetes Gateway API, cert-manager must be installed with Gateway API support enabled (for example, with the Helm value `config.gatewayAPI.enabled=true`, or `config.enableGatewayAPI=true` before cert-manager 1.21). See [Running on Kubernetes Locally](running_kubernetes_locally.html) for an example
 
 ## 1. Configure the ACME service in Certdog
 

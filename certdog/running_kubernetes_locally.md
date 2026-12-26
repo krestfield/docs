@@ -58,13 +58,13 @@ To deploy the Gateway resources, you will need to install the
 You may skip this if you do not want to use a gateway.
 
 ```bash
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.1/standard-install.yaml
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
 helm install kgateway-crds oci://cr.kgateway.dev/kgateway-dev/charts/kgateway-crds \
     --namespace kgateway-system --create-namespace \
-    --version v2.1.2
+    --version v2.4.2
 helm install kgateway oci://cr.kgateway.dev/kgateway-dev/charts/kgateway \
      --namespace kgateway-system \
-     --version v2.1.2 \
+     --version v2.4.2 \
      --set resources.requests.cpu=100m \
      --set resources.limits.cpu=200m \
      --set resources.requests.memory=200M
@@ -78,9 +78,10 @@ You can enable Gateway API support too to issue certificates for Gateway resourc
 ```bash
 helm install cert-manager oci://quay.io/jetstack/charts/cert-manager \
     --namespace cert-manager --create-namespace \
+    --version v1.21.1 \
     --set config.apiVersion="controller.config.cert-manager.io/v1alpha1" \
     --set config.kind="ControllerConfiguration" \
-    --set config.enableGatewayAPI=true \
+    --set config.gatewayAPI.enabled=true \
     --set crds.enabled=true \
     --set resources.requests.cpu=50m \
     --set resources.requests.memory=100M \
@@ -224,9 +225,8 @@ all:
 
   probes:
     startup:
-      successThreshold: 1
+      # allows five minutes to start, as a small cluster can be slow (this is the default from 2.0.0)
       failureThreshold: 30
-      periodSeconds: 10
 
   resources:
     requests:

@@ -48,9 +48,10 @@ This includes:
 
 * Replicas (fixed or dynamic via HPA)
 * Deployment strategy
-* Node selectors, affinities, and tolerations
+* Node selectors, affinities, tolerations, and how pods are spread over nodes
+* How pods are stopped (`preStopSleepSeconds`, `terminationGracePeriodSeconds`) and how many at once (`podDisruptionBudget`)
 * Additional labels and annotations
-* Additional volumes
+* Additional volumes and environment variables (`extraEnv`)
 * Sidecar containers
 * Container resources
 * Service type (ClusterIP, NodePort, or LoadBalancer)
@@ -62,6 +63,7 @@ This includes:
 * Logging level
 * Log4j configuration
 * Spring configuration via `application.properties`
+* Java options, via `javaOptions`
 
 These components also use an init container where necessary to wait for the database to start before launching themselves
 This container can be customised by editing the options under `mongoReadiness`, which expose the same container configuration options as those for the main component containers

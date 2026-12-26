@@ -58,7 +58,7 @@ Once setup, the following pieces of information are required:
 
 * **Slot**
 
-  A PKCS#11 device can host many slots which may refer to partitions (on Luna HSMs) or cardsets (on nCipher HSMs). Each slot may use a different password. This will all be configured during the HSM setup so you just need to be sure your password matches with the slot you will reference
+  A PKCS#11 device can host many slots which may refer to partitions (on Luna HSMs) or cardsets (on nCipher HSMs). Each slot may use a different password. This will all be configured during the HSM setup so you just need to be sure your password matches with the slot you will reference. Slots are counted from 0, in the order the PKCS#11 library lists them
 
 * **Password**
 

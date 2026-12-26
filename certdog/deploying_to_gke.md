@@ -32,6 +32,10 @@ Provider specific options are under `[component].provider` or `all.provider`.
 Currently, the only options available for GKE are for configuring the
 health check policies needed per service when using a gateway.
 
+Certdog's CRLs need storage that several nodes can use at once. On GKE this is Filestore: turn on the Filestore CSI driver
+(autopilot clusters have it) and set ``crl.volume.storageClassName`` to ``standard-rwx``, as described in
+[Choose storage for CRLs](deploying_to_kubernetes.html#4-choose-storage-for-crls).
+
 Note that if you decide to deploy cert-manager, as described in the
 [Running Certdog on Kubernetes Locally](running_kubernetes_locally.html) guide,
 you will need to include the following line in your `helm install` command:
